@@ -1,0 +1,54 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import {
+  SpaceScale,
+  RadiusScale,
+  ShapeTokens,
+  FocusDemo,
+  TargetDemo,
+  ElevationDemo,
+} from './Foundations';
+
+<Meta title="Foundations/Espacio y forma" />
+
+# Espacio y forma
+
+Los espacios salen de una escala corta con base de 4 px (la de Tailwind que usa el código). Radios, borde, foco y tamaño mínimo son variables de Medidas.
+
+## Espacio
+
+Ocho pasos. Se usan para `padding`, `margin` y `gap`. La escala no tiene `space/7` ni `space/9`.
+
+<SpaceScale />
+
+## Radio
+
+Cinco radios, cada uno con un uso concreto.
+
+<RadiusScale />
+
+## Foco, borde y objetivo mínimo
+
+<ShapeTokens />
+
+### Foco
+
+Los campos, al recibir foco, dibujan un borde de `focus/width` con `color/border/focus`. Haz clic en el campo para verlo. Nunca lo quites.
+
+<FocusDemo />
+
+### Objetivo mínimo
+
+Ningún control que se pueda pulsar mide menos de `target/min`.
+
+<TargetDemo />
+
+## Elevación
+
+<ElevationDemo />
+
+## Reglas de uso
+
+- Espacio, radio, borde, foco y tamaño mínimo se usan **siempre** a través de su variable.
+- El anillo de foco **no se elimina nunca**: es parte de la accesibilidad.
+- Los controles pulsables miden como mínimo `target/min` (44 × 44 px).
+- Las superficies se separan con color (`color/background/surface`), no con sombra. La única sombra es la de la portada de un álbum.

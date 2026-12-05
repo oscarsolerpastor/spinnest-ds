@@ -1,0 +1,87 @@
+/*
+ * Tokens de Spinnest. Fuente de la verdad: Figma (página "Fundamentos").
+ * Los nombres son los de Figma: `color/text/primary` -> `--color-text-primary`.
+ * Este es el único archivo donde pueden aparecer valores literales.
+ * Los componentes usan siempre un rol (--color-*), nunca la paleta.
+ */
+:root {
+  /* Paleta (solo la usan los roles) */
+  --noche: #17161a;
+  --grafito: #262529;
+  --niebla-100: #edecf9;
+  --niebla-50: #fcfbff;
+  --pizarra-500: #6d6b7b;
+  --pizarra-300: #a3a2ad;
+  --violeta-500: #8d81f7;
+  --violeta-300: #a499ff;
+  --menta-300: #81f7b6;
+  --rojo-500: #ef4444;
+  --rojo-700: #b91c1c;
+  --negro: #000000;
+  --blanco: #ffffff;
+
+  /* Roles: fondos */
+  --color-background-page: var(--noche);
+  --color-background-surface: var(--grafito);
+
+  /* Roles: texto */
+  --color-text-primary: var(--niebla-100);
+  --color-text-secondary: var(--pizarra-300);
+  --color-text-tertiary: var(--pizarra-500);
+  --color-text-on-action: var(--negro);
+  --color-text-primary-hover: var(--niebla-50);
+
+  /* Roles: marca y acción */
+  --color-brand: var(--violeta-500);
+  --color-action-primary: var(--violeta-500);
+  --color-action-primary-hover: var(--violeta-300);
+  --color-action-secondary: var(--pizarra-500);
+  --color-action-secondary-hover: var(--pizarra-300);
+  --color-action-danger: var(--rojo-500);
+  --color-action-danger-hover: var(--rojo-700);
+
+  /* Roles: bordes y foco */
+  --color-border-default: var(--grafito);
+  --color-border-focus: var(--violeta-500);
+  --color-border-selected: var(--violeta-500);
+
+  /* Roles: estado */
+  --color-error: var(--rojo-500);
+  --color-success: var(--menta-300);
+
+  /* Tipografía */
+  --font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-size-display: 72px;
+  --font-size-title-1: 30px;
+  --font-size-title-2: 24px;
+  --font-size-large: 18px;
+  --font-size-body: 16px;
+  --font-size-small: 14px;
+  --font-size-caption: 12px;
+
+  /* Espacio (base de 4 px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Forma */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-card: 16px;
+  --radius-xl: 32px;
+  --radius-pill: 9999px;
+  --border-width: 2px;
+  --focus-width: 2px;
+  --target-min: 44px;
+
+  /* Elevación (Elevación/Imagen) */
+  --elevation-image:
+    0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}

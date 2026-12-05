@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { PaletteGrid, RoleGroups, ContrastTable } from './Foundations';
+
+<Meta title="Foundations/Color" />
+
+# Color
+
+Los componentes usan siempre un **rol**, nunca un color de la paleta. Cada rol apunta a un color de la paleta y llega al código como variable CSS. El sistema es oscuro: no tiene modo claro todavía.
+
+## Paleta
+
+Los 13 colores base. Solo los usan los roles. Junto a cada uno aparece el nombre de Tailwind que usa el código hoy.
+
+<PaletteGrid />
+
+## Roles
+
+Cada rol indica a qué color de la paleta apunta, para qué se usa y qué contraste tiene. Agrupados como en Figma.
+
+<RoleGroups />
+
+## Contraste y accesibilidad
+
+Referencia: WCAG 2.2 nivel AA. El texto normal necesita al menos 4,5:1; los elementos que no son texto (bordes, anillos de foco) necesitan 3:1.
+
+<ContrastTable />
+
+### Casos que no cumplen AA (pendientes de revisar en Figma)
+
+| Rol | Contraste | Qué hacer mientras tanto |
+| --- | --- | --- |
+| `color/text/tertiary` | 3,5:1 sobre page · 2,9:1 sobre surface | No usarlo para información imprescindible. |
+| `color/action/secondary` | 4,0:1 con `on-action` | Revisar el color de texto del botón secundario. |
+| `color/action/danger-hover` | 3,2:1 con `on-action` | Usar texto `niebla-100` (5,5:1) en el estado hover. |
+
+## Reglas de uso
+
+- Usa `var(--color-*)`. Nunca `var(--violeta-500)` ni un hex dentro de un componente.
+- Los bordes `color/border/default` son **decorativos**: no deben ser lo único que comunique algo.
+- El foco usa siempre `color/border/focus` y `focus/width`.
+- `color/success` es nuevo y aún no se usa en la app.
+- No añadas un rol nuevo sin que exista antes en Figma.

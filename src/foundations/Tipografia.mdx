@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TypeScale, FontSizeTable } from './Foundations';
+
+<Meta title="Foundations/Tipografía" />
+
+# Tipografía
+
+Una sola familia, **Atkinson Hyperlegible Next**, y once estilos de texto. Usa siempre el estilo; no cambies tamaño ni peso a mano. El tamaño del estilo viene de una variable de Medidas.
+
+Atkinson Hyperlegible Next está diseñada por el Braille Institute para maximizar la legibilidad: letras muy distinguibles entre sí, incluso con baja visión. Se carga con `@fontsource/atkinson-hyperlegible-next` en los pesos 400 (Regular) y 500 (Medium).
+
+## Estilos de texto
+
+Cada estilo muestra su peso, tamaño, interlineado, uso y la variable de tamaño que lo gobierna.
+
+<TypeScale />
+
+## Variables de tamaño
+
+Varios estilos comparten tamaño (por ejemplo, Título de tarjeta, Campo y Botón usan `--font-size-large`).
+
+<FontSizeTable />
+
+## Reglas de uso
+
+- Usa el **estilo** con su nombre de Figma (`Título 1`, `Cuerpo`, `Etiqueta`...). No mezcles un tamaño de un estilo con el peso de otro.
+- Solo hay **un Título 1 por pantalla**.
+- **Portada** (72 px) es solo para la portada del sistema.
+- **Enlace** va en `color/brand` y se subraya al pasar el cursor.
+- **Campo** y **Etiqueta** son distintos: el texto que escribe la persona es Campo; el rótulo del campo es Etiqueta.
+- Los tamaños salen de variables (`--font-size-*`), nunca de `px` escritos a mano.
+- El interlineado de cada estilo está definido en Figma; en la documentación se muestra tal cual.

@@ -1,0 +1,65 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Introducción" />
+
+# Fundamentos de Spinnest
+
+Los fundamentos son las decisiones de diseño más pequeñas del sistema: **color, tipografía, espacio y forma**. Todo componente se construye únicamente con ellos. Esta documentación refleja lo que hay en Figma, que es la **fuente de la verdad**.
+
+> Origen: [Spinnest App – Design System](https://www.figma.com/design/UN5ZJh6DfcubzUtEWpEHjH/Spinnest-App---Design-System?node-id=4004-3), página **Fundamentos**.
+
+## Principios
+
+1. **Figma manda.** Si el código y Figma no coinciden, no se decide por cuenta propia: se pregunta antes de tocar nada.
+2. **Mismos nombres.** Los tokens, los componentes y las propiedades de los componentes se llaman igual en Figma y en el código.
+3. **Solo tokens.** Nunca se escribe un color, una medida, un radio ni una sombra a mano. Siempre una variable.
+4. **Roles, no paleta.** Un componente pide `color/text/primary`, no `niebla-100`. Así se puede cambiar la paleta sin tocar los componentes.
+5. **Accesibilidad primero.** Cada rol documenta su contraste; los casos que no cumplen AA están marcados para revisar, no escondidos.
+6. **Solo oscuro.** El sistema no tiene modo claro todavía.
+
+## Cómo se nombran los tokens
+
+El nombre de la variable en Figma se convierte en variable CSS cambiando las barras (`/`) por guiones (`-`):
+
+| En Figma | En el código |
+| --- | --- |
+| `color/text/primary` | `var(--color-text-primary)` |
+| `color/action/primary-hover` | `var(--color-action-primary-hover)` |
+| `space/4` | `var(--space-4)` |
+| `radius/card` | `var(--radius-card)` |
+| `focus/width` | `var(--focus-width)` |
+| `target/min` | `var(--target-min)` |
+| Paleta: `violeta-500` | `var(--violeta-500)` |
+
+Los valores literales solo existen en `src/tokens/tokens.css`. Los datos para esta documentación están en `src/tokens/tokens.ts`.
+
+## Qué hay en Foundations
+
+- **Color**: la paleta de 13 colores, los 20 roles que apuntan a ella y su contraste.
+- **Tipografía**: una familia (Atkinson Hyperlegible Next) y once estilos de texto.
+- **Espacio y forma**: escala de espacio, radios, foco, borde, objetivo mínimo y elevación.
+
+## Cómo usarlos
+
+```css
+.card {
+  padding: var(--space-6);
+  color: var(--color-text-primary);
+  background: var(--color-background-surface);
+  border-radius: var(--radius-card);
+}
+```
+
+Lo que **no** se hace:
+
+```css
+.card {
+  padding: 24px;          /* medida a mano */
+  color: #edecf9;         /* color en crudo */
+  background: var(--grafito); /* paleta en un componente: usa un rol */
+}
+```
+
+## Cuando algo no coincide
+
+Si al implementar encuentras un valor, un nombre o una propiedad distintos entre Figma y el código, **para y pregunta**. Describe qué dice Figma, qué dice el código y espera la respuesta antes de seguir.

@@ -1,0 +1,83 @@
+/* CollectionCard · Figma: Componentes · CollectionCard (set 4010:354). Solo tokens. */
+.collection-card {
+  min-width: 0;
+}
+
+.collection-card__surface {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: none;
+}
+
+/* state=hover: la tarjeta se rellena con background/surface. Solo con ratón (data-hovered de React Aria). */
+.collection-card__surface[data-hovered] {
+  background: var(--color-background-surface);
+}
+
+/* 1 · Mosaico: rejilla de 2 × 2, portadas cuadradas con radio md. */
+.collection-card__mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.collection-card__cover,
+.collection-card__empty {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+}
+
+.collection-card__cover {
+  object-fit: cover;
+}
+
+/* Hueco vacío: background/surface; en hover, background/page para que se siga viendo. */
+.collection-card__empty {
+  background: var(--color-background-surface);
+}
+
+.collection-card__surface[data-hovered] .collection-card__empty {
+  background: var(--color-background-page);
+}
+
+/* 2 · Nombre: estilo Título de tarjeta, una línea con puntos suspensivos. */
+.collection-card__name {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-family);
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-large);
+  color: var(--color-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* Un nombre largo no ensancha la tarjeta: el ancho lo da el contenedor. */
+  contain: inline-size;
+}
+
+/* 3 · Descripción: estilo Cuerpo, una línea. */
+.collection-card__description {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  contain: inline-size;
+}
+
+/* 4 · «Editar Colección»: enlace con el aspecto de Button secondary (.button). */
+.collection-card__edit {
+  text-decoration: none;
+}

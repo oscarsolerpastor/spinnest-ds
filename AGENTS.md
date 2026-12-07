@@ -22,8 +22,21 @@ El sistema de diseño de Spinnest vive en Figma y es la **única fuente de la ve
 - `src/tokens/tokens.ts`: los mismos tokens como datos (con uso y contraste) para la documentación.
 - Storybook → **Foundations**: documentación de color, tipografía, espacio y forma.
 
+### Crear un componente en Figma
+
+Usa la skill `/figma-component` (`.claude/skills/figma-component/`): crea el maestro en la página Componentes, la página «↳ Nombre» con su Ficha del componente y propone las filas de la página Documentación, siguiendo el patrón de las fichas existentes.
+
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
+
+## Ramas y commits
+
+Se sigue GitFlow. Nunca se trabaja ni se hace commit directamente en `main`: todo cambio va en una rama propia y entra por pull request.
+
+- Nombre de rama: `<tipo>/<descripcion-en-kebab-case>`, en inglés y sin sufijos aleatorios. Ejemplos: `feat/align-color-tokens-figma`, `feat/figma-component-skill`.
+- Tipos: `feat/` (funcionalidad nueva), `fix/` (corrección), `docs/` (solo documentación), `chore/` (mantenimiento, dependencias, configuración), `refactor/` (cambio interno sin efecto visible), `release/` y `hotfix/` (versiones).
+- Si una herramienta crea la rama con otro nombre (por ejemplo `claude/...` en un worktree de Claude Code), renómbrala con `git branch -m <nuevo-nombre>` antes del primer push.
+- Antes de hacer commit, comprueba con `git branch --show-current` que no estás en `main`.
 
 ## Storybook
 

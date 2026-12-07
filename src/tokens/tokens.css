@@ -88,6 +88,7 @@
   --icon-size: 24px;
   --size-textarea: 160px;
   --size-card: 272px;
+  --size-avatar: 112px;
 
   /* Opacidad (opacity/disabled: 50 en Figma) */
   --opacity-disabled: 0.5;

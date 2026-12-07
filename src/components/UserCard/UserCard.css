@@ -1,0 +1,63 @@
+/* UserCard · Figma: Componentes · UserCard (set 4010:421). Solo tokens. */
+.user-card {
+  min-width: 0;
+}
+
+.user-card__surface {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: none;
+}
+
+/* state=hover: la tarjeta se rellena con background/surface. Solo con ratón (data-hovered de React Aria). */
+.user-card__surface[data-hovered] {
+  background: var(--color-background-surface);
+}
+
+/* 1 · Avatar: círculo de size/avatar. */
+.user-card__avatar {
+  display: block;
+  flex: none;
+  width: var(--size-avatar);
+  height: var(--size-avatar);
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+}
+
+/* Sin foto: círculo vacío; en hover, background/page para que se siga viendo. */
+.user-card__avatar--empty {
+  background: var(--color-background-surface);
+}
+
+.user-card__surface[data-hovered] .user-card__avatar--empty {
+  background: var(--color-background-page);
+}
+
+/* 2 · Nombre de usuario: estilo Título de tarjeta, una línea con puntos suspensivos. */
+.user-card__username {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-family);
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-large);
+  color: var(--color-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* Un nombre largo no ensancha la tarjeta: el ancho lo da el contenedor. */
+  contain: inline-size;
+}
+
+/* 3 · Recuento: estilo Cuerpo. */
+.user-card__summary {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-primary);
+}

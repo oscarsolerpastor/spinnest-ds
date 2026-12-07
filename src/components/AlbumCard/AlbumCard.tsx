@@ -14,7 +14,7 @@ export interface AlbumCardProps {
   isAdded?: boolean;
   /** Muestra el botón de wishlist. Ocúltalo si el álbum ya está en tu colección. Figma: showWishlist */
   showWishlist?: boolean;
-  /** Dirección de la portada. Sustituye a la imagen de ejemplo de Figma. */
+  /** Dirección de la portada del álbum. En Figma es un marcador de posición (un degradado), sin propiedad. */
   coverSrc: string;
   /** Página de detalle del álbum, destino de «Ver detalles». Sustituye al enlace de ejemplo de Figma. */
   href: string;

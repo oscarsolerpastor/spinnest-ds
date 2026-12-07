@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { RouterProvider } from 'react-aria-components';
 import { expect, fn } from 'storybook/test';
 import { AlbumCard, type AlbumCardProps } from './AlbumCard';
-import dirtCover from './dirt-cover.svg';
+import coverPlaceholder from './cover-placeholder.svg';
 import './AlbumCard.stories.css';
 
 // Como en la app, la navegación pasa por el enrutador (RouterProvider de React Aria).
@@ -12,13 +12,15 @@ const navigate = fn();
 
 const meta = preview.meta({
   component: AlbumCard,
+  // Datos de ejemplo, los de la ficha de Figma: en la app cada uno llega por su prop.
+  // La portada es un marcador de posición, no la portada real del disco.
   args: {
     title: 'Dirt',
     artist: 'Alice In Chains',
     year: '2009',
     genre: 'Rock',
     label: 'Columbia, Music On Vinyl',
-    coverSrc: dirtCover,
+    coverSrc: coverPlaceholder,
     href: '/album/dirt',
     onCollectionPress: fn(),
     onWishlistPress: fn(),

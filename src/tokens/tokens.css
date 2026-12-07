@@ -6,48 +6,48 @@
  */
 :root {
   /* Paleta (solo la usan los roles) */
-  --noche: #17161a;
-  --grafito: #262529;
-  --niebla-100: #edecf9;
-  --niebla-50: #fcfbff;
-  --pizarra-500: #6d6b7b;
-  --pizarra-300: #a3a2ad;
-  --violeta-500: #8d81f7;
-  --violeta-300: #a499ff;
-  --menta-300: #81f7b6;
-  --rojo-500: #ef4444;
-  --rojo-700: #b91c1c;
-  --negro: #000000;
-  --blanco: #ffffff;
+  --night: #17161a;
+  --graphite: #262529;
+  --mist-100: #edecf9;
+  --mist-50: #fcfbff;
+  --slate-500: #6d6b7b;
+  --slate-300: #a3a2ad;
+  --violet-500: #8d81f7;
+  --violet-300: #a499ff;
+  --mint-300: #81f7b6;
+  --red-500: #ef4444;
+  --red-700: #b91c1c;
+  --black: #000000;
+  --white: #ffffff;
 
   /* Roles: fondos */
-  --color-background-page: var(--noche);
-  --color-background-surface: var(--grafito);
+  --color-background-page: var(--night);
+  --color-background-surface: var(--graphite);
 
   /* Roles: texto */
-  --color-text-primary: var(--niebla-100);
-  --color-text-secondary: var(--pizarra-300);
-  --color-text-tertiary: var(--pizarra-500);
-  --color-text-on-action: var(--negro);
-  --color-text-primary-hover: var(--niebla-50);
+  --color-text-primary: var(--mist-100);
+  --color-text-secondary: var(--slate-300);
+  --color-text-tertiary: var(--slate-500);
+  --color-text-on-action: var(--black);
+  --color-text-primary-hover: var(--mist-50);
 
   /* Roles: marca y acción */
-  --color-brand: var(--violeta-500);
-  --color-action-primary: var(--violeta-500);
-  --color-action-primary-hover: var(--violeta-300);
-  --color-action-secondary: var(--pizarra-500);
-  --color-action-secondary-hover: var(--pizarra-300);
-  --color-action-danger: var(--rojo-500);
-  --color-action-danger-hover: var(--rojo-700);
+  --color-brand: var(--violet-500);
+  --color-action-primary: var(--violet-500);
+  --color-action-primary-hover: var(--violet-300);
+  --color-action-secondary: var(--slate-500);
+  --color-action-secondary-hover: var(--slate-300);
+  --color-action-danger: var(--red-500);
+  --color-action-danger-hover: var(--red-700);
 
   /* Roles: bordes y foco */
-  --color-border-default: var(--grafito);
-  --color-border-focus: var(--violeta-500);
-  --color-border-selected: var(--violeta-500);
+  --color-border-default: var(--graphite);
+  --color-border-focus: var(--violet-500);
+  --color-border-selected: var(--violet-500);
 
   /* Roles: estado */
-  --color-error: var(--rojo-500);
-  --color-success: var(--menta-300);
+  --color-error: var(--red-500);
+  --color-success: var(--mint-300);
 
   /* Tipografía */
   --font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif;

@@ -5,7 +5,7 @@
  */
 
 export type PaletteToken = {
-  /** Nombre en Figma y variable CSS (`--noche`). */
+  /** Nombre en Figma y variable CSS (`--night`). */
   name: string;
   /** Hex de referencia, solo para mostrarlo en la documentación. */
   hex: string;
@@ -14,19 +14,19 @@ export type PaletteToken = {
 };
 
 export const palette: PaletteToken[] = [
-  { name: 'noche', hex: '#17161A', tailwind: 'dark' },
-  { name: 'grafito', hex: '#262529', tailwind: 'darkaccent' },
-  { name: 'niebla-100', hex: '#EDECF9', tailwind: 'light' },
-  { name: 'niebla-50', hex: '#FCFBFF', tailwind: 'lightaccent' },
-  { name: 'pizarra-500', hex: '#6D6B7B', tailwind: 'neutral' },
-  { name: 'pizarra-300', hex: '#A3A2AD', tailwind: 'neutralaccent' },
-  { name: 'violeta-500', hex: '#8D81F7', tailwind: 'primary' },
-  { name: 'violeta-300', hex: '#A499FF', tailwind: 'accent' },
-  { name: 'menta-300', hex: '#81F7B6', tailwind: 'secondary' },
-  { name: 'rojo-500', hex: '#EF4444', tailwind: 'red-500' },
-  { name: 'rojo-700', hex: '#B91C1C', tailwind: 'red-700' },
-  { name: 'negro', hex: '#000000', tailwind: 'black' },
-  { name: 'blanco', hex: '#FFFFFF', tailwind: 'white' },
+  { name: 'night', hex: '#17161A', tailwind: 'dark' },
+  { name: 'graphite', hex: '#262529', tailwind: 'darkaccent' },
+  { name: 'mist-100', hex: '#EDECF9', tailwind: 'light' },
+  { name: 'mist-50', hex: '#FCFBFF', tailwind: 'lightaccent' },
+  { name: 'slate-500', hex: '#6D6B7B', tailwind: 'neutral' },
+  { name: 'slate-300', hex: '#A3A2AD', tailwind: 'neutralaccent' },
+  { name: 'violet-500', hex: '#8D81F7', tailwind: 'primary' },
+  { name: 'violet-300', hex: '#A499FF', tailwind: 'accent' },
+  { name: 'mint-300', hex: '#81F7B6', tailwind: 'secondary' },
+  { name: 'red-500', hex: '#EF4444', tailwind: 'red-500' },
+  { name: 'red-700', hex: '#B91C1C', tailwind: 'red-700' },
+  { name: 'black', hex: '#000000', tailwind: 'black' },
+  { name: 'white', hex: '#FFFFFF', tailwind: 'white' },
 ];
 
 export type RoleToken = {
@@ -54,7 +54,7 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/background/page',
         variable: '--color-background-page',
-        palette: 'noche',
+        palette: 'night',
         hex: '#17161A',
         usage: 'Fondo general de las pantallas, cabecera y pie.',
         contrast: 'Texto principal: 15,4:1',
@@ -63,7 +63,7 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/background/surface',
         variable: '--color-background-surface',
-        palette: 'grafito',
+        palette: 'graphite',
         hex: '#262529',
         usage: 'Campos, tarjetas en hover y contadores.',
         contrast: 'Texto principal: 13,0:1',
@@ -77,7 +77,7 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/text/primary',
         variable: '--color-text-primary',
-        palette: 'niebla-100',
+        palette: 'mist-100',
         hex: '#EDECF9',
         usage: 'Títulos y texto principal.',
         contrast: '15,4:1 sobre background/page',
@@ -86,7 +86,7 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/text/secondary',
         variable: '--color-text-secondary',
-        palette: 'pizarra-300',
+        palette: 'slate-300',
         hex: '#A3A2AD',
         usage: 'Texto de apoyo y acciones secundarias.',
         contrast: '7,1:1 sobre page · 6,0:1 sobre surface',
@@ -95,7 +95,7 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/text/tertiary',
         variable: '--color-text-tertiary',
-        palette: 'pizarra-500',
+        palette: 'slate-500',
         hex: '#6D6B7B',
         usage: 'Ayudas y metadatos poco importantes.',
         contrast: '3,5:1 sobre page · 2,9:1 sobre surface',
@@ -104,7 +104,7 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/text/on-action',
         variable: '--color-text-on-action',
-        palette: 'negro',
+        palette: 'black',
         hex: '#000000',
         usage: 'Texto sobre botones de color.',
         contrast: '6,6:1 sobre action/primary',
@@ -113,7 +113,7 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/text/primary-hover',
         variable: '--color-text-primary-hover',
-        palette: 'niebla-50',
+        palette: 'mist-50',
         hex: '#FCFBFF',
         usage: 'Texto de los elementos de navegación al pasar el cursor.',
         contrast: '17,5:1 sobre background/page',
@@ -127,7 +127,7 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/brand',
         variable: '--color-brand',
-        palette: 'violeta-500',
+        palette: 'violet-500',
         hex: '#8D81F7',
         usage: 'Logotipo, enlaces y navegación activa.',
         contrast: '5,7:1 sobre page',
@@ -136,7 +136,7 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/action/primary',
         variable: '--color-action-primary',
-        palette: 'violeta-500',
+        palette: 'violet-500',
         hex: '#8D81F7',
         usage: 'Fondo del botón principal.',
         contrast: '6,6:1 con on-action',
@@ -145,7 +145,7 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/action/primary-hover',
         variable: '--color-action-primary-hover',
-        palette: 'violeta-300',
+        palette: 'violet-300',
         hex: '#A499FF',
         usage: 'Botón principal al pasar el cursor.',
         contrast: '8,6:1 con on-action',
@@ -154,7 +154,7 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/action/secondary',
         variable: '--color-action-secondary',
-        palette: 'pizarra-500',
+        palette: 'slate-500',
         hex: '#6D6B7B',
         usage: 'Fondo del botón secundario.',
         contrast: '4,0:1 con on-action',
@@ -163,7 +163,7 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/action/secondary-hover',
         variable: '--color-action-secondary-hover',
-        palette: 'pizarra-300',
+        palette: 'slate-300',
         hex: '#A3A2AD',
         usage: 'Botón secundario al pasar el cursor.',
         contrast: '8,3:1 con on-action',
@@ -172,7 +172,7 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/action/danger',
         variable: '--color-action-danger',
-        palette: 'rojo-500',
+        palette: 'red-500',
         hex: '#EF4444',
         usage: 'Fondo del botón de peligro.',
         contrast: '5,6:1 con on-action',
@@ -181,10 +181,10 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/action/danger-hover',
         variable: '--color-action-danger-hover',
-        palette: 'rojo-700',
+        palette: 'red-700',
         hex: '#B91C1C',
         usage: 'Botón de peligro al pasar el cursor.',
-        contrast: '3,2:1 con on-action. Usar texto niebla-100 (5,5:1)',
+        contrast: '3,2:1 con on-action. Usar texto mist-100 (5,5:1)',
         passesAA: false,
       },
     ],
@@ -195,7 +195,7 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/border/default',
         variable: '--color-border-default',
-        palette: 'grafito',
+        palette: 'graphite',
         hex: '#262529',
         usage: 'Separadores de cabecera y pie. Decorativo.',
         contrast: 'Solo decorativo: no transmite información',
@@ -204,7 +204,7 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/border/focus',
         variable: '--color-border-focus',
-        palette: 'violeta-500',
+        palette: 'violet-500',
         hex: '#8D81F7',
         usage: 'Anillo de foco de 2 px en campos.',
         contrast: '5,7:1 sobre page · cumple 3:1 para no texto',
@@ -213,7 +213,7 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/border/selected',
         variable: '--color-border-selected',
-        palette: 'violeta-500',
+        palette: 'violet-500',
         hex: '#8D81F7',
         usage: 'Borde de un selector de álbum elegido.',
         contrast: '5,7:1 sobre page · cumple 3:1 para no texto',
@@ -227,7 +227,7 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/error',
         variable: '--color-error',
-        palette: 'rojo-500',
+        palette: 'red-500',
         hex: '#EF4444',
         usage: 'Mensajes de error.',
         contrast: '4,8:1 sobre page',
@@ -236,7 +236,7 @@ export const roleGroups: RoleGroup[] = [
       {
         figma: 'color/success',
         variable: '--color-success',
-        palette: 'menta-300',
+        palette: 'mint-300',
         hex: '#81F7B6',
         usage: 'Mensajes de éxito (nuevo, aún no se usa en la app).',
         contrast: '13,6:1 sobre page',

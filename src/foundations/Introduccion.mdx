@@ -13,7 +13,7 @@ Los fundamentos son las decisiones de diseño más pequeñas del sistema: **colo
 1. **Figma manda.** Si el código y Figma no coinciden, no se decide por cuenta propia: se pregunta antes de tocar nada.
 2. **Mismos nombres.** Los tokens, los componentes y las propiedades de los componentes se llaman igual en Figma y en el código.
 3. **Solo tokens.** Nunca se escribe un color, una medida, un radio ni una sombra a mano. Siempre una variable.
-4. **Roles, no paleta.** Un componente pide `color/text/primary`, no `niebla-100`. Así se puede cambiar la paleta sin tocar los componentes.
+4. **Roles, no paleta.** Un componente pide `color/text/primary`, no `mist-100`. Así se puede cambiar la paleta sin tocar los componentes.
 5. **Accesibilidad primero.** Cada rol documenta su contraste; los casos que no cumplen AA están marcados para revisar, no escondidos.
 6. **Solo oscuro.** El sistema no tiene modo claro todavía.
 
@@ -29,7 +29,7 @@ El nombre de la variable en Figma se convierte en variable CSS cambiando las bar
 | `radius/card` | `var(--radius-card)` |
 | `focus/width` | `var(--focus-width)` |
 | `target/min` | `var(--target-min)` |
-| Paleta: `violeta-500` | `var(--violeta-500)` |
+| Palette: `violet-500` | `var(--violet-500)` |
 
 Los valores literales solo existen en `src/tokens/tokens.css`. Los datos para esta documentación están en `src/tokens/tokens.ts`.
 
@@ -56,7 +56,7 @@ Lo que **no** se hace:
 .card {
   padding: 24px;          /* medida a mano */
   color: #edecf9;         /* color en crudo */
-  background: var(--grafito); /* paleta en un componente: usa un rol */
+  background: var(--graphite); /* paleta en un componente: usa un rol */
 }
 ```
 

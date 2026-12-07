@@ -348,6 +348,12 @@ export const shapeTokens = [
     usage: 'Alto del campo de TextField en variant=multiline.',
   },
   {
+    figma: 'size/card',
+    variable: '--size-card',
+    value: '272 px',
+    usage: 'Ancho máximo de las tarjetas (AlbumCard); por debajo, la tarjeta ocupa el ancho de su contenedor.',
+  },
+  {
     figma: 'target/min',
     variable: '--target-min',
     value: '44 × 44 px',

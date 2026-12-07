@@ -1,0 +1,161 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as Stories from './AlbumCard.stories';
+
+<Meta of={Stories} />
+
+# AlbumCard
+
+`Estable · 1.0` · [Ver en Figma](https://www.figma.com/design/UN5ZJh6DfcubzUtEWpEHjH/?node-id=4010-315)
+
+Muestra un álbum en una lista: portada, metadatos, enlace al detalle y las acciones de colección y wishlist.
+
+## Variantes
+
+Dos situaciones de colección (`isAdded`) y el botón de wishlist opcional (`showWishlist`).
+
+<Canvas of={Stories.AllVariants} />
+
+### `isAdded={false}`
+
+El álbum no está en tu colección: el botón `primary` dice «Añadir a mis álbumes».
+
+<Canvas of={Stories.Default} />
+
+### `isAdded`
+
+El álbum ya está en tu colección: el botón pasa a `secondary` y dice «Eliminar de mis álbumes».
+
+<Canvas of={Stories.Added} />
+
+### `showWishlist={false}`
+
+Sin el botón de wishlist. Es lo que toca cuando el álbum ya está en tu colección.
+
+<Canvas of={Stories.WithoutWishlist} />
+
+## Estados
+
+- **default**: sin fondo; la tarjeta se funde con la página.
+- **hover**: la tarjeta se rellena con `--color-background-surface`. Solo con ratón: en táctil no se activa.
+- Los botones y el enlace son instancias de `Button` y `Link`: heredan sus estados (hover, foco con anillo).
+
+<Canvas of={Stories.Hover} />
+
+Un título largo se corta con puntos suspensivos, pero el lector de pantalla lo lee entero.
+
+<Canvas of={Stories.LongTitle} />
+
+## Anatomía
+
+1. **Portada**: imagen cuadrada (`aspect-ratio: 1`) del ancho de la tarjeta, radio `--radius-card` y elevación `--elevation-image` (Elevación/Imagen). El `alt` es el nombre del álbum.
+2. **Título**: encabezado (`h3` por defecto) con el estilo Título de tarjeta (`--font-size-large`, `--font-weight-medium`, `--line-height-large`), una sola línea con puntos suspensivos.
+3. **Metadatos**: artista, año, género y discográfica en estilo Cuerpo (`--font-size-body`), una línea cada uno. Es una lista de definiciones (`<dl>`): «Artista:» es el término y «Alice In Chains», el valor.
+4. **Acciones**: `Link` «Ver detalles», `Button` de colección (`primary` o `secondary`) y `Button` `ghost` de wishlist con `Icon.Heart`.
+
+Contenedor: columna con separación `--space-2`, relleno `--space-4` y radio `--radius-card`. El ancho lo da el contenedor de la tarjeta (en Figma, 272 px).
+
+## Uso
+
+**Haz**: si el álbum ya está en tu colección, oculta el botón de wishlist (`showWishlist={false}`), como hace la app.
+
+<Canvas of={Stories.WithoutWishlist} />
+
+**No hagas**: no ofrezcas añadir a la wishlist un álbum que ya tienes.
+
+## Especificación
+
+<Controls of={Stories.Default} />
+
+### De Figma a React
+
+| Figma | Prop | Tipo | Por defecto |
+|---|---|---|---|
+| `title` | `title` | `string` (obligatoria) | — |
+| `artist` | `artist` | `string` (obligatoria): solo el nombre, sin «Artista:» | — |
+| `isAdded` | `isAdded` | `boolean` | `false` |
+| `showWishlist` | `showWishlist` | `boolean` | `true` |
+| `state` | no es una prop | ver la tabla siguiente | — |
+| — | `coverSrc` | `string` (obligatoria) | — |
+| — | `href` | `string` (obligatoria): destino de «Ver detalles» | — |
+| — | `year`, `genre`, `label` | `string`: sin valor, la fila no aparece | — |
+| — | `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` |
+| — | `onCollectionPress`, `onWishlistPress` | `() => void` | — |
+
+En Figma, año, género, discográfica, portada y enlace son textos e imágenes de ejemplo, sin propiedad. En código son props para que la tarjeta pueda mostrar cualquier álbum.
+
+### Estados de Figma en código
+
+| `state` en Figma | En código |
+|---|---|
+| `default` | sin atributo |
+| `hover` | `[data-hovered]` en `.album-card__surface` (`Group` de React Aria, con `role="presentation"`) |
+
+### Tokens por parte
+
+| Parte | Propiedad | Token |
+|---|---|---|
+| Contenedor | fondo en hover | `--color-background-surface` |
+| Contenedor | relleno · separación · radio | `--space-4` · `--space-2` · `--radius-card` |
+| Portada | radio · sombra | `--radius-card` · `--elevation-image` |
+| Título | color · tipografía | `--color-text-primary` · `--font-size-large`, `--font-weight-medium`, `--line-height-large` |
+| Metadatos | color · tipografía · separación | `--color-text-primary` · `--font-size-body`, `--font-weight-regular` · `--space-2` |
+| Acciones | separación | `--space-2` (el resto, de `Link` y `Button`) |
+
+<ArgTypes of={Stories} />
+
+## Accesibilidad
+
+Patrón: la [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/) no tiene patrón de tarjeta (consultado el 2026-12-07). La tarjeta es HTML semántico (`<article>`, encabezado, `<img>`, `<dl>`) y sus acciones son `Link` ([patrón Link](https://www.w3.org/WAI/ARIA/apg/patterns/link/)) y `Button` ([patrón Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/)), ambos sobre React Aria Components. No hay ARIA escrito a mano salvo los `aria-label` de las acciones y el `aria-labelledby` del artículo.
+
+### Teclado
+
+| Tecla | Acción | Story |
+|---|---|---|
+| `Tab` | Recorre «Ver detalles», el botón de colección y el de wishlist, en ese orden. | `TabOrder` |
+| `Tab` (tras el último) | Sale de la tarjeta y pasa a la siguiente. | `TabLeaves` |
+| `Intro` en el enlace | Lleva al detalle del álbum. | `KeyboardEnterLink` |
+| `Intro` / `Espacio` en un botón | Activa el botón. | `KeyboardCollection`, `KeyboardWishlist` |
+
+### Roles, estados y propiedades
+
+| Atributo | Elemento | Valor | Story |
+|---|---|---|---|
+| `article` con `aria-labelledby` | tarjeta | nombre = título del álbum | `Default` |
+| encabezado | título | `h3` por defecto, `headingLevel` lo cambia | `Default`, `HeadingLevel` |
+| `alt` | portada | título del álbum | `Default` |
+| `<dl>` / `<dt>` / `<dd>` | metadatos | término y valor | `Default` |
+| `aria-label` | enlace y botones | texto visible + álbum | `AccessibleNames` |
+| `aria-hidden="true"` | corazón | decorativo | `AccessibleNames` |
+| `aria-pressed` | botón de colección | no se usa: el texto cambia al conmutar (APG Button) | `Default`, `Added` |
+| `role="presentation"` | superficie (`Group`) | solo visual, para el hover | `Hover` |
+
+### Nombre accesible y foco
+
+Las acciones se repiten en cada tarjeta de la lista, así que su nombre lleva el álbum y **empieza por el texto visible** (2.5.3): «Ver detalles de Dirt», «Añadir a mis álbumes: Dirt», «Eliminar de mis álbumes: Dirt», «Añadir a mi wishlist: Dirt». La ficha de Figma proponía «Añadir Dirt a mis álbumes», que no contiene el texto visible; se cambió con el visto bueno del equipo.
+
+El foco recorre las acciones en el orden visual. Al añadir o eliminar un álbum, el foco se queda en el botón de colección, que solo cambia de texto (`FocusStaysAfterToggle`). Quitar un álbum hoy usa `window.confirm`; la propuesta de Figma es un diálogo accesible con el foco atrapado, que llegará con su propio componente.
+
+### Criterios WCAG 2.2
+
+| Criterio | Cómo se cumple |
+|---|---|
+| 1.1.1 Contenido no textual | Portada con `alt` = título; corazón decorativo oculto. |
+| 1.3.1 Información y relaciones | `article`, encabezado real y metadatos en `<dl>`. |
+| 1.4.3 Contraste | Ver Contraste. axe lo comprueba en cada story. |
+| 1.4.10 Reajuste | Sin scroll horizontal a 320 px (`Narrow`). |
+| 2.1.1 Teclado | Stories de teclado. |
+| 2.1.2 Sin trampas para el foco | `TabLeaves`. |
+| 2.4.3 Orden del foco | `TabOrder`. |
+| 2.4.7 Foco visible | Anillo de `Link` y `Button` (`TabOrder`). |
+| 2.5.3 Etiqueta en el nombre | `AccessibleNames`. |
+| 2.5.8 Tamaño del objetivo | Botones de `--target-min`; el enlace, 24 px de alto como en `Link`. |
+| 4.1.2 Nombre, función, valor | Elementos nativos con nombre (axe, `Default`). |
+
+### Contraste
+
+La ficha de Figma no trae cifras para la tarjeta; estas salen de los tokens. Texto `--color-text-primary` sobre la página: 15,4:1; sobre `--color-background-surface` (hover): unos 13:1. Enlace `--color-brand` sobre la página: 5,7:1; sobre la superficie en hover: 4,8:1. El anillo de foco sobre la superficie supera 3:1. Todo cumple AA; los botones mantienen las cifras de `Button`.
+
+### Pruebas manuales pendientes
+
+- VoiceOver + Safari: «Dirt, artículo»; en el rotor de encabezados aparece «Dirt»; los metadatos se leen como lista de definiciones; los botones se anuncian con el álbum («Añadir a mis álbumes: Dirt, botón») y el corazón no se lee.
+- NVDA + Firefox: «artículo, Dirt»; `H` salta al título; la lista de enlaces (`Insert` + `F7`) muestra «Ver detalles de Dirt» sin repetir textos sin contexto. Al pulsar «Añadir a mis álbumes», el foco sigue en el botón y se anuncia «Eliminar de mis álbumes: Dirt».

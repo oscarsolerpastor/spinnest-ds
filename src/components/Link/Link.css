@@ -1,0 +1,22 @@
+/* Link · Figma: Componentes · Link (set 4009:12). Solo tokens. */
+.link {
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: inherit;
+  color: var(--color-brand);
+  /* Siempre subrayado: el color no es la única pista (WCAG 1.4.1). */
+  text-decoration: underline;
+  cursor: pointer;
+  outline: none;
+}
+
+/* state=hover: en Figma no cambia el aspecto (ya va subrayado). */
+
+/* state=focus: anillo de focus/width separado focus/offset, solo con teclado. */
+.link[data-focus-visible] {
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-offset);
+}

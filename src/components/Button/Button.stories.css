@@ -1,0 +1,7 @@
+/* Solo para colocar varios botones en las stories. */
+.button-stories__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}

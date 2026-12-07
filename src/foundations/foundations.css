@@ -111,7 +111,7 @@
   color: var(--color-success);
 }
 .fd-badge--warn {
-  color: var(--color-text-primary);
+  color: var(--color-text-on-action);
   background: var(--color-action-danger-hover);
 }
 

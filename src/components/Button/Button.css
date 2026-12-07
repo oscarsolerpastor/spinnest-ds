@@ -1,0 +1,62 @@
+/* Button · Figma: Componentes · Button. Solo tokens. Sin transiciones hasta que existan sus tokens. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-family);
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-medium);
+  background: var(--color-action-primary);
+  color: var(--color-text-on-action);
+  cursor: pointer;
+  outline: none;
+}
+
+.button__icon {
+  display: inline-flex;
+}
+
+/* hover */
+.button[data-hovered] {
+  background: var(--color-action-primary-hover);
+}
+
+/* secondary */
+.button[data-variant='secondary'] {
+  background: var(--color-action-secondary);
+}
+.button[data-variant='secondary'][data-hovered] {
+  background: var(--color-action-secondary-hover);
+}
+
+/* danger */
+.button[data-variant='danger'] {
+  background: var(--color-action-danger);
+}
+.button[data-variant='danger'][data-hovered] {
+  background: var(--color-action-danger-hover);
+}
+
+/* ghost: sin fondo; en Figma el hover no cambia */
+.button[data-variant='ghost'],
+.button[data-variant='ghost'][data-hovered] {
+  background: none;
+  color: var(--color-text-primary);
+}
+
+/* focus (solo teclado): anillo fuera del botón */
+.button[data-focus-visible] {
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* disabled */
+.button[data-disabled] {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}

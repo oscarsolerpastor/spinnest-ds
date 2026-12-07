@@ -22,7 +22,7 @@ const meta = preview.meta({
 export const Palette = meta.story({
   name: 'Paleta',
   play: async ({ canvas }) => {
-    await expect(canvas.getAllByRole('figure')).toHaveLength(13);
+    await expect(canvas.getAllByRole('figure')).toHaveLength(15);
   },
 });
 
@@ -31,7 +31,7 @@ export const Roles = meta.story({
   render: () => <RoleGroups />,
   play: async ({ canvas }) => {
     await expect(canvas.getByText('color/text/primary')).toBeVisible();
-    await expect(canvas.getAllByText(/NO cumple AA/)).toHaveLength(3);
+    await expect(canvas.getAllByText(/NO cumple AA/)).toHaveLength(1);
   },
 });
 
@@ -39,7 +39,7 @@ export const Contrast = meta.story({
   name: 'Tabla de contraste',
   render: () => <ContrastTable />,
   play: async ({ canvas }) => {
-    await expect(canvas.getAllByText('Revisar')).toHaveLength(3);
+    await expect(canvas.getAllByText('Revisar')).toHaveLength(1);
   },
 });
 

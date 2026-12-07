@@ -1,0 +1,161 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as Stories from './Button.stories';
+
+<Meta of={Stories} />
+
+# Button
+
+`Estable · 1.0` · [Ver en Figma](https://www.figma.com/design/UN5ZJh6DfcubzUtEWpEHjH/?node-id=4008-95)
+
+Lanza una acción en la página: añadir un álbum, seguir a un usuario, eliminar. Si lleva a otra página, usa Link.
+
+## Variantes
+
+Cuatro variantes, según la importancia de la acción.
+
+<Canvas of={Stories.AllVariants} />
+
+### `variant="primary"`
+
+La acción principal. Solo una por formulario.
+
+<Canvas of={Stories.Primary} />
+
+### `variant="secondary"`
+
+Acciones secundarias junto a la principal.
+
+<Canvas of={Stories.Secondary} />
+
+### `variant="danger"`
+
+Acciones destructivas, como eliminar una colección.
+
+<Canvas of={Stories.Danger} />
+
+### `variant="ghost"`
+
+Sin fondo. Para acciones discretas, normalmente con icono.
+
+<Canvas of={Stories.Ghost} />
+
+### Con icono
+
+`showIcon` muestra el icono (`icon`, por defecto `Icon.Heart`) a la izquierda del texto.
+
+<Canvas of={Stories.WithIcon} />
+
+## Estados
+
+- **hover**: el fondo pasa al rol `-hover` de su variante. En `ghost` no cambia, igual que en Figma.
+- **focus**: anillo de `--focus-width` en `--color-border-focus`, separado `--focus-offset` del botón. Solo aparece con teclado.
+- **disabled**: la opacidad baja a `--opacity-disabled` (50 %) y el botón no recibe el foco.
+
+<Canvas of={Stories.Hover} />
+<Canvas of={Stories.Focus} />
+<Canvas of={Stories.Disabled} />
+
+## Anatomía
+
+1. **Icono**: opcional y decorativo; el nombre lo da el texto. Va a la izquierda, a `--space-2` del texto, y mide `--icon-size`.
+2. **Texto**: un verbo que dice qué pasa al pulsar: «Añadir a mis álbumes», «Seguir». Estilo «Botón» (`--font-size-large`, `--font-weight-medium`).
+3. **Contenedor**: píldora de `--target-min` de alto (padding `--space-2` / `--space-4`) y radio `--radius-pill`. El anillo de foco se dibuja fuera, a `--focus-offset`.
+
+## Uso
+
+**Haz**: una sola acción principal por formulario. Las demás, secundarias o fantasma.
+
+**No hagas**: no pongas dos botones principales juntos: nadie sabe cuál es el importante.
+
+## Especificación
+
+<Controls of={Stories.Primary} />
+
+### De Figma a React
+
+| Figma | Prop | Tipo | Por defecto |
+|---|---|---|---|
+| `label` | `label` | `string` (obligatoria) | — |
+| `variant` | `variant` | `'primary' \| 'secondary' \| 'danger' \| 'ghost'` | `'primary'` |
+| `showIcon` | `showIcon` | `boolean` | `false` |
+| `icon` | `icon` | `ReactNode` | `<Icon.Heart />` |
+
+Además hereda las props de `Button` de React Aria (`onPress`, `type`, `aria-*`…), salvo `children`, `className` y `style`.
+
+### Estados de Figma en código
+
+| `state` en Figma | En código |
+|---|---|
+| `default` | sin atributo |
+| `hover` | `[data-hovered]` |
+| `focus` | `[data-focus-visible]` |
+| `disabled` | `isDisabled` → `[data-disabled]` |
+
+### Tokens por parte
+
+| Parte | Propiedad | Token |
+|---|---|---|
+| Contenedor | fondo `primary` / hover | `--color-action-primary` / `--color-action-primary-hover` |
+| Contenedor | fondo `secondary` / hover | `--color-action-secondary` / `--color-action-secondary-hover` |
+| Contenedor | fondo `danger` / hover | `--color-action-danger` / `--color-action-danger-hover` |
+| Contenedor | alto mínimo | `--target-min` |
+| Contenedor | padding | `--space-2` `--space-4` |
+| Contenedor | radio | `--radius-pill` |
+| Contenedor | anillo de foco | `--focus-width`, `--focus-offset`, `--color-border-focus` |
+| Contenedor | desactivado | `--opacity-disabled` |
+| Texto | color (`ghost`) | `--color-text-on-action` (`--color-text-primary`) |
+| Texto | tipografía | `--font-family`, `--font-size-large`, `--font-weight-medium` |
+| Icono | tamaño y separación | `--icon-size`, `--space-2` |
+
+<ArgTypes of={Stories} />
+
+## Accesibilidad
+
+Patrón: [Button (WAI-ARIA APG)](https://www.w3.org/WAI/ARIA/apg/patterns/button/), consultado el 2026-12-07. Implementado con `Button` de React Aria Components, que da el `<button>` nativo, el teclado y los eventos de pulsación: no hay ARIA escrito a mano.
+
+### Teclado
+
+| Tecla | Acción | Story |
+|---|---|---|
+| `Tab` | Lleva el foco al botón; otro `Tab` sale de él. | `Focus`, `TabLeaves` |
+| `Intro` | Activa el botón. | `KeyboardEnter` |
+| `Espacio` | Activa el botón. | `KeyboardSpace` |
+
+### Roles, estados y propiedades
+
+| Atributo | Cuándo | Valor | Lo pone |
+|---|---|---|---|
+| `role="button"` | siempre | elemento `<button>` | nativo |
+| nombre accesible | siempre | el texto de `label` | nativo |
+| `disabled` | `isDisabled` | sale del orden de tabulación | React Aria |
+| `aria-hidden="true"` | icono | lo oculta al lector de pantalla | nosotros |
+| `aria-describedby` | si hay descripción | id del texto que describe | quien lo usa |
+| `aria-pressed` | no aplica | un botón que conmuta un estado será `ToggleButton` | — |
+
+### Nombre accesible y foco
+
+El nombre es el texto visible (`label`), así que contiene lo que se lee (2.5.3). Si el botón se repite en una lista, añade el objeto: «Eliminar de mis álbumes: Dirt». Un botón sin texto visible necesitará `aria-label` siempre («Cerrar menú»): hoy `label` es obligatoria y siempre se ve.
+
+Al activarlo, el foco se queda en el botón salvo que la acción abra un diálogo (el foco entra en él) o cambie de contexto. Desactivado, no recibe el foco (`DisabledSkipsTab`).
+
+### Criterios WCAG 2.2
+
+| Criterio | Cómo se cumple |
+|---|---|
+| 1.4.3 Contraste (mínimo) | Texto sobre fondo: ver Contraste. axe lo comprueba en cada story. |
+| 1.4.11 Contraste sin texto | El anillo de foco `violet-500` sobre `night` supera 3:1. |
+| 2.1.1 Teclado | `Tab`, `Intro` y `Espacio` (stories de teclado). |
+| 2.1.2 Sin trampas para el foco | `TabLeaves`. |
+| 2.4.7 Foco visible | `outline` de `--focus-width` con `[data-focus-visible]`; se ve también en `forced-colors`. |
+| 2.5.3 Etiqueta en el nombre | El nombre es el texto visible. |
+| 2.5.8 Tamaño del objetivo | Alto mínimo `--target-min` (44 px). |
+| 4.1.2 Nombre, función, valor | `<button>` nativo con su nombre. |
+
+### Contraste
+
+Texto `on-action` sobre el fondo: `primary` 6,6:1 (hover 8,6:1), `secondary` 5,6:1 (hover 8,3:1), `danger` 5,6:1 (hover 7,6:1). `ghost`: `text-primary` sobre `night`, 15,4:1. Todas cumplen AA.
+
+### Pruebas manuales pendientes
+
+- VoiceOver + Safari: «Añadir a mis álbumes, botón»; desactivado, «atenuado». El icono no se anuncia.
+- NVDA + Firefox: «Añadir a mis álbumes, botón»; desactivado, «no disponible». El icono no se anuncia.

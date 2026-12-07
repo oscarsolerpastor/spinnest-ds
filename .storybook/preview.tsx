@@ -11,6 +11,8 @@ export default definePreview({
     backgrounds: { options: {}, disable: true },
     docs: { theme: themes.dark },
     layout: 'padded',
+    // Cualquier violación de axe hace fallar el test de la story (no solo avisa).
+    a11y: { test: 'error' },
     controls: {
       matchers: {
        color: /(background|color)$/i,

@@ -4,7 +4,7 @@ Rellénalo con el usuario antes de tocar Figma. Lo que no sepas, pregúntalo; no
 
 | Campo | Respuesta |
 |---|---|
-| **Nombre** (castellano, como se verá en Figma) | |
+| **Nombre** (inglés y PascalCase, igual en Figma y en React: `AlbumCard`) | |
 | **Propósito** (una frase: «Muestra…», «Lanza…», «Informa…») | |
 | **Cuándo NO usarlo** (y qué usar en su lugar) | |
 | **Variantes** (propiedad `variant`, si hay más de una: `primary`, `secondary`…) | |
@@ -13,7 +13,7 @@ Rellénalo con el usuario antes de tocar Figma. Lo que no sepas, pregúntalo; no
 | **Propiedades de texto** (nombre y valor por defecto) | |
 | **Propiedades booleanas** (`show…`, en inglés y camelCase) | |
 | **Intercambio de instancia** (`Icono`…) y componente por defecto | |
-| **Componentes que reutiliza** (iconos, Botón, Contador…) | |
+| **Componentes que reutiliza** (iconos, Button, Counter…) | |
 | **Partes de la anatomía** (nombre + regla de cada una) | |
 | **Haz** (ejemplo correcto + frase) | |
 | **No hagas** (ejemplo incorrecto + frase) | |

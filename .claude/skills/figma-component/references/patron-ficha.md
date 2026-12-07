@@ -1,6 +1,6 @@
 # Patrón de la Ficha del componente (página `↳ <Nombre>`)
 
-Ejemplo canónico: página `↳ Botón`, frame `Ficha del componente` (nodo `4011:2`). Ante cualquier duda, inspecciónalo con `get_metadata` y `get_screenshot`.
+Ejemplo canónico: página `↳ Button`, frame `Ficha del componente` (nodo `4011:2`). Ante cualquier duda, inspecciónalo con `get_metadata` y `get_screenshot`.
 
 **Plantilla en Figma:** la página `Plantilla · Ficha de componente` (después de `Documentación`, frame `4035:3`) tiene la misma ficha con huecos discontinuos en lugar de instancias y, en cada texto, la indicación de qué escribir. Es para quien documente a mano (duplicar la página, renombrarla `↳ Nombre`, moverla antes de `Documentación`) y sirve de referencia de redacción. La skill no la duplica: genera la ficha con `ficha.js`, que produce la misma estructura. Si cambias el patrón, cambia `ficha.js` y regenera la plantilla con `SPEC.plantilla = true` (ver al final).
 
@@ -48,7 +48,7 @@ Ficha del componente        1600 px, vertical, gap space/10, padding 64 (sin tok
 
 ## Cómo se escriben los textos
 
-- **Descripción**: verbo + qué hace + cuándo usar otro componente. «Lanza una acción en la página: añadir un álbum, seguir a un usuario, eliminar. Si lleva a otra página, usa Enlace.»
+- **Descripción**: verbo + qué hace + cuándo usar otro componente. «Lanza una acción en la página: añadir un álbum, seguir a un usuario, eliminar. Si lleva a otra página, usa Link.»
 - **Explicación de Variantes**: «Cuatro variantes en cuatro estados. Propiedades: variant, state, label, showIcon e icon. En hover el fondo cambia al rol -hover; en focus se dibuja un anillo de 2 px separado 2 px; en disabled la opacidad baja al 50 %.» Las propiedades y los valores se escriben tal cual (inglés, camelCase); el resto de la frase, en castellano.
 - **Anatomía**: una regla por parte, con su medida y su token: «Píldora de 44 px de alto (padding 8 / 16 px) y radio radius/pill.»
 - **Haz / No hagas**: una frase imperativa y concreta; el ejemplo usa instancias reales con textos del dominio.
@@ -60,7 +60,7 @@ Ficha del componente        1600 px, vertical, gap space/10, padding 64 (sin tok
 ```js
 const SPEC = {
   maestroId: '4008:95',               // set (o componente) principal
-  nombre: 'Botón',                    // título de la ficha y página «↳ Botón»
+  nombre: 'Button',                   // título de la ficha y página «↳ Button»
   estado: 'Estable · 1.0',
   descripcion: 'Lanza una acción en la página: …',
   // nota: '…',                       // opcional; por defecto «El componente maestro está en la página Componentes · <nombre>»
@@ -110,5 +110,5 @@ Para regenerar la plantilla: borra la página `Plantilla · Ficha de componente`
 ## Después de construir
 
 1. `auditar.js` con `RAIZ_ID = fichaId`: 0 incidencias.
-2. Una captura (`get_screenshot` de la ficha) y compárala con la de `↳ Botón`: textos sin cortar, nada solapado, marcadores de anatomía sobre la parte correcta.
+2. Una captura (`get_screenshot` de la ficha) y compárala con la de `↳ Button`: textos sin cortar, nada solapado, marcadores de anatomía sobre la parte correcta.
 3. Corrige solo lo que falle, con un script dirigido; no rehagas la ficha.

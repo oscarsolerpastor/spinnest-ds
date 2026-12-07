@@ -15,7 +15,7 @@ const familias = (familiasFrame ? familiasFrame.children : []).map((f) => {
   return { familia: f.name, id: f.id, maestro: m ? { id: m.id, type: m.type, variantes: m.type === 'COMPONENT_SET' ? m.children.length : 1 } : null };
 });
 const iconos = pagina.findAllWithCriteria({ types: ['COMPONENT'] })
-  .filter((c) => c.name.startsWith('Icono/'))
+  .filter((c) => c.name.startsWith('Icon/'))
   .map((c) => ({ id: c.id, name: c.name }));
 
 const colecciones = await figma.variables.getLocalVariableCollectionsAsync();

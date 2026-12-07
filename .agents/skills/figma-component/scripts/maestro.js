@@ -1,6 +1,6 @@
 // maestro.js · Pégalo después de tokens.js. Crea la familia del componente en la página Componentes.
 
-// Capa «anillo de foco» como la del Botón: rectángulo absoluto 4 px fuera, trazo focus/width en color/border/focus.
+// Capa «anillo de foco» como la de Button: rectángulo absoluto 4 px fuera, trazo focus/width en color/border/focus.
 function anilloFoco(T, variante, nombreRadio) {
   const r = figma.createRectangle();
   r.name = 'anillo de foco';

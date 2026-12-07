@@ -14,13 +14,13 @@ familia · <Nombre>            FRAME, auto-layout vertical, gap space/4
 
 El set conserva el aspecto por defecto de Figma (trazo discontinuo violeta): no le añadas relleno ni trazo. `scripts/maestro.js` crea la familia, combina las variantes, las coloca en rejilla y la sitúa debajo de la última familia.
 
-Componentes compuestos (como Navegación) son **varias familias** (`Elemento de navegación`, `Contador`, `Cabecera`, `Pie de página`) documentadas en una sola página `↳`.
+Componentes compuestos (como Navigation) son **varias familias** (`NavItem`, `Counter`, `Header`, `Footer`) documentadas en una sola página `↳`.
 
-Iconos: componentes sueltos `Icono/<Nombre>` de 24×24 en `familia · Iconos`. Un icono nuevo se pide al usuario o se genera con `generate_vector_illustration`; nunca se dibuja dentro de otro componente.
+Iconos: componentes sueltos `Icon/<Name>` (inglés, PascalCase: `Icon/Heart`, `Icon/ArrowDown`) de 24×24 en `familia · Icons`. Un icono nuevo se pide al usuario o se genera con `generate_vector_illustration`; nunca se dibuja dentro de otro componente.
 
 ## Nombres
 
-- Set: el nombre del componente, en castellano y con mayúscula inicial solo en la primera palabra: `Botón`, `Campo de texto`, `Tarjeta de álbum`.
+- Set: el nombre del componente en inglés y PascalCase, el mismo que tendrá en React: `Button`, `TextField`, `AlbumCard`. Si React Aria Components tiene un componente equivalente, usa su nombre (`TextField`, `Checkbox`, `Slider`). Su página es `↳ <Nombre>` y su familia `familia · <Nombre>`.
 - **Propiedades y valores, en inglés y en camelCase**, exactamente como se llaman en el código (React + Storybook). Así Figma y código usan los mismos nombres:
   - Propiedades: `variant`, `state`, `label`, `showIcon`. Las booleanas de visibilidad empiezan por `show…`; las de situación, por `is…` (`isAdded`, `isFollowing`).
   - Valores de variante: en minúsculas y kebab-case: `primary`, `single-line`, `mobile-open`. Una variante de dos valores sí/no se escribe `false` / `true` (Figma la muestra como interruptor).
@@ -33,17 +33,17 @@ Iconos: componentes sueltos `Icono/<Nombre>` de 24×24 en `familia · Iconos`. U
 
 | Propiedad | Tipo | Valores / por defecto vistos |
 |---|---|---|
-| `variant` | VARIANT | Botón: `primary`, `secondary`, `danger`, `ghost` · Campo de texto: `single-line`, `multiline`, `select` · Mensaje: `error`, `success` |
-| `state` | VARIANT | `default`, `hover`, `focus`, `disabled`, `active`, `selected`, `inactive` (Campo de texto: `default`, `focus`, `filled`, `invalid`) |
-| `isAdded` | VARIANT | `false`, `true` (Tarjeta de álbum: si el álbum está en la colección) |
-| `isFollowing` | VARIANT | `false`, `true` (Tarjeta de usuario) |
+| `variant` | VARIANT | Button: `primary`, `secondary`, `danger`, `ghost` · TextField: `single-line`, `multiline`, `select` · Message: `error`, `success` |
+| `state` | VARIANT | `default`, `hover`, `focus`, `disabled`, `active`, `selected`, `inactive` (TextField: `default`, `focus`, `filled`, `invalid`) |
+| `isAdded` | VARIANT | `false`, `true` (AlbumCard: si el álbum está en la colección) |
+| `isFollowing` | VARIANT | `false`, `true` (UserCard) |
 | `device` | VARIANT | `desktop`, `mobile`, `mobile-open` |
 | `label` | TEXT | texto visible del control (y etiqueta de un campo) |
-| `value`, `description`, `message` | TEXT | valor de un campo o contador, texto de ayuda, texto de un Mensaje |
+| `value`, `description`, `message` | TEXT | valor de un campo o contador, texto de ayuda, texto de un Message |
 | `title`, `name`, `artist`, `username`, `summary` | TEXT | datos de tarjeta |
 | `startValue`, `endValue`, `minValue`, `maxValue` | TEXT | rango seleccionado y límites de un deslizador (nombres de React Aria) |
 | `showIcon`, `showWishlist`, `showCounter`, `showEdit`, `showMarks` | BOOLEAN | visibilidad de una capa opcional |
-| `icon` | INSTANCE_SWAP | por defecto `Icono/Corazón` |
+| `icon` | INSTANCE_SWAP | por defecto `Icon/Heart` |
 
 El estado de reposo es siempre `default`. Si necesitas una propiedad o un valor que no está en la tabla, usa el nombre que tiene en React Aria Components (`isDisabled` → valor `disabled`, `isSelected` → `selected`, `isInvalid` → `invalid`) y pregunta antes de crearlo.
 
@@ -65,7 +65,7 @@ El estado de reposo es siempre `default`. Si necesitas una propiedad o un valor 
 - Enlaza **todas** las medidas: `itemSpacing` y `padding*` → `space/*`; radios → `radius/*`; grosores de trazo → `border/width` o `focus/width`; alto mínimo de un control táctil → `target/min`.
 - Rellenos y trazos → variables de **Roles**. Textos: estilo de texto + relleno `color/text/*`.
 - Las propiedades TEXT, BOOLEAN e INSTANCE_SWAP se crean en el set y se enlazan en cada variante a la capa por su nombre (`maestro.js` → `propiedades`).
-- `description` del set: una frase de propósito y, si aplica, cuándo usar otro componente. Ejemplo real: «Lanza una acción: añadir un álbum, seguir a un usuario, eliminar. Si lleva a otra página, usa Enlace.» Las variantes no llevan descripción.
+- `description` del set: una frase de propósito y, si aplica, cuándo usar otro componente. Ejemplo real: «Lanza una acción: añadir un álbum, seguir a un usuario, eliminar. Si lleva a otra página, usa Link.» Las variantes no llevan descripción.
 
 ## Ejemplo de llamada (tokens.js + maestro.js + esto)
 
@@ -85,8 +85,8 @@ for (const variant of ['neutral', 'brand']) {
   }
 }
 return await crearFamilia(T, {
-  nombre: 'Etiqueta',
-  descripcion: 'Clasifica un álbum por género o formato. No es interactiva: para filtrar usa Botón.',
+  nombre: 'Tag',
+  descripcion: 'Clasifica un álbum por género o formato. No es interactiva: para filtrar usa Button.',
   variantes,
   columnas: 2,
   propiedades: [{ nombre: 'label', tipo: 'TEXT', defecto: 'Rock', capa: 'texto' }],

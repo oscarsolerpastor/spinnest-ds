@@ -1,5 +1,5 @@
 // ficha.js · Pégalo después de tokens.js y termina con: return await crearFicha(SPEC);
-// Construye la página «↳ <nombre>» y su «Ficha del componente» con el patrón de la página ↳ Botón.
+// Construye la página «↳ <nombre>» y su «Ficha del componente» con el patrón de la página ↳ Button.
 // El formato de SPEC está en references/patron-ficha.md.
 
 const ICONO_HAZ = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12.5L9.5 17L19 7" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';

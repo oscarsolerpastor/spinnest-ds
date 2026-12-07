@@ -252,6 +252,23 @@ export const TabLeaves = meta.story({
   },
 });
 
+// Figma: la tarjeta mide size/card. En un contenedor ancho no pasa de ahí y la portada sigue cuadrada.
+export const WideContainer = meta.story({
+  play: async ({ canvas, canvasElement }) => {
+    const probe = document.createElement('div');
+    probe.style.width = 'var(--size-card)';
+    canvasElement.append(probe);
+    const sizeCard = probe.getBoundingClientRect().width;
+    probe.remove();
+
+    await expect(canvasElement.getBoundingClientRect().width).toBeGreaterThan(sizeCard);
+    await expect(canvas.getByRole('article').getBoundingClientRect().width).toBe(sizeCard);
+    const cover = canvas.getByRole('img').getBoundingClientRect();
+    await expect(cover.width).toBe(cover.height);
+    await expect(cover.width).toBeLessThan(sizeCard);
+  },
+});
+
 // Contrato · «Sin scroll horizontal a 320 px» (1.4.10)
 export const Narrow = meta.story({
   globals: { viewport: { value: 'mobile1', isRotated: false } },

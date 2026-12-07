@@ -54,7 +54,7 @@ Un título largo se corta con puntos suspensivos, pero el lector de pantalla lo 
 3. **Metadatos**: artista, año, género y discográfica en estilo Cuerpo (`--font-size-body`), una línea cada uno. Es una lista de definiciones (`<dl>`): «Artista:» es el término y «Alice In Chains», el valor.
 4. **Acciones**: `Link` «Ver detalles», `Button` de colección (`primary` o `secondary`) y `Button` `ghost` de wishlist con `Icon.Heart`.
 
-Contenedor: columna con separación `--space-2`, relleno `--space-4` y radio `--radius-card`. El ancho lo da el contenedor de la tarjeta (en Figma, 272 px).
+Contenedor: columna con separación `--space-2`, relleno `--space-4` y radio `--radius-card`. Mide como máximo `--size-card` (272 px, el ancho de Figma), así que la portada no pasa de 240 px; en pantallas más estrechas ocupa el ancho de su contenedor.
 
 ## Uso
 
@@ -97,6 +97,7 @@ En Figma, año, género, discográfica, portada y enlace son textos e imágenes 
 | Parte | Propiedad | Token |
 |---|---|---|
 | Contenedor | fondo en hover | `--color-background-surface` |
+| Contenedor | ancho máximo | `--size-card` |
 | Contenedor | relleno · separación · radio | `--space-4` · `--space-2` · `--radius-card` |
 | Portada | radio · sombra | `--radius-card` · `--elevation-image` |
 | Título | color · tipografía | `--color-text-primary` · `--font-size-large`, `--font-weight-medium`, `--line-height-large` |

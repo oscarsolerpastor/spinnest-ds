@@ -1,5 +1,8 @@
 /* AlbumCard · Figma: Componentes · AlbumCard (set 4010:315). Solo tokens. */
 .album-card {
+  /* Ancho de Figma (size/card) como máximo; en pantallas estrechas, el del contenedor. */
+  width: 100%;
+  max-width: var(--size-card);
   min-width: 0;
 }
 

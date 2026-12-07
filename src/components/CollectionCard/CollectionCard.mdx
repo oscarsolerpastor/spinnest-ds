@@ -1,0 +1,183 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as Stories from './CollectionCard.stories';
+
+<Meta of={Stories} />
+
+# CollectionCard
+
+`Estable · 1.0` · [Ver en Figma](https://www.figma.com/design/UN5ZJh6DfcubzUtEWpEHjH/?node-id=4010-354)
+
+Resume una colección: mosaico de hasta cuatro portadas, nombre, descripción y enlace. El botón Editar solo lo ve su autor.
+
+**Los datos de los ejemplos son variables.** *Grunge 90’s* es la colección de ejemplo de la ficha de Figma. El nombre, la descripción, las portadas y los enlaces llegan cada uno por su prop (`name`, `description`, `covers`, `href`, `editHref`). Las portadas de los ejemplos son marcadores de posición (los degradados de Figma), no portadas reales: en la app son las de los álbumes de la colección.
+
+## Variantes
+
+Dos variantes: con o sin el botón Editar (`showEdit`).
+
+<Canvas of={Stories.AllVariants} />
+
+### `showEdit={false}`
+
+Es lo que ve cualquiera que no sea el autor de la colección.
+
+<Canvas of={Stories.Default} />
+
+### `showEdit`
+
+Es lo que ve el autor: debajo del enlace aparece «Editar Colección», que lleva a la pantalla de edición (`editHref`).
+
+<Canvas of={Stories.WithEdit} />
+
+## Estados
+
+- **default**: sin fondo, la tarjeta se funde con la página. Los huecos vacíos del mosaico usan `--color-background-surface`.
+- **hover**: la tarjeta se rellena con `--color-background-surface` y los huecos pasan a `--color-background-page` para que se sigan viendo. Solo con ratón: en táctil no se activa.
+- El enlace hereda los estados de `Link`. «Editar Colección» hereda los de `Button` `secondary` (hover y anillo de foco).
+
+<Canvas of={Stories.Hover} />
+
+El mosaico muestra como mucho cuatro portadas, las más recientes. Si hay menos, los huecos quedan vacíos.
+
+<Canvas of={Stories.MoreThanFourCovers} />
+<Canvas of={Stories.OneCover} />
+<Canvas of={Stories.NoCovers} />
+
+Un nombre largo se corta con puntos suspensivos, pero el lector de pantalla lo lee entero.
+
+<Canvas of={Stories.LongName} />
+
+## Anatomía
+
+1. **Mosaico**: rejilla de 2 × 2 con separación `--space-2`. Las portadas son cuadradas (`aspect-ratio: 1`), con radio `--radius-md`. Si hay menos de cuatro, cada hueco que falta es un cuadrado vacío.
+2. **Nombre**: encabezado (`h3` por defecto) con el estilo Título de tarjeta (`--font-size-large`, `--font-weight-medium`, `--line-height-large`). Va en una sola línea con puntos suspensivos.
+3. **Descripción**: estilo Cuerpo (`--font-size-body`), en una línea. Es opcional: si no hay descripción, no se muestra.
+4. **Acciones**: `Link` «Ver colección» y, si eres el autor, «Editar Colección», un enlace con el aspecto de `Button` `secondary`.
+
+Contenedor: columna con separación `--space-2`, relleno `--space-4` y radio `--radius-card`. El ancho lo da el contenedor de la tarjeta (en Figma, 272 px).
+
+## Uso
+
+**Haz**: muestra Editar solo al autor de la colección (comparando `userId`).
+
+<Canvas of={Stories.Default} />
+
+**No hagas**: no enseñes «Editar Colección» a quien no es el autor, porque llevaría a una pantalla que no puede usar.
+
+## Especificación
+
+<Controls of={Stories.WithEdit} />
+
+### De Figma a React
+
+| Figma | Prop | Tipo | Por defecto |
+|---|---|---|---|
+| `name` | `name` | `string` (obligatoria) | — |
+| `description` | `description` | `string`: sin valor, no se muestra | — |
+| `showEdit` | `showEdit` | `boolean` | `false` |
+| `state` | no es una prop | ver la tabla siguiente | — |
+| — | `covers` | `{ src: string; alt: string }[]`, de la portada más reciente a la más antigua; se muestran las cuatro primeras | `[]` |
+| — | `href` | `string` (obligatoria): destino de «Ver colección» | — |
+| — | `editHref` | `string`: destino de «Editar Colección». Si `showEdit` está activo y falta `editHref`, el enlace no se muestra | — |
+| — | `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` |
+
+En Figma, las portadas y los enlaces son ejemplos y no tienen propiedad. En código son props para que la tarjeta pueda mostrar cualquier colección.
+
+### Estados de Figma en código
+
+| `state` en Figma | En código |
+|---|---|
+| `default` | sin atributo |
+| `hover` | `[data-hovered]` en `.collection-card__surface` (`Group` de React Aria, con `role="presentation"`) |
+
+### Tokens por parte
+
+| Parte | Propiedad | Token |
+|---|---|---|
+| Contenedor | fondo en hover | `--color-background-surface` |
+| Contenedor | relleno · separación · radio | `--space-4` · `--space-2` · `--radius-card` |
+| Mosaico | separación · radio de cada portada | `--space-2` · `--radius-md` |
+| Hueco vacío | fondo · fondo en hover | `--color-background-surface` · `--color-background-page` |
+| Nombre | color · tipografía | `--color-text-primary` · `--font-size-large`, `--font-weight-medium`, `--line-height-large` |
+| Descripción | color · tipografía | `--color-text-primary` · `--font-size-body`, `--font-weight-regular` |
+| Acciones | el resto | lo ponen `Link` y los estilos de `Button` (`.button[data-variant='secondary']`) |
+
+<ArgTypes of={Stories} />
+
+## Accesibilidad
+
+Patrón: la [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/) no tiene patrón de tarjeta (consultado el 2026-12-07). La tarjeta es HTML semántico (`<article>`, encabezado, `<img>`). Sus dos acciones llevan a otra página, así que las dos son enlaces ([patrón Link](https://www.w3.org/WAI/ARIA/apg/patterns/link/)), hechos con `Link` de React Aria Components. El único ARIA escrito a mano son los `aria-label` de los enlaces, el `aria-labelledby` del artículo y el `aria-hidden` de los huecos.
+
+En la ficha de Figma, «Editar Colección» es un `Button`, pero lleva a una pantalla de edición. Según la APG, lo que lleva a otra página es un enlace, y se decidió con el equipo que fuera un enlace con el aspecto de `Button` `secondary`.
+
+### Teclado
+
+| Tecla | Acción | Story |
+|---|---|---|
+| `Tab` | Recorre «Ver colección» y, si está, «Editar Colección», en ese orden. | `TabOrder` |
+| `Tab` (tras el último) | Sale de la tarjeta y pasa a la siguiente. | `TabLeaves` |
+| `Intro` en «Ver colección» | Lleva a la colección. | `KeyboardEnterLink` |
+| `Intro` en «Editar Colección» | Lleva a la pantalla de edición. | `KeyboardEnterEdit` |
+| `Mayús` + `F10` (opcional en la APG) | Abre el menú contextual del enlace. Lo da el navegador porque es un `<a href>` nativo. | revisión manual |
+
+`Espacio` no activa «Editar Colección»: es un enlace y se comporta como tal, aunque parezca un botón.
+
+### Roles, estados y propiedades
+
+| Atributo | Elemento | Valor | Story |
+|---|---|---|---|
+| `article` con `aria-labelledby` | tarjeta | nombre = nombre de la colección | `Default` |
+| encabezado | nombre | `h3` por defecto; `headingLevel` lo cambia | `Default`, `HeadingLevel` |
+| `alt` | cada portada | nombre del álbum | `Default`, `MoreThanFourCovers` |
+| `aria-hidden="true"` | huecos vacíos | decorativos | `Default`, `OneCover`, `NoCovers` |
+| `link` + `aria-label` | «Ver colección» y «Editar Colección» | texto visible + colección | `AccessibleNames`, `WithEdit` |
+| `role="presentation"` | superficie (`Group`) | solo visual, para el hover | `Hover` |
+
+### Nombre accesible y foco
+
+Cada portada se anuncia con el nombre de su álbum, así se sabe qué discos tiene la colección. Los huecos vacíos no se anuncian.
+
+Las acciones se repiten en cada tarjeta de la lista. Por eso su nombre lleva la colección y **empieza por el texto visible** (criterio 2.5.3): «Ver colección Grunge 90’s» y «Editar Colección: Grunge 90’s».
+
+El foco recorre las acciones en el orden visual. La tarjeta entera no se puede pulsar con el ratón: se entra por el enlace, igual que con el teclado. Es un cambio respecto a la ficha de Figma, donde en código se podía hacer clic en toda la tarjeta (`onClick`); se decidió quitarlo para evitar clics por error.
+
+### Criterios WCAG 2.2
+
+| Criterio | Cómo se cumple |
+|---|---|
+| 1.1.1 Contenido no textual | Cada portada tiene como `alt` el nombre del álbum; los huecos están ocultos. |
+| 1.3.1 Información y relaciones | `article` y encabezado real. |
+| 1.4.3 Contraste | Ver Contraste. axe lo comprueba en cada story. |
+| 1.4.10 Reajuste | Sin scroll horizontal a 320 px (`Narrow`). |
+| 2.1.1 Teclado | Stories de teclado. |
+| 2.1.2 Sin trampas para el foco | `TabLeaves`. |
+| 2.4.3 Orden del foco | `TabOrder`. |
+| 2.4.4 Propósito de los enlaces | El nombre de cada enlace incluye la colección (`AccessibleNames`). |
+| 2.4.7 Foco visible | Anillo de `Link` y de `Button` (`TabOrder`). |
+| 2.5.3 Etiqueta en el nombre | `AccessibleNames`. |
+| 2.5.8 Tamaño del objetivo | «Editar Colección» mide `--target-min` de alto; el enlace, 24 px de alto, como `Link`. |
+| 4.1.2 Nombre, función, valor | Elementos nativos con nombre (axe, `Default`). |
+
+### Contraste
+
+La ficha de Figma no trae cifras para la tarjeta; estas salen de los tokens:
+
+| Elemento | Sobre la página | Sobre `--color-background-surface` (hover) |
+|---|---|---|
+| Texto `--color-text-primary` | 15,4:1 | unos 13:1 |
+| Enlace `--color-brand` | 5,7:1 | 4,8:1 |
+
+El anillo de foco supera 3:1 sobre la superficie. «Editar Colección» tiene las cifras de `Button` `secondary`.
+
+Los huecos vacíos son decorativos, así que no les aplica el criterio 1.4.11.
+
+### Pruebas manuales pendientes
+
+- **VoiceOver + Safari:**
+  - Se anuncia «Grunge 90’s, artículo».
+  - Las portadas se leen como «Dirt, imagen», «Nevermind, imagen» y «Ten, imagen»; el hueco vacío no se lee.
+  - En el rotor de encabezados aparece «Grunge 90’s».
+  - «Editar Colección: Grunge 90’s» se anuncia como enlace.
+- **NVDA + Firefox:**
+  - `H` salta al nombre de la colección.
+  - La lista de enlaces (`Insert` + `F7`) muestra «Ver colección Grunge 90’s» y «Editar Colección: Grunge 90’s», sin textos repetidos que no se entiendan fuera de la tarjeta.

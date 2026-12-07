@@ -1,0 +1,7 @@
+/* Solo para colocar varias tarjetas en las stories. */
+.collection-card-stories__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-4);
+}

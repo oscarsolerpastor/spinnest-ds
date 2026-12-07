@@ -1,0 +1,133 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as Stories from './Link.stories';
+
+<Meta of={Stories} />
+
+# Link
+
+`Estable · 1.0` · [Ver en Figma](https://www.figma.com/design/UN5ZJh6DfcubzUtEWpEHjH/?node-id=4009-12)
+
+Lleva a otra página: «Ver detalles», «Ver colección», «Regístrate aquí». Si lanza una acción, usa `Button`.
+
+## Variantes
+
+Una sola variante. El texto va siempre subrayado y en `color/brand`.
+
+<Canvas of={Stories.Default} />
+
+### Dentro de un párrafo
+
+Se distingue del texto que lo rodea por el subrayado, no solo por el color.
+
+<Canvas of={Stories.InParagraph} />
+
+## Estados
+
+- **default**: subrayado, en `color/brand`.
+- **hover**: no cambia el aspecto; ya va subrayado.
+- **focus**: anillo de 2 px separado 2 px, solo con el teclado.
+- Visitado no cambia de color.
+
+<Canvas of={Stories.Hover} />
+<Canvas of={Stories.Focus} />
+
+## Anatomía
+
+1. **Texto**: describe el destino. Estilo `Enlace`: `--font-size-body`, `--font-weight-regular`, en `--color-brand` (5,7:1 sobre el fondo). Margen lateral de `--space-1` y radio `--radius-sm`, para que el anillo de foco no pegue con las letras.
+2. **Subrayado**: siempre visible, dentro y fuera de un párrafo. Así el color no es la única pista de que es un enlace.
+
+## Uso
+
+**Haz**: escribe un texto que anticipe el destino: «Ver colección», «Regístrate aquí».
+
+**No hagas**: no uses textos genéricos («Haz clic aquí»): un lector de pantalla los lista sin contexto.
+
+<Canvas of={Stories.WithAriaLabel} />
+
+Si el mismo texto se repite en una lista de tarjetas, añade `aria-label` con el objeto, empezando por el texto visible: «Ver detalles de Dirt».
+
+## Especificación
+
+<Controls of={Stories.Default} />
+
+### De Figma a React
+
+| Figma | Prop | Tipo | Por defecto |
+|---|---|---|---|
+| `label` | `label` | `string` | obligatoria (en Figma, «Ver detalles») |
+| `state` | no es una prop | ver la tabla siguiente | — |
+| — | `href` | `string` | obligatoria: un Link siempre lleva a otra página |
+
+Además acepta las props de `Link` de React Aria (`onPress`, `target`, `rel`, `aria-label`, `routerOptions`…), salvo `className`, `style`, `render` e `isDisabled`: los estilos los pone el sistema y Figma no tiene estado deshabilitado.
+
+**Enrutador.** Para navegar sin recargar la página, envuelve la app en `RouterProvider` de React Aria con la función `navigate` de tu enrutador (por ejemplo, `useNavigate` de React Router). Sin él, el enlace hace una navegación normal del navegador.
+
+### Estados de Figma en código
+
+| `state` en Figma | En código |
+|---|---|
+| `default` | sin atributo |
+| `hover` | `[data-hovered]` (sin cambio visual) |
+| `focus` | `[data-focus-visible]` |
+
+### Tokens por parte
+
+| Parte | Propiedad | Token |
+|---|---|---|
+| Texto | color | `--color-brand` |
+| Texto | tamaño · peso | `--font-size-body` · `--font-weight-regular` |
+| Contenedor | margen lateral | `--space-1` |
+| Contenedor | radio | `--radius-sm` |
+| Anillo de foco | grosor · color | `--focus-width` · `--color-border-focus` |
+| Anillo de foco | separación | `--focus-offset` |
+
+<ArgTypes of={Stories} />
+
+## Accesibilidad
+
+Patrón: [Link (WAI-ARIA APG)](https://www.w3.org/WAI/ARIA/apg/patterns/link/), consultado el 2026-12-07. Implementado con `Link` de React Aria Components, que con `href` pinta un `<a>` nativo: el rol, la navegación y el menú contextual los da el navegador, sin ARIA a mano.
+
+### Teclado
+
+| Tecla | Acción | Story |
+|---|---|---|
+| `Tab` | Lleva el foco al enlace y, después, al siguiente elemento. | `Focus`, `KeyboardTabOut` |
+| `Intro` | Activa el enlace y lleva a su destino. | `KeyboardEnter` |
+| `Espacio` | No hace nada: un enlace no es un botón. | `KeyboardSpace` |
+| `Mayús` + `F10` | Opcional en la APG: abre el menú contextual. Lo da el navegador en un `<a>` nativo; no se prueba de forma automática. | — |
+
+### Roles, estados y propiedades
+
+| Atributo | Cuándo | Valor | Story |
+|---|---|---|---|
+| `role="link"` | siempre | implícito en `<a href>` | `Default` |
+| `href` | siempre | el destino | `Default` |
+| `aria-label` | si el texto se repite en una lista | «Ver detalles de Dirt» | `WithAriaLabel` |
+
+### Nombre accesible y foco
+
+El nombre es el texto visible (`label`). Si se repite en varias tarjetas, `aria-label` añade el objeto y empieza por el texto visible (2.5.3). El foco llega con `Tab` en el orden del documento; activar el enlace navega y el foco pasa a la página de destino. El anillo solo aparece con el teclado (`PointerFocus`).
+
+### Criterios WCAG 2.2
+
+| Criterio | Cómo se cumple |
+|---|---|
+| 1.4.1 Uso del color | Siempre subrayado (`Default`, `InParagraph`). |
+| 1.4.3 Contraste | `--color-brand` sobre `--color-background-page`: 5,7:1. |
+| 2.1.1 Teclado | `Intro` activa (`KeyboardEnter`). |
+| 2.1.2 Sin trampas | `Tab` sale del enlace (`KeyboardTabOut`). |
+| 2.4.4 Propósito de los enlaces | Textos que anticipan el destino; `aria-label` en listas. |
+| 2.4.7 Foco visible | Anillo de `--focus-width` en `--color-border-focus` (`Focus`). |
+| 2.5.3 Etiqueta en el nombre | El nombre contiene el texto visible (`WithAriaLabel`). |
+| 2.5.8 Tamaño del objetivo | 24 px de alto, como en Figma. Los enlaces dentro de un texto están exentos. |
+| 4.1.2 Nombre, función, valor | `<a href>` nativo con nombre (`Default`, axe). |
+
+### Contraste
+
+- Texto sobre el fondo de página: 5,7:1 (cifra de la ficha de Figma). Cumple AA.
+- `--color-brand` frente a `--color-text-primary`: unos 2,7:1, por debajo de 3:1. Por eso el subrayado es obligatorio: sin él, un enlace dentro de un párrafo solo se distinguiría por el color.
+
+### Pruebas manuales pendientes
+
+- VoiceOver + Safari: «Ver detalles, enlace»; en el rotor de enlaces, cada uno con su texto («Ver detalles de Dirt»).
+- NVDA + Firefox: «enlace, Ver detalles»; `Intro` navega y la lista de enlaces (`Insert` + `F7`) no repite textos sin contexto.

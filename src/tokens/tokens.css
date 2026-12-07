@@ -79,6 +79,7 @@
   --radius-pill: 9999px;
   --border-width: 2px;
   --focus-width: 2px;
+  --focus-offset: 2px;
   --target-min: 44px;
 
   /* Elevación (Elevación/Imagen) */

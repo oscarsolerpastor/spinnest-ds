@@ -310,6 +310,12 @@ export const shapeTokens = [
     usage: 'Los campos al recibir foco dibujan un borde de 2 px con color/border/focus. Hoy el código lo hace con ring-2; no lo quites nunca.',
   },
   {
+    figma: 'focus/offset',
+    variable: '--focus-offset',
+    value: '2 px',
+    usage: 'Separación entre el componente y su anillo de foco (outline-offset). El anillo queda 4 px fuera, con trazo de focus/width.',
+  },
+  {
     figma: 'border/width',
     variable: '--border-width',
     value: '2 px',

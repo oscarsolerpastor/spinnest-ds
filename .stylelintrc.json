@@ -1,0 +1,40 @@
+{
+  "$comment": "Solo tokens (AGENTS.md, regla 2). Nada de colores ni medidas a mano fuera de src/tokens/. No edites este archivo para hacer pasar un cambio: define el token en Figma y en src/tokens/.",
+  "plugins": ["stylelint-declaration-strict-value"],
+  "ignoreFiles": ["src/tokens/**", "node_modules/**", "dist/**", "storybook-static/**"],
+  "rules": {
+    "color-no-hex": [true, { "message": "Color en crudo: usa un rol de color, var(--color-*)." }],
+    "color-named": ["never", { "message": "Color con nombre: usa un rol de color, var(--color-*)." }],
+    "function-disallowed-list": [
+      ["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch", "color", "color-mix", "light-dark"],
+      { "message": "Función de color en crudo: usa un rol de color, var(--color-*)." }
+    ],
+    "unit-disallowed-list": [
+      [
+        "px", "rem", "em", "ex", "ch", "cap", "ic", "lh", "rlh",
+        "pt", "pc", "cm", "mm", "in", "Q",
+        "vw", "vh", "vi", "vb", "vmin", "vmax",
+        "svw", "svh", "lvw", "lvh", "dvw", "dvh",
+        "cqw", "cqh", "cqi", "cqb", "cqmin", "cqmax"
+      ],
+      { "message": "Medida escrita a mano: usa un token (var(--space-*), var(--radius-*), var(--font-size-*)…)." }
+    ],
+    "scale-unlimited/declaration-strict-value": [
+      [
+        "/color$/", "fill", "stroke", "background", "box-shadow", "text-shadow",
+        "/^margin/", "/^padding/", "gap", "row-gap", "column-gap",
+        "inset", "/^inset-/", "top", "right", "bottom", "left",
+        "/^border-(top-|right-|bottom-|left-)?width$/", "/radius$/",
+        "font-size", "outline-width", "outline-offset"
+      ],
+      {
+        "ignoreValues": [
+          "0", "auto", "none", "inherit", "initial", "unset", "revert",
+          "currentColor", "currentcolor", "transparent"
+        ],
+        "disableFix": true,
+        "message": "\"${property}: ${value}\" no es un token. Usa var(--…) de src/tokens/tokens.css."
+      }
+    ]
+  }
+}

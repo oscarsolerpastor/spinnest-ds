@@ -1,0 +1,25 @@
+# Solo tokens (AGENTS.md, regla 2). Marca este check como obligatorio en la
+# protección de la rama main para que ninguna PR entre con colores o medidas a mano.
+name: Tokens
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tokens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        env:
+          LEFTHOOK: 0
+      - run: npm run lint:tokens

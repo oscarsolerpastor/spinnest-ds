@@ -1,0 +1,7 @@
+# Hooks de git. Se instalan solos con `npm install` (script "prepare").
+# Solo tokens (AGENTS.md, regla 2): el commit falla si hay colores o medidas a mano.
+pre-commit:
+  commands:
+    tokens:
+      glob: "src/**/*.{css,ts,tsx}"
+      run: node scripts/check-tokens.mjs {staged_files}

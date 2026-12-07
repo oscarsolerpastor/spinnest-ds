@@ -354,6 +354,12 @@ export const shapeTokens = [
     usage: 'Ancho máximo de las tarjetas (AlbumCard); por debajo, la tarjeta ocupa el ancho de su contenedor.',
   },
   {
+    figma: 'size/avatar',
+    variable: '--size-avatar',
+    value: '112 px',
+    usage: 'Diámetro del avatar de UserCard.',
+  },
+  {
     figma: 'target/min',
     variable: '--target-min',
     value: '44 × 44 px',

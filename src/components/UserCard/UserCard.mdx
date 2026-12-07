@@ -1,0 +1,167 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as Stories from './UserCard.stories';
+
+<Meta of={Stories} />
+
+# UserCard
+
+`Estable · 1.0` · [Ver en Figma](https://www.figma.com/design/UN5ZJh6DfcubzUtEWpEHjH/?node-id=4010-421)
+
+Presenta a una persona de la comunidad: avatar, nombre, recuento de álbumes y colecciones, y las acciones de seguir y enviar mensaje.
+
+**Los datos de los ejemplos son variables.** *turntablehero* y «3 álbumes y 2 colecciones» son los datos de ejemplo de la ficha de Figma. El nombre, el recuento y la foto llegan cada uno por su prop (`username`, `summary`, `avatarSrc`). El avatar de los ejemplos es un marcador de posición (el degradado de Figma), no una foto real.
+
+## Variantes
+
+Dos variantes: aún no sigues a la persona, o ya la sigues (`isFollowing`).
+
+<Canvas of={Stories.AllVariants} />
+
+### `isFollowing={false}`
+
+El botón es `primary` y dice «Seguir».
+
+<Canvas of={Stories.Default} />
+
+### `isFollowing`
+
+El botón pasa a `secondary` y dice «Dejar de seguir»: dejar de seguir pesa menos que seguir.
+
+<Canvas of={Stories.Following} />
+
+## Estados
+
+- **default**: sin fondo, la tarjeta se funde con la página.
+- **hover**: la tarjeta se rellena con `--color-background-surface`. Solo con ratón: en táctil no se activa.
+- Los botones heredan los estados de `Button` (hover y anillo de foco).
+
+<Canvas of={Stories.Hover} />
+<Canvas of={Stories.TabOrder} />
+
+Sin foto de perfil se muestra un círculo vacío.
+
+<Canvas of={Stories.WithoutAvatar} />
+
+Un nombre largo se corta con puntos suspensivos, pero el lector de pantalla lo lee entero.
+
+<Canvas of={Stories.LongUsername} />
+
+## Anatomía
+
+1. **Avatar**: círculo de `--size-avatar` (112 px) con radio `--radius-pill`. Es decorativo porque el nombre está al lado.
+2. **Nombre de usuario**: encabezado (`h3` por defecto) con el estilo Título de tarjeta (`--font-size-large`, `--font-weight-medium`, `--line-height-large`), en una línea con puntos suspensivos.
+3. **Recuento**: «3 álbumes y 2 colecciones», con el estilo Cuerpo (`--font-size-body`).
+4. **Acciones**: `Button` «Seguir» / «Dejar de seguir» y `Button` `ghost` «Enviar mensaje» con `Icon.Mail`.
+
+Contenedor: columna con separación `--space-2`, relleno `--space-4` y radio `--radius-card`. El ancho lo da el contenedor de la tarjeta (en Figma, 240 px).
+
+## Uso
+
+**Haz**: cuando ya sigues, el botón es secundario y dice «Dejar de seguir».
+
+<Canvas of={Stories.Following} />
+
+**No hagas**: no uses el botón principal para dejar de seguir, porque es una acción de menos peso que seguir.
+
+## Especificación
+
+<Controls of={Stories.Default} />
+
+### De Figma a React
+
+| Figma | Prop | Tipo | Por defecto |
+|---|---|---|---|
+| `username` | `username` | `string` (obligatoria) | — |
+| `summary` | `summary` | `string` (obligatoria) | — |
+| `isFollowing` | `isFollowing` | `boolean` | `false` |
+| `state` | no es una prop | ver la tabla siguiente | — |
+| — | `avatarSrc` | `string`: sin valor, círculo vacío | — |
+| — | `onFollowPress` | `() => void`: quien usa la tarjeta cambia `isFollowing` | — |
+| — | `onMessagePress` | `() => void` | — |
+| — | `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` |
+
+En Figma, el avatar, el nombre y el recuento son ejemplos. En código, `username` y `summary` no tienen valor por defecto, y la foto llega por `avatarSrc`.
+
+### Estados de Figma en código
+
+| `state` en Figma | En código |
+|---|---|
+| `default` | sin atributo |
+| `hover` | `[data-hovered]` en `.user-card__surface` (`Group` de React Aria, con `role="presentation"`) |
+
+### Tokens por parte
+
+| Parte | Propiedad | Token |
+|---|---|---|
+| Contenedor | fondo en hover | `--color-background-surface` |
+| Contenedor | relleno · separación · radio | `--space-4` · `--space-2` · `--radius-card` |
+| Avatar | tamaño · radio | `--size-avatar` · `--radius-pill` |
+| Avatar vacío | fondo · fondo en hover | `--color-background-surface` · `--color-background-page` |
+| Nombre | color · tipografía | `--color-text-primary` · `--font-size-large`, `--font-weight-medium`, `--line-height-large` |
+| Recuento | color · tipografía | `--color-text-primary` · `--font-size-body`, `--font-weight-regular` |
+| Acciones | el resto | lo pone `Button` (`primary`, `secondary`, `ghost`) |
+
+<ArgTypes of={Stories} />
+
+## Accesibilidad
+
+Patrón: la [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/) no tiene patrón de tarjeta (consultado el 2026-12-07). La tarjeta es HTML semántico (`<article>`, encabezado, `<img>`). Sus dos acciones siguen el [patrón Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/) (consultado el 2026-12-07) y están hechas con `Button`, que usa el `Button` de React Aria Components. El único ARIA escrito a mano son los `aria-label` de los botones, el `aria-labelledby` del artículo y el `aria-hidden` del avatar vacío.
+
+**Sin `aria-pressed`.** La ficha de Figma propone añadir `aria-pressed` si el botón alterna entre seguir y dejar de seguir. Pero según la APG, el texto de un botón conmutable no cambia, y aquí sí cambia («Seguir» → «Dejar de seguir»). Con el texto cambiando, `aria-pressed` sobra. Se decidió con el equipo usar un botón normal cuyo texto cambia.
+
+### Teclado
+
+| Tecla | Acción | Story |
+|---|---|---|
+| `Tab` | Recorre «Seguir» y «Enviar mensaje», en ese orden. | `TabOrder` |
+| `Tab` (tras el último) | Sale de la tarjeta y pasa a la siguiente. | `TabLeaves` |
+| `Intro` en «Seguir» | Sigue a la persona; el botón pasa a «Dejar de seguir» y el foco se queda en él. | `KeyboardEnterFollow` |
+| `Espacio` en «Dejar de seguir» | Deja de seguir; el botón vuelve a «Seguir» y el foco se queda en él. | `KeyboardSpaceUnfollow` |
+| `Intro` o `Espacio` en «Enviar mensaje» | Lanza `onMessagePress`. | `KeyboardMessage` |
+
+### Roles, estados y propiedades
+
+| Atributo | Elemento | Valor | Story |
+|---|---|---|---|
+| `article` con `aria-labelledby` | tarjeta | nombre = nombre de usuario | `Default` |
+| encabezado | nombre | `h3` por defecto; `headingLevel` lo cambia | `Default`, `HeadingLevel` |
+| `alt=""` | avatar | decorativo | `Default` |
+| `aria-hidden="true"` | avatar vacío | decorativo | `WithoutAvatar` |
+| `button` + `aria-label` | «Seguir» y «Enviar mensaje» | texto visible + usuario | `AccessibleNames` |
+| sin `aria-pressed` | «Seguir» | el texto ya dice el estado | `Default`, `Following` |
+| `role="presentation"` | superficie (`Group`) | solo visual, para el hover | `Hover` |
+
+### Nombre accesible y foco
+
+Las acciones se repiten en cada tarjeta de la lista. Por eso su nombre lleva el usuario y **empieza por el texto visible** (criterio 2.5.3): «Seguir a turntablehero», «Dejar de seguir a turntablehero» y «Enviar mensaje a turntablehero».
+
+Al pulsar «Seguir», el foco se queda en el mismo botón, que cambia de texto. El foco recorre las acciones en el orden visual.
+
+### Criterios WCAG 2.2
+
+| Criterio | Cómo se cumple |
+|---|---|
+| 1.1.1 Contenido no textual | El avatar es decorativo (`alt=""`) porque el nombre está al lado. |
+| 1.3.1 Información y relaciones | `article` y encabezado real. |
+| 1.4.3 Contraste | axe lo comprueba en cada story. |
+| 1.4.10 Reajuste | Sin scroll horizontal a 320 px (`Narrow`). |
+| 2.1.1 Teclado | Stories de teclado. |
+| 2.1.2 Sin trampas para el foco | `TabLeaves`. |
+| 2.4.3 Orden del foco | `TabOrder`. |
+| 2.4.7 Foco visible | Anillo de `Button` (`TabOrder`). |
+| 2.5.3 Etiqueta en el nombre | `AccessibleNames`. |
+| 2.5.8 Tamaño del objetivo | Los dos botones miden `--target-min` de alto. |
+| 4.1.2 Nombre, función, valor | Botones nativos con nombre; el estado se lee en el texto (`KeyboardEnterFollow`). |
+
+### Contraste
+
+El texto `--color-text-primary` da 15,4:1 sobre la página y unos 13:1 sobre `--color-background-surface` (hover). Los botones tienen las cifras de `Button` `primary`, `secondary` y `ghost`.
+
+### Pruebas manuales pendientes
+
+- **VoiceOver + Safari:**
+  - Se anuncia «turntablehero, artículo» y el avatar no se lee.
+  - Al pulsar «Seguir a turntablehero», se anuncia el nuevo texto «Dejar de seguir a turntablehero».
+- **NVDA + Firefox:**
+  - `H` salta al nombre de usuario.
+  - `B` recorre «Seguir a turntablehero» y «Enviar mensaje a turntablehero».

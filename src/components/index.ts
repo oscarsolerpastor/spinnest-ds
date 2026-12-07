@@ -4,3 +4,4 @@ export * from './CollectionCard';
 export * from './Icon';
 export * from './Link';
 export * from './TextField';
+export * from './UserCard';

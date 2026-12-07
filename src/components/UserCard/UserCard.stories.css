@@ -1,0 +1,12 @@
+/* Solo para colocar varias tarjetas en las stories. */
+.user-card-stories__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+/* Ancho acotado para ver los puntos suspensivos del nombre. */
+.user-card-stories__narrow {
+  max-width: var(--size-card);
+}

@@ -15,7 +15,7 @@ Figma es la única fuente de la verdad (ver `AGENTS.md`). Esta skill crea el com
 
 ## Reglas duras
 
-1. **Mismos nombres en Figma y en código.** Componentes y capas, en castellano; propiedades y valores de variante, en inglés y camelCase (`variant=primary`, `state=hover`, `showIcon`), como las props de React. Sigue el vocabulario de `references/patron-maestro.md` y no inventes alias.
+1. **Mismos nombres en Figma y en código.** Componentes en inglés y PascalCase (`Button`, `AlbumCard`); propiedades y valores de variante en inglés y camelCase (`variant=primary`, `state=hover`, `showIcon`), como las props de React; capas internas y prosa, en castellano. Sigue el vocabulario de `references/patron-maestro.md` y no inventes alias.
 2. **Solo variables y estilos de texto.** Ningún color, padding, gap, radio, grosor de borde o tamaño de fuente sin enlazar a una variable. Los colores salen siempre de la colección **Roles** (`color/...`), nunca de **Paleta**. Nunca uses los estilos heredados (`Body Text`, `Heading Text`, `Title Text`, `Small Text`, `Primary`, `Accent`…). Los helpers de `scripts/tokens.js` lanzan un error si un token no existe: no lo sustituyas por un valor en crudo.
 3. **Si falta un token, un estilo o una variante, o el patrón no encaja con lo que se pide: para, describe la diferencia y pregunta.** No decidas tú.
 4. **Solo modo Oscuro.**
@@ -30,7 +30,7 @@ Copia la plantilla `assets/brief.md` en la conversación y rellénala con lo que
 ### Fase 1 · Inspección (solo lectura)
 Ejecuta `scripts/inspeccionar.js` (cambia `NOMBRE` al nombre del componente). Comprueba:
 - que no existe ya una familia, un set o una página `↳` con ese nombre;
-- qué componentes existentes puede reutilizar (iconos `Icono/*`, `Botón`…);
+- qué componentes existentes puede reutilizar (iconos `Icon/*`, `Button`…);
 - que todos los roles, medidas y estilos de texto que necesitará existen (lista en la salida).
 Si algo falta → regla 3.
 
@@ -41,7 +41,7 @@ Presenta al usuario una tabla con cada propiedad (nombre exacto, tipo `VARIANT`/
 Lee `references/patron-maestro.md`. Construye cada variante con los helpers de `scripts/tokens.js` y crea el set y su familia con `scripts/maestro.js`. Después ejecuta `scripts/auditar.js` sobre el set: **0 incidencias**. Haz una captura del set.
 
 ### Fase 4 · Página y ficha
-Lee `references/patron-ficha.md` (la página `Plantilla · Ficha de componente` de Figma muestra la estructura y qué escribir en cada texto). Rellena el objeto `SPEC` y ejecuta `scripts/tokens.js` + `scripts/ficha.js` en una sola llamada: crea la página `↳ <Nombre>` antes de `Documentación` y construye la Ficha con instancias del maestro. Las cifras de contraste de la tarjeta *Estados* salen de `auditar.js` (modo `contrastes`), nunca estimadas. Audita la ficha y haz una captura; compárala con la de Botón (página `↳ Botón`).
+Lee `references/patron-ficha.md` (la página `Plantilla · Ficha de componente` de Figma muestra la estructura y qué escribir en cada texto). Rellena el objeto `SPEC` y ejecuta `scripts/tokens.js` + `scripts/ficha.js` en una sola llamada: crea la página `↳ <Nombre>` antes de `Documentación` y construye la Ficha con instancias del maestro. Las cifras de contraste de la tarjeta *Estados* salen de `auditar.js` (modo `contrastes`), nunca estimadas. Audita la ficha y haz una captura; compárala con la de Button (página `↳ Button`).
 
 ### Fase 5 · Documentación ✋
 Lee `references/documentacion.md`. Redacta la fila de **De Figma a código** y, si hay contrastes por debajo de 4,5:1 u otros problemas, las de **Deuda de accesibilidad**. Enséñalas y añádelas solo tras el sí del usuario.

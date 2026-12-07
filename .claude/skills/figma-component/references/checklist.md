@@ -15,7 +15,7 @@
 - [ ] Marcadores de anatomía sobre la parte que describen.
 - [ ] Cifras de contraste medidas con `auditar.js` (`CONTRASTES = true`).
 - [ ] `auditar.js` sobre la ficha: 0 incidencias.
-- [ ] Captura revisada: sin textos cortados ni solapes; aspecto equivalente a `↳ Botón`.
+- [ ] Captura revisada: sin textos cortados ni solapes; aspecto equivalente a `↳ Button`.
 
 ## Documentación
 - [ ] Fila en «De Figma a código» aprobada y añadida.

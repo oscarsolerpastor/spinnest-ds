@@ -6,7 +6,7 @@ Página **Documentación** → frame `Cómo usar este sistema`. Dos tablas se to
 
 | Componente en Figma | Dónde está en el código | Elemento HTML | Siguiente paso |
 |---|---|---|---|
-| nombre exacto | archivo de `spinnest-app` o «No existe todavía» | `button`, `a`, `div + Link`… | una acción corta: «Extraer un Button con variant», «Crear el componente» |
+| nombre exacto (`Button`) | archivo de `spinnest-app` o «No existe todavía» | `button`, `a`, `div + Link`… | una acción corta: «Extraer un Button con variant», «Crear el componente» |
 
 ## 2. «Deuda de accesibilidad» (solo si hay problemas)
 
@@ -14,7 +14,7 @@ Añade una fila por cada problema detectado (contraste < 4,5:1, foco invisible, 
 
 | Dónde | Problema | Propuesta |
 |---|---|---|
-| componente y variante: «Botón, variant=danger y state=hover» | el dato medido: «Texto black sobre red-700: 3,2:1.» | la corrección con su cifra: «Texto mist-100 en hover (5,5:1).» |
+| componente y variante: «Button, variant=danger y state=hover» | el dato medido: «Texto black sobre red-700: 3,2:1.» | la corrección con su cifra: «Texto mist-100 en hover (5,5:1).» |
 
 No corrijas el diseño para que desaparezca la deuda sin que el usuario lo pida: la tabla documenta el estado real.
 

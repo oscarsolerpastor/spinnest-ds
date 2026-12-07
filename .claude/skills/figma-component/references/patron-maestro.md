@@ -8,7 +8,7 @@ Página **Componentes** → frame `Componentes` → frame `familias`. Cada compo
 familia · <Nombre>            FRAME, auto-layout vertical, gap space/4
 ├── <Nombre>                  TEXT, estilo «Título 2», color/text/primary
 └── <Nombre>                  COMPONENT_SET (o COMPONENT si no tiene variantes)
-    ├── Tipo=Principal, Estado=Normal     COMPONENT
+    ├── variant=primary, state=default     COMPONENT
     └── …
 ```
 
@@ -21,32 +21,43 @@ Iconos: componentes sueltos `Icono/<Nombre>` de 24×24 en `familia · Iconos`. U
 ## Nombres
 
 - Set: el nombre del componente, en castellano y con mayúscula inicial solo en la primera palabra: `Botón`, `Campo de texto`, `Tarjeta de álbum`.
-- Variantes: `Propiedad=Valor, Propiedad=Valor`. Orden de las propiedades: `Tipo` primero, `Estado` después, luego el resto.
+- **Propiedades y valores, en inglés y en camelCase**, exactamente como se llaman en el código (React + Storybook). Así Figma y código usan los mismos nombres:
+  - Propiedades: `variant`, `state`, `label`, `showIcon`. Las booleanas de visibilidad empiezan por `show…`; las de situación, por `is…` (`isAdded`, `isFollowing`).
+  - Valores de variante: en minúsculas y kebab-case: `primary`, `single-line`, `mobile-open`. Una variante de dos valores sí/no se escribe `false` / `true` (Figma la muestra como interruptor).
+  - `Tipo` es siempre `variant` (nunca `type`, que choca con el atributo `type` del `<button>`).
+- Variantes: `propiedad=valor, propiedad=valor`. Orden de las propiedades: `variant` primero, `state` después, luego el resto.
 - Capas internas: en minúscula y en castellano, por su función: `icono`, `texto`, `portada`, `título`, `acciones`.
+- Los textos visibles de ejemplo siguen en castellano («Añadir a mis álbumes»).
 
 ### Vocabulario ya en uso (reutilízalo)
 
 | Propiedad | Tipo | Valores / por defecto vistos |
 |---|---|---|
-| `Tipo` | VARIANT | Botón: `Principal`, `Secundario`, `Peligro`, `Fantasma` · Campo de texto: `Línea`, `Multilínea`, `Selector` · Mensaje: `Error`, `Éxito` |
-| `Estado` | VARIANT | `Normal`, `Hover`, `Foco`, `Desactivado`, `Activo`, `Seleccionado`, `Inactivo` (Campo de texto usa `Reposo`, `Foco`, `Relleno`, `Error`) |
-| `Colección` | VARIANT | `Sin añadir`, `Añadida` |
-| `Seguimiento` | VARIANT | `No sigues`, `Sigues` |
-| `Dispositivo` | VARIANT | `Escritorio`, `Móvil`, `Móvil abierto` |
-| `Texto` | TEXT | texto visible del control |
-| `Título`, `Artista` | TEXT | datos de tarjeta |
-| `Mostrar icono`, `Mostrar wishlist` | BOOLEAN | visibilidad de una capa opcional |
-| `Icono` | INSTANCE_SWAP | por defecto `Icono/Corazón` |
+| `variant` | VARIANT | Botón: `primary`, `secondary`, `danger`, `ghost` · Campo de texto: `single-line`, `multiline`, `select` · Mensaje: `error`, `success` |
+| `state` | VARIANT | `default`, `hover`, `focus`, `disabled`, `active`, `selected`, `inactive` (Campo de texto: `default`, `focus`, `filled`, `invalid`) |
+| `isAdded` | VARIANT | `false`, `true` (Tarjeta de álbum: si el álbum está en la colección) |
+| `isFollowing` | VARIANT | `false`, `true` (Tarjeta de usuario) |
+| `device` | VARIANT | `desktop`, `mobile`, `mobile-open` |
+| `label` | TEXT | texto visible del control (y etiqueta de un campo) |
+| `value`, `description`, `message` | TEXT | valor de un campo o contador, texto de ayuda, texto de un Mensaje |
+| `title`, `name`, `artist`, `username`, `summary` | TEXT | datos de tarjeta |
+| `startValue`, `endValue`, `minValue`, `maxValue` | TEXT | rango seleccionado y límites de un deslizador (nombres de React Aria) |
+| `showIcon`, `showWishlist`, `showCounter`, `showEdit`, `showMarks` | BOOLEAN | visibilidad de una capa opcional |
+| `icon` | INSTANCE_SWAP | por defecto `Icono/Corazón` |
 
-Para el estado de reposo usa `Normal` (es el más extendido). Si el componente es un campo de formulario, pregunta si prefiere `Reposo` como Campo de texto.
+El estado de reposo es siempre `default`. Si necesitas una propiedad o un valor que no está en la tabla, usa el nombre que tiene en React Aria Components (`isDisabled` → valor `disabled`, `isSelected` → `selected`, `isInvalid` → `invalid`) y pregunta antes de crearlo.
+
+### Qué es `state` en código
+
+`state` solo existe en Figma, como matriz visual. En código no es una prop: `hover` y `focus` los pone React Aria (`[data-hovered]`, `[data-focus-visible]`); `disabled` → `isDisabled`, `selected` → `isSelected`, `active` → `isCurrent` (`aria-current`), `invalid` → `isInvalid`; `filled` es tener valor.
 
 ### Qué hace cada estado (para mantener la coherencia)
 
-- **Hover**: cambia el relleno al rol `-hover` correspondiente (`color/action/primary-hover`…).
-- **Foco**: capa `anillo de foco` (RECTANGLE en posición absoluta, 4 px fuera del componente por cada lado, trazo `INSIDE` de `focus/width` en `color/border/focus`, mismo radio que el componente, restricciones `STRETCH`). El componente no cambia de tamaño y no recorta su contenido. Créala con `anilloFoco(T, variante, 'radius/pill')` de `maestro.js`.
-- **Desactivado**: opacidad de la variante al 50 %.
-- **Seleccionado**: trazo `border/width` con `color/border/selected`.
-- **Error**: trazo y mensaje en `color/error`.
+- **hover**: cambia el relleno al rol `-hover` correspondiente (`color/action/primary-hover`…).
+- **focus**: capa `anillo de foco` (RECTANGLE en posición absoluta, 4 px fuera del componente por cada lado, trazo `INSIDE` de `focus/width` en `color/border/focus`, mismo radio que el componente, restricciones `STRETCH`). El componente no cambia de tamaño y no recorta su contenido. Créala con `anilloFoco(T, variante, 'radius/pill')` de `maestro.js`.
+- **disabled**: opacidad de la variante al 50 %.
+- **selected**: trazo `border/width` con `color/border/selected`.
+- **invalid**: trazo y mensaje en `color/error`.
 
 ## Construcción de cada variante
 
@@ -62,14 +73,14 @@ Para el estado de reposo usa `Normal` (es el más extendido). Si el componente e
 await irA('Componentes'); // primero la página: así las variantes nacen donde van a vivir
 const T = await cargarTokens();
 const variantes = [];
-for (const tipo of ['Neutra', 'Marca']) {
-  for (const estado of ['Normal', 'Hover']) {
-    const c = T.componente(`Tipo=${tipo}, Estado=${estado}`, 'HORIZONTAL', {
+for (const variant of ['neutral', 'brand']) {
+  for (const state of ['default', 'hover']) {
+    const c = T.componente(`variant=${variant}, state=${state}`, 'HORIZONTAL', {
       gap: 'space/1', padY: 'space/1', padX: 'space/3', radio: 'radius/pill',
-      relleno: tipo === 'Marca' ? 'color/brand' : 'color/background/surface',
+      relleno: variant === 'brand' ? 'color/brand' : 'color/background/surface',
       alinear: 'CENTER',
     });
-    await T.texto(c, 'Rock', 'Etiqueta', tipo === 'Marca' ? 'color/text/on-action' : 'color/text/primary', { nombre: 'texto' });
+    await T.texto(c, 'Rock', 'Etiqueta', variant === 'brand' ? 'color/text/on-action' : 'color/text/primary', { nombre: 'texto' });
     variantes.push(c);
   }
 }
@@ -78,6 +89,6 @@ return await crearFamilia(T, {
   descripcion: 'Clasifica un álbum por género o formato. No es interactiva: para filtrar usa Botón.',
   variantes,
   columnas: 2,
-  propiedades: [{ nombre: 'Texto', tipo: 'TEXT', defecto: 'Rock', capa: 'texto' }],
+  propiedades: [{ nombre: 'label', tipo: 'TEXT', defecto: 'Rock', capa: 'texto' }],
 });
 ```

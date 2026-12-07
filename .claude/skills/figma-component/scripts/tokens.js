@@ -135,7 +135,7 @@ async function cargarTokens() {
     return t;
   }
 
-  // Instancia de un set/componente con propiedades por nombre legible: { Tipo: 'Principal', Texto: 'Seguir' }.
+  // Instancia de un set/componente con propiedades por nombre legible: { variant: 'primary', label: 'Seguir' }.
   function instancia(maestro, props = {}) {
     const base = maestro.type === 'COMPONENT_SET' ? maestro.defaultVariant : maestro;
     const i = base.createInstance();

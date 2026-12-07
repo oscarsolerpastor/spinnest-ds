@@ -31,6 +31,10 @@ Usa la skill `/figma-component` (`.claude/skills/figma-component/`): crea el mae
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
 
+### Pasar un componente de Figma a código
+
+Usa la skill `/figma-to-code` (`.claude/skills/figma-to-code/`): lee el componente y su ficha en Figma, investiga en vivo el patrón de la [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/) y escribe un contrato de accesibilidad, implementa el componente sobre `react-aria-components` solo con tokens, crea una story por variante, estado y tecla, y su documentación MDX con Especificación y Accesibilidad. Un componente que no cumple la APG o WCAG 2.2 AA no está terminado.
+
 ## Ramas y commits
 
 Se sigue GitFlow. Nunca se trabaja ni se hace commit directamente en `main`: todo cambio va en una rama propia y entra por pull request.

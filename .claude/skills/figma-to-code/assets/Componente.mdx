@@ -1,0 +1,103 @@
+{/* Plantilla de /figma-to-code. Cópiala a src/components/<Nombre>/<Nombre>.mdx y sustituye cada <…>. Borra este comentario. */}
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as Stories from './<Nombre>.stories';
+
+<Meta of={Stories} />
+
+# <Nombre>
+
+`Estable · 1.0` · [Ver en Figma](https://www.figma.com/design/UN5ZJh6DfcubzUtEWpEHjH/?node-id=<id-del-set>)
+
+<Descripción de la ficha de Figma: verbo + qué hace + cuándo usar otro componente.>
+
+## Variantes
+
+<Cuántas variantes y para qué sirve cada una.>
+
+<Canvas of={Stories.AllVariants} />
+
+### <variant="primary">
+
+<Cuándo usarla.>
+
+<Canvas of={Stories.Primary} />
+
+## Estados
+
+<Qué cambia en cada estado, como en la ficha.>
+
+<Canvas of={Stories.Hover} />
+<Canvas of={Stories.Focus} />
+<Canvas of={Stories.Disabled} />
+
+## Anatomía
+
+1. **<Parte>**: <regla, medida y token>.
+2. **<Parte>**: <regla, medida y token>.
+
+## Uso
+
+**Haz**: <frase imperativa de la ficha>.
+
+**No hagas**: <frase imperativa de la ficha>.
+
+## Especificación
+
+<Controls of={Stories.Primary} />
+
+### De Figma a React
+
+| Figma | Prop | Tipo | Por defecto |
+|---|---|---|---|
+| `<variant>` | `<variant>` | `'primary' \| …` | `'primary'` |
+
+### Estados de Figma en código
+
+| `state` en Figma | En código |
+|---|---|
+| `hover` | `[data-hovered]` |
+| `focus` | `[data-focus-visible]` |
+| `disabled` | `isDisabled` |
+
+### Tokens por parte
+
+| Parte | Propiedad | Token |
+|---|---|---|
+| <Contenedor> | fondo | `--color-action-primary` |
+
+<ArgTypes of={Stories} />
+
+## Accesibilidad
+
+Patrón: [<Nombre del patrón> (WAI-ARIA APG)](https://www.w3.org/WAI/ARIA/apg/patterns/<slug>/), consultado el <AAAA-MM-DD>. Implementado con `<Componente>` de React Aria Components.
+
+### Teclado
+
+| Tecla | Acción |
+|---|---|
+| `Tab` | <…> |
+
+### Roles, estados y propiedades
+
+| Atributo | Cuándo | Valor |
+|---|---|---|
+| `role="<…>"` | siempre | <…> |
+
+### Nombre accesible y foco
+
+<Qué da el nombre accesible; cuándo hace falta aria-label; a dónde va el foco después de cada acción.>
+
+### Criterios WCAG 2.2
+
+| Criterio | Cómo se cumple |
+|---|---|
+| 2.1.1 Teclado | <…> |
+
+### Contraste
+
+<Cifras medidas en Figma. Si alguna no llega a AA: «ver Documentación · Deuda de accesibilidad».>
+
+### Pruebas manuales pendientes
+
+- VoiceOver + Safari: <qué debe anunciarse>.
+- NVDA + Firefox: <qué debe anunciarse>.

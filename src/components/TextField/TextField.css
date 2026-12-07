@@ -1,0 +1,141 @@
+/* TextField · Figma: Componentes · TextField (set 4009:83). Solo tokens. */
+.text-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  font-family: var(--font-family);
+}
+
+/* 1 · Etiqueta (estilo Etiqueta) */
+.text-field__label {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-small);
+  color: var(--color-text-primary);
+}
+
+/* 2 · Campo (estilo Campo). Borde de reposo en text/tertiary (3,5:1 contra la página, WCAG 1.4.11). */
+.text-field__field {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--target-min);
+  margin: 0;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-text-tertiary);
+  border-radius: var(--radius-sm);
+  background: var(--color-background-surface);
+  font-family: inherit;
+  font-size: var(--font-size-large);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-large);
+  color: var(--color-text-primary);
+  text-align: start;
+  outline: none;
+}
+
+/* Placeholder en text/secondary: 6:1 sobre la superficie (WCAG 1.4.3). */
+.text-field__field::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+
+/* variant=multiline: alto fijo de size/textarea; el texto largo hace scroll dentro. */
+.text-field[data-variant='multiline'] .text-field__field {
+  height: var(--size-textarea);
+  resize: none;
+}
+
+/* variant=select: el campo es un botón con el valor y el chevron. */
+.text-field[data-variant='select'] .text-field__field {
+  cursor: pointer;
+}
+
+.text-field__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+}
+
+.text-field__value[data-placeholder] {
+  color: var(--color-text-secondary);
+}
+
+/* state=invalid: borde en color/error. */
+.text-field[data-invalid] .text-field__field {
+  border-color: var(--color-error);
+}
+
+/*
+ * state=focus: borde de focus/width en color/border/focus. Se dibuja con outline encima del borde
+ * (no con border-color) para que siga viéndose en forced-colors. Gana sobre invalid: el foco siempre se ve.
+ */
+.text-field__field[data-focused],
+.text-field[data-open] .text-field__field {
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+/* 3 · Texto de ayuda (estilo Ayuda) */
+.text-field__description {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-small);
+  color: var(--color-text-secondary);
+}
+
+.text-field__error {
+  color: var(--color-error);
+}
+
+/* disabled: solo se atenúa el campo; etiqueta y ayuda conservan su contraste. */
+.text-field[data-disabled] .text-field__field {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}
+
+/*
+ * Lista del selector. Figma no la dibuja todavía: se apoya en los roles del campo
+ * (superficie, borde de reposo) y en los de acción para la opción enfocada.
+ */
+.text-field__popover {
+  box-sizing: border-box;
+  border: var(--border-width) solid var(--color-text-tertiary);
+  border-radius: var(--radius-sm);
+  background: var(--color-background-surface);
+  overflow: auto;
+}
+
+.text-field__list {
+  margin: 0;
+  padding: var(--space-1) 0;
+  outline: none;
+}
+
+.text-field__option {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-family);
+  font-size: var(--font-size-large);
+  line-height: var(--line-height-large);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  outline: none;
+}
+
+.text-field__option[data-selected] {
+  font-weight: var(--font-weight-medium);
+}
+
+.text-field__option[data-focused] {
+  background: var(--color-action-primary);
+  color: var(--color-text-on-action);
+}

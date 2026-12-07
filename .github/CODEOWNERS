@@ -1,0 +1,8 @@
+# Las reglas de tokens solo cambian con revisión del propietario.
+/.stylelintrc.json              @oscarsolerpastor
+/scripts/check-tokens.mjs       @oscarsolerpastor
+/.claude/settings.json          @oscarsolerpastor
+/.claude/hooks/                 @oscarsolerpastor
+/lefthook.yml                   @oscarsolerpastor
+/.github/                       @oscarsolerpastor
+/src/tokens/                    @oscarsolerpastor

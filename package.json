@@ -9,7 +9,9 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "lint:tokens": "node scripts/check-tokens.mjs",
+    "prepare": "lefthook install"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible-next": "^5.3.0",
@@ -30,10 +32,13 @@
     "@vitejs/plugin-react": "^6.3.0",
     "@vitest/browser-playwright": "latest",
     "@vitest/coverage-v8": "latest",
+    "lefthook": "^2.3.2",
     "oxlint": "^1.94.0",
     "playwright": "latest",
     "react-docgen": "^8.0.2",
     "storybook": "^11.0.2",
+    "stylelint": "^17.16.0",
+    "stylelint-declaration-strict-value": "^1.13.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.4.0",
     "vitest": "latest"

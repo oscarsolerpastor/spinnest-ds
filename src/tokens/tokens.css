@@ -11,10 +11,12 @@
   --mist-100: #edecf9;
   --mist-50: #fcfbff;
   --slate-500: #6d6b7b;
+  --slate-400: #85838f;
   --slate-300: #a3a2ad;
   --violet-500: #8d81f7;
   --violet-300: #a499ff;
   --mint-300: #81f7b6;
+  --red-400: #f87171;
   --red-500: #ef4444;
   --red-700: #b91c1c;
   --black: #000000;
@@ -35,10 +37,10 @@
   --color-brand: var(--violet-500);
   --color-action-primary: var(--violet-500);
   --color-action-primary-hover: var(--violet-300);
-  --color-action-secondary: var(--slate-500);
+  --color-action-secondary: var(--slate-400);
   --color-action-secondary-hover: var(--slate-300);
   --color-action-danger: var(--red-500);
-  --color-action-danger-hover: var(--red-700);
+  --color-action-danger-hover: var(--red-400);
 
   /* Roles: bordes y foco */
   --color-border-default: var(--graphite);
@@ -79,7 +81,12 @@
   --radius-pill: 9999px;
   --border-width: 2px;
   --focus-width: 2px;
+  --focus-offset: 2px;
   --target-min: 44px;
+  --icon-size: 24px;
+
+  /* Opacidad (opacity/disabled: 50 en Figma) */
+  --opacity-disabled: 0.5;
 
   /* Elevación (Elevación/Imagen) */
   --elevation-image:

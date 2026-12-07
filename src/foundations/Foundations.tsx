@@ -16,7 +16,7 @@ const swatchColor = (name: string): CSSProperties => ({
   background: `var(--${name})`,
 });
 
-/** Los 13 colores base de la paleta. */
+/** Los 15 colores base de la paleta. */
 export function PaletteGrid() {
   return (
     <div className="fd-grid fd-grid--palette">

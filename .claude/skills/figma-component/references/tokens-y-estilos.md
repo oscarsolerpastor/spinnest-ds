@@ -8,7 +8,7 @@ Lee siempre los valores vivos con `scripts/inspeccionar.js`; esta lista es una g
 |---|---|---|
 | **Roles** (`color/...`) | Oscuro | **Único origen de color** para rellenos, trazos y textos |
 | **Medidas** | Valor | `space/*`, `radius/*`, `border/width`, `focus/width`, `target/min`, `font-size/*`, `font-family/base` |
-| **Palette** (`palette/...`) | Valor | Solo la usan los roles. Nunca se enlaza directamente desde un componente |
+| **Paleta** (`palette/...`) | Valor | Solo la usan los roles. Nunca se enlaza directamente desde un componente |
 
 ### Roles
 
@@ -26,7 +26,7 @@ Lee siempre los valores vivos con `scripts/inspeccionar.js`; esta lista es una g
 | `color/border/default` · `focus` · `selected` | bordes, anillo de foco, selección |
 | `color/error` · `color/success` | mensajes y estados |
 
-Si un componente necesita un color sin rol (p. ej. un aviso ámbar), **propón el rol nuevo** (nombre `color/<grupo>/<uso>` y a qué valor de Palette apuntaría) y espera. No enlaces Palette «de momento».
+Si un componente necesita un color sin rol (p. ej. un aviso ámbar), **propón el rol nuevo** (nombre `color/<grupo>/<uso>` y a qué valor de Paleta apuntaría) y espera. No enlaces Paleta «de momento».
 
 ### Medidas
 

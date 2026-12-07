@@ -20,7 +20,7 @@ const meta = preview.meta({
 });
 
 export const Palette = meta.story({
-  name: 'Palette',
+  name: 'Paleta',
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole('figure')).toHaveLength(13);
   },

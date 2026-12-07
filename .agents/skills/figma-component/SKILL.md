@@ -15,8 +15,8 @@ Figma es la única fuente de la verdad (ver `AGENTS.md`). Esta skill crea el com
 
 ## Reglas duras
 
-1. **Mismos nombres que en Figma, en castellano.** Componente, propiedades, valores de variante y capas siguen el vocabulario de `references/patron-maestro.md`. No traduzcas ni inventes alias.
-2. **Solo variables y estilos de texto.** Ningún color, padding, gap, radio, grosor de borde o tamaño de fuente sin enlazar a una variable. Los colores salen siempre de la colección **Roles** (`color/...`), nunca de **Palette**. Nunca uses los estilos heredados (`Body Text`, `Heading Text`, `Title Text`, `Small Text`, `Primary`, `Accent`…). Los helpers de `scripts/tokens.js` lanzan un error si un token no existe: no lo sustituyas por un valor en crudo.
+1. **Mismos nombres en Figma y en código.** Componentes y capas, en castellano; propiedades y valores de variante, en inglés y camelCase (`variant=primary`, `state=hover`, `showIcon`), como las props de React. Sigue el vocabulario de `references/patron-maestro.md` y no inventes alias.
+2. **Solo variables y estilos de texto.** Ningún color, padding, gap, radio, grosor de borde o tamaño de fuente sin enlazar a una variable. Los colores salen siempre de la colección **Roles** (`color/...`), nunca de **Paleta**. Nunca uses los estilos heredados (`Body Text`, `Heading Text`, `Title Text`, `Small Text`, `Primary`, `Accent`…). Los helpers de `scripts/tokens.js` lanzan un error si un token no existe: no lo sustituyas por un valor en crudo.
 3. **Si falta un token, un estilo o una variante, o el patrón no encaja con lo que se pide: para, describe la diferencia y pregunta.** No decidas tú.
 4. **Solo modo Oscuro.**
 5. **Reutiliza, no redibujes.** Si el componente contiene iconos, botones u otros componentes existentes, usa instancias. Nunca desvincules una instancia.

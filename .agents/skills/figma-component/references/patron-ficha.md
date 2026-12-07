@@ -49,10 +49,10 @@ Ficha del componente        1600 px, vertical, gap space/10, padding 64 (sin tok
 ## Cómo se escriben los textos
 
 - **Descripción**: verbo + qué hace + cuándo usar otro componente. «Lanza una acción en la página: añadir un álbum, seguir a un usuario, eliminar. Si lleva a otra página, usa Enlace.»
-- **Explicación de Variantes**: «Cuatro tipos en cuatro estados. Propiedades: Tipo, Estado, Texto, Mostrar icono e Icono. Hover cambia el fondo al rol -hover; Foco dibuja un anillo de 2 px separado 2 px; Desactivado baja la opacidad al 50 %.»
+- **Explicación de Variantes**: «Cuatro variantes en cuatro estados. Propiedades: variant, state, label, showIcon e icon. En hover el fondo cambia al rol -hover; en focus se dibuja un anillo de 2 px separado 2 px; en disabled la opacidad baja al 50 %.» Las propiedades y los valores se escriben tal cual (inglés, camelCase); el resto de la frase, en castellano.
 - **Anatomía**: una regla por parte, con su medida y su token: «Píldora de 44 px de alto (padding 8 / 16 px) y radio radius/pill.»
 - **Haz / No hagas**: una frase imperativa y concreta; el ejemplo usa instancias reales con textos del dominio.
-- **Estados**: cifras de `auditar.js` con `CONTRASTES = true`, con coma decimal: «Principal 6,6:1, Secundario 4,0:1 (no llega a AA)».
+- **Estados**: cifras de `auditar.js` con `CONTRASTES = true`, con coma decimal: «primary 6,6:1, secondary 4,0:1 (no llega a AA)».
 - Castellano, frases cortas, sin jerga; números con coma decimal y espacio antes de `%`.
 
 ## SPEC para `scripts/ficha.js`
@@ -67,13 +67,13 @@ const SPEC = {
   variantes: [{                       // una entrada por familia; componentes compuestos: varias, cada una con su maestroId
     titulo: 'Variantes',
     texto: 'Cuatro tipos en cuatro estados. Propiedades: …',
-    filas: { prop: 'Tipo', valores: ['Principal', 'Secundario', 'Peligro', 'Fantasma'] },   // opcional
-    columnas: { prop: 'Estado', valores: ['Normal', 'Hover', 'Foco', 'Desactivado'] },      // opcional
-    fijas: { Texto: 'Añadir a mis álbumes' },                                               // props de todas las celdas
-    porFila: { Secundario: { Texto: 'Eliminar de mis álbumes' }, Fantasma: { 'Mostrar icono': true } },
+    filas: { prop: 'variant', valores: ['primary', 'secondary', 'danger', 'ghost'] },      // opcional
+    columnas: { prop: 'state', valores: ['default', 'hover', 'focus', 'disabled'] },        // opcional
+    fijas: { label: 'Añadir a mis álbumes' },                                               // props de todas las celdas
+    porFila: { secondary: { label: 'Eliminar de mis álbumes' }, ghost: { showIcon: true } },
   }],
   anatomia: {
-    props: { 'Mostrar icono': true },
+    props: { showIcon: true },
     partes: [
       { nombre: 'Icono', capa: 'icono', lado: 'arriba', texto: 'Opcional y decorativo: …' },
       { nombre: 'Texto', capa: 'texto', lado: 'arriba', texto: 'Un verbo que dice qué pasa al pulsar: …' },
@@ -81,13 +81,13 @@ const SPEC = {
     ],
   },
   uso: {
-    haz: { texto: 'Una sola acción principal por formulario. …', ejemplos: [{ props: { Tipo: 'Secundario', Texto: 'Volver a Colecciones' } }, { props: { Texto: 'Crear Colección' } }] },
-    noHagas: { texto: 'No pongas dos botones principales juntos: …', ejemplos: [{ props: { Texto: 'Volver a Colecciones' } }, { props: { Texto: 'Crear Colección' } }] },
+    haz: { texto: 'Una sola acción principal por formulario. …', ejemplos: [{ props: { variant: 'secondary', label: 'Volver a Colecciones' } }, { props: { label: 'Crear Colección' } }] },
+    noHagas: { texto: 'No pongas dos botones principales juntos: …', ejemplos: [{ props: { label: 'Volver a Colecciones' } }, { props: { label: 'Crear Colección' } }] },
   },
   accesibilidad: {
     nombreAccesible: 'El texto visible. …',
     teclado: [['Tab', 'Lleva el foco al botón.'], ['Intro o Espacio', 'Lo activa.']],
-    estados: 'Normal, Hover, Foco y Desactivado en los cuatro tipos. Contraste de texto sobre el fondo: …',
+    estados: 'default, hover, focus y disabled en las cuatro variantes. Contraste de texto sobre el fondo: …',
     codigo: '<button className="…">Añadir a mis álbumes</button>',
     notaCodigo: 'Hoy cada botón repite sus clases de Tailwind. Siguiente paso: …',
   },
@@ -95,17 +95,17 @@ const SPEC = {
 return await crearFicha(SPEC);
 ```
 
-Las claves de `props` son los nombres que se ven en Figma (`Texto`, `Mostrar icono`), sin el sufijo `#123:4`; `T.instancia` las traduce.
+Las claves de `props` son los nombres que se ven en Figma (`label`, `showIcon`), sin el sufijo `#123:4`; `T.instancia` las traduce.
 
 Si la llamada no cabe en 50 000 caracteres o falla a medias: la primera llamada con `secciones: ['cabecera', 'variantes']`; las siguientes con `fichaId` (devuelto por la primera) y `secciones: ['anatomia', 'uso', 'accesibilidad']`.
 
 ### Modo plantilla
 
-Con `plantilla: true` no hace falta `maestroId`: cada instancia se sustituye por un `hueco` (trazo discontinuo `color/text/tertiary`, radio `radius/sm`, etiqueta «Tipo A · Normal»). Opciones extra:
+Con `plantilla: true` no hace falta `maestroId`: cada instancia se sustituye por un `hueco` (trazo discontinuo `color/text/tertiary`, radio `radius/sm`, etiqueta «variant-a · default»). Opciones extra:
 - `pagina`: nombre de la página (por defecto `↳ <nombre>`); `despuesDe`: página detrás de la que se inserta (por defecto, antes de `Documentación`).
 - En `anatomia.partes`, `posicion` (0–1) sitúa el marcador sobre el hueco; en `uso.*.ejemplos`, `etiqueta` es el texto del hueco.
 
-Para regenerar la plantilla: borra la página `Plantilla · Ficha de componente` (pide permiso) y ejecuta `ficha.js` con `plantilla: true`, `pagina: 'Plantilla · Ficha de componente'`, `despuesDe: 'Documentación'`, `nombre: 'Nombre del componente'`, `estado: 'Borrador · 0.1'`, filas `Tipo A/B/C`, columnas `Normal/Hover/Foco/Desactivado` y, como textos, las indicaciones de «Cómo se escriben los textos».
+Para regenerar la plantilla: borra la página `Plantilla · Ficha de componente` (pide permiso) y ejecuta `ficha.js` con `plantilla: true`, `pagina: 'Plantilla · Ficha de componente'`, `despuesDe: 'Documentación'`, `nombre: 'Nombre del componente'`, `estado: 'Borrador · 0.1'`, filas `variant-a/b/c`, columnas `default/hover/focus/disabled` y, como textos, las indicaciones de «Cómo se escriben los textos».
 
 ## Después de construir
 

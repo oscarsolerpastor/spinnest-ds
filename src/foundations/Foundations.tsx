@@ -46,7 +46,7 @@ function RoleCard({ role }: { role: RoleToken }) {
       <h4 className="fd-role__name">{role.figma}</h4>
       <code className="fd-code">{`var(${role.variable})`}</code>
       <p className="fd-meta">
-        Palette: {role.palette} · {role.hex}
+        Paleta: {role.palette} · {role.hex}
       </p>
       <p className="fd-role__usage">{role.usage}</p>
       <p
@@ -89,7 +89,7 @@ export function ContrastTable() {
       <thead>
         <tr>
           <th>Rol</th>
-          <th>Palette</th>
+          <th>Paleta</th>
           <th>Contraste</th>
           <th>AA</th>
         </tr>

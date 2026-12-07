@@ -5,14 +5,18 @@
  * Bash comprueba los ficheros de src/ cambiados respecto a HEAD (por si el
  * agente escribió con sed, un heredoc o un script).
  *
+ * La raíz del repo se calcula a partir del fichero editado (o del cwd de la
+ * sesión), no de la ubicación de este script: en un worktree de Claude Code,
+ * $CLAUDE_PROJECT_DIR apunta al checkout principal y sus ficheros no son los
+ * que se están editando.
+ *
  * Si hay colores o medidas a mano, sale con código 2: Claude Code devuelve el
  * error al agente, que tiene que corregirlo antes de seguir.
  */
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 let input = '';
 for await (const chunk of process.stdin) input += chunk;
@@ -24,9 +28,29 @@ try {
   process.exit(0);
 }
 
-const { checkFiles, format, isChecked } = await import(
-  pathToFileURL(path.join(ROOT, 'scripts', 'check-tokens.mjs')).href
-);
+function repoRoot(dir) {
+  try {
+    return execFileSync('git', ['rev-parse', '--show-toplevel'], {
+      cwd: dir,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+  } catch {
+    return null;
+  }
+}
+
+const tool = payload.tool_name;
+const cwd = payload.cwd ?? process.cwd();
+const filePath = payload.tool_input?.file_path;
+const startDir = filePath ? path.dirname(path.resolve(cwd, filePath)) : cwd;
+const ROOT =
+  repoRoot(startDir) ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+const checker = path.join(ROOT, 'scripts', 'check-tokens.mjs');
+if (!existsSync(checker)) process.exit(0);
+
+const { checkFiles, format, isChecked } = await import(pathToFileURL(checker).href);
 
 function changedFiles() {
   const git = (...args) =>
@@ -41,9 +65,7 @@ function changedFiles() {
   }
 }
 
-const tool = payload.tool_name;
-const filePath = payload.tool_input?.file_path;
-const files = tool === 'Bash' ? changedFiles() : filePath ? [filePath] : [];
+const files = tool === 'Bash' ? changedFiles() : filePath ? [path.resolve(cwd, filePath)] : [];
 const targets = files.filter(isChecked);
 if (!targets.length) process.exit(0);
 

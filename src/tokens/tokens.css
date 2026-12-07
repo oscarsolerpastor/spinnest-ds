@@ -62,6 +62,8 @@
   --font-size-body: 16px;
   --font-size-small: 14px;
   --font-size-caption: 12px;
+  --line-height-small: 20px;
+  --line-height-large: 28px;
 
   /* Espacio (base de 4 px) */
   --space-1: 4px;
@@ -84,6 +86,7 @@
   --focus-offset: 2px;
   --target-min: 44px;
   --icon-size: 24px;
+  --size-textarea: 160px;
 
   /* Opacidad (opacity/disabled: 50 en Figma) */
   --opacity-disabled: 0.5;

@@ -1,0 +1,6 @@
+/* Solo para las stories que muestran varios campos juntos. */
+.text-field-stories__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}

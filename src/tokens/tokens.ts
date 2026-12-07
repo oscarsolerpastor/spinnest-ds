@@ -285,6 +285,12 @@ export const fontSizes = [
   { variable: '--font-size-caption', px: 12 },
 ];
 
+/** Alturas de línea con variable en Figma (line-height/*). */
+export const lineHeights = [
+  { figma: 'line-height/small', variable: '--line-height-small', px: 20, usage: 'Estilos Etiqueta y Ayuda.' },
+  { figma: 'line-height/large', variable: '--line-height-large', px: 28, usage: 'Estilo Campo.' },
+];
+
 export const spaces = [
   { figma: 'space/1', variable: '--space-1', px: 4 },
   { figma: 'space/2', variable: '--space-2', px: 8 },
@@ -333,7 +339,13 @@ export const shapeTokens = [
     figma: 'border/width',
     variable: '--border-width',
     value: '2 px',
-    usage: 'Línea inferior de la cabecera y superior del pie, en color/border/default.',
+    usage: 'Línea inferior de la cabecera y superior del pie, en color/border/default. Borde de los campos de TextField.',
+  },
+  {
+    figma: 'size/textarea',
+    variable: '--size-textarea',
+    value: '160 px',
+    usage: 'Alto del campo de TextField en variant=multiline.',
   },
   {
     figma: 'target/min',

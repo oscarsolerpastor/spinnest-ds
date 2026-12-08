@@ -1,0 +1,119 @@
+/* RangeSlider · Figma: Componentes · RangeSlider (set 4041:172). Solo tokens. */
+.range-slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  font-family: var(--font-family);
+}
+
+/* state=disabled: todo el componente baja a opacity/disabled, como en Figma. */
+.range-slider[data-disabled] {
+  opacity: var(--opacity-disabled);
+}
+
+/* 1 · Etiqueta y 2 · Valores (estilo Etiqueta) */
+.range-slider__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.range-slider__label,
+.range-slider__values {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-small);
+  color: var(--color-text-primary);
+}
+
+.range-slider__values {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  white-space: nowrap;
+}
+
+/*
+ * Zona del deslizador: target/min de alto. Se estrecha medio tirador por cada lado para que
+ * los tiradores, centrados en el 0 % y el 100 %, no se salgan del ancho del componente.
+ */
+.range-slider__track {
+  height: var(--target-min);
+  margin-inline: calc(var(--size-thumb) / 2);
+}
+
+/* 3 · Pista: size/track de alto, radius/pill, color/border/default */
+.range-slider__rail {
+  position: absolute;
+  inset-inline: calc(var(--size-thumb) / -2);
+  inset-block: 0;
+  height: var(--size-track);
+  margin-block: auto;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-default);
+}
+
+/* 5 · Rango seleccionado: size/track de alto, color/action/primary (5,7:1) */
+.range-slider__fill-layer {
+  position: absolute;
+  inset-inline: 0;
+  inset-block: 0;
+  height: var(--size-track);
+  margin-block: auto;
+}
+
+.range-slider__fill {
+  background: var(--color-action-primary);
+}
+
+/* 4 · Tirador mínimo y 6 · Tirador máximo: círculo de size/thumb en color/action/primary */
+/* React Aria lo centra con translate(-50%, -50%): se apoya en la mitad de target/min. */
+.range-slider__thumb {
+  top: 0;
+  margin-block-start: calc(var(--target-min) / 2);
+  width: var(--size-thumb);
+  height: var(--size-thumb);
+  border-radius: var(--radius-pill);
+  background: var(--color-action-primary);
+  cursor: grab;
+}
+
+/* Zona táctil de target/min alrededor del tirador (WCAG 2.5.8). */
+.range-slider__thumb::before {
+  content: '';
+  position: absolute;
+  inset: calc((var(--target-min) - var(--size-thumb)) / -2);
+  border-radius: var(--radius-pill);
+}
+
+/* state=hover: el tirador pasa a color/action/primary-hover (7,4:1) */
+.range-slider__thumb[data-hovered],
+.range-slider__thumb[data-dragging] {
+  background: var(--color-action-primary-hover);
+}
+
+.range-slider__thumb[data-dragging] {
+  cursor: grabbing;
+}
+
+/* state=focus: anillo de focus/width separado focus/offset del tirador. outline, para forced-colors. */
+.range-slider__thumb[data-focus-visible] {
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.range-slider[data-disabled] .range-slider__thumb {
+  cursor: default;
+}
+
+/* 7 · Marcas (estilo Ayuda), color/text/secondary */
+.range-slider__marks {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-small);
+  color: var(--color-text-secondary);
+}

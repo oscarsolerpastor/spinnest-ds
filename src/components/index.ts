@@ -5,5 +5,6 @@ export * from './CollectionCard';
 export * from './Icon';
 export * from './Link';
 export * from './Navigation';
+export * from './RangeSlider';
 export * from './TextField';
 export * from './UserCard';

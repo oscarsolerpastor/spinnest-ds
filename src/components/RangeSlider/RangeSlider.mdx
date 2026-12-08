@@ -1,0 +1,173 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as Stories from './RangeSlider.stories';
+
+<Meta of={Stories} />
+
+# RangeSlider
+
+`Estable · 1.0` · [Ver en Figma](https://www.figma.com/design/UN5ZJh6DfcubzUtEWpEHjH/?node-id=4041-172)
+
+Selecciona un rango de valores, como el año o el precio, para filtrar la búsqueda de discos. Para un valor exacto usa TextField.
+
+## Variantes
+
+Un solo componente con cuatro estados. Las propiedades `label`, `startValue`, `endValue`, `minValue`, `maxValue` y `showMarks` cambian el contenido, no el aspecto.
+
+<Canvas of={Stories.AllVariants} />
+
+### `showMarks={false}`
+
+Oculta el valor mínimo y el máximo posibles cuando el contexto ya los deja claros.
+
+<Canvas of={Stories.WithoutMarks} />
+
+### Con unidad
+
+Con `formatOptions` (de React Aria), los valores, las marcas y lo que anuncia el lector de pantalla llevan la unidad: «5 € – 80 €».
+
+<Canvas of={Stories.WithUnit} />
+
+## Estados
+
+- **default**: tiradores y rango en `--color-action-primary`; pista en `--color-border-default`.
+- **hover**: el tirador bajo el cursor (o el que se arrastra) pasa a `--color-action-primary-hover`.
+- **focus**: anillo de `--focus-width` en `--color-border-focus`, separado `--focus-offset` del tirador. Solo con teclado.
+- **disabled**: todo el componente baja a `--opacity-disabled` y los tiradores no reciben el foco.
+
+<Canvas of={Stories.Hover} />
+<Canvas of={Stories.Focus} />
+<Canvas of={Stories.Disabled} />
+
+## Anatomía
+
+1. **Etiqueta**: nombra el filtro («Año de lanzamiento»). Estilo `Etiqueta` (`--font-size-small`, `--font-weight-medium`, `--line-height-small`) en `--color-text-primary`.
+2. **Valores**: el rango elegido, «1970 – 2024», separados `--space-1`. Se actualizan al mover un tirador. Mismo estilo que la etiqueta.
+3. **Pista**: barra de `--size-track` de alto y radio `--radius-pill` en `--color-border-default`. Representa todos los valores posibles.
+4. **Tirador mínimo**: círculo de `--size-thumb` en `--color-action-primary`. Su zona táctil mide `--target-min`.
+5. **Rango seleccionado**: tramo entre los dos tiradores, de `--size-track` de alto, en `--color-action-primary`.
+6. **Tirador máximo**: igual que el mínimo. Nunca baja del mínimo.
+7. **Marcas**: valor mínimo y máximo posibles, debajo de la pista. Estilo `Ayuda` en `--color-text-secondary`.
+
+Las tres filas (cabecera, deslizador de `--target-min` de alto y marcas) se separan `--space-2`.
+
+## Uso
+
+**Haz**: úsalo para magnitudes continuas, como el año o el precio, y pon la unidad en los valores: «5 € – 80 €».
+
+<Canvas of={Stories.WithUnit} />
+
+**No hagas**: no lo uses para elegir entre géneros ni para un valor exacto: usa un selector (`TextField variant="select"`) o `TextField`.
+
+## Especificación
+
+<Controls of={Stories.Default} />
+
+### De Figma a React
+
+| Figma | Prop | Tipo | Por defecto |
+|---|---|---|---|
+| `label` | `label` | `string` | obligatoria (en Figma, «Año de lanzamiento») |
+| `startValue` | `startValue` | `number` | `minValue` |
+| `endValue` | `endValue` | `number` | `maxValue` |
+| `minValue` | `minValue` | `number` | `0` |
+| `maxValue` | `maxValue` | `number` | `100` |
+| `showMarks` | `showMarks` | `boolean` | `true` |
+| `state` | no es una prop | ver la tabla siguiente | — |
+| — | `onChange` · `onChangeEnd` | `(value: [number, number]) => void` | — |
+
+En Figma los valores son texto; en código son números. El componente guarda su valor y lo vuelve a tomar de `startValue` y `endValue` cuando cambian, así que funciona solo y también controlado con `onChange`. Además acepta las props de `Slider` de React Aria (`step`, `formatOptions`, `isDisabled`, `name`, `aria-*`…) salvo `className`, `style`, `render` y `orientation`.
+
+### Estados de Figma en código
+
+| `state` en Figma | En código |
+|---|---|
+| `default` | sin atributo |
+| `hover` | `[data-hovered]` (o `[data-dragging]`) en el tirador |
+| `focus` | `[data-focus-visible]` en el tirador |
+| `disabled` | `isDisabled` → `[data-disabled]` en el grupo |
+
+### Tokens por parte
+
+| Parte | Propiedad | Token |
+|---|---|---|
+| Contenedor | separación entre filas | `--space-2` |
+| Etiqueta y valores | color · tamaño · peso · línea | `--color-text-primary` · `--font-size-small` · `--font-weight-medium` · `--line-height-small` |
+| Valores | separación | `--space-1` |
+| Deslizador | alto | `--target-min` |
+| Pista | alto · radio · color | `--size-track` · `--radius-pill` · `--color-border-default` |
+| Rango seleccionado | alto · color | `--size-track` · `--color-action-primary` |
+| Tirador | tamaño · radio · color | `--size-thumb` · `--radius-pill` · `--color-action-primary` |
+| Tirador (hover) | color | `--color-action-primary-hover` |
+| Tirador (focus) | anillo | `--focus-width` · `--focus-offset` · `--color-border-focus` |
+| Tirador | zona táctil | `--target-min` |
+| Marcas | color · tamaño · línea | `--color-text-secondary` · `--font-size-small` · `--line-height-small` |
+| Desactivado | opacidad | `--opacity-disabled` |
+
+<ArgTypes of={Stories} />
+
+## Accesibilidad
+
+Sigue el patrón [Slider (Multi-Thumb) de la WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/), consultado el 2026-12-08 (ejemplo: [Horizontal Multi-Thumb Slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/examples/slider-multithumb/)). Está implementado con `Slider` de React Aria Components: cada tirador es un `<input type="range">` nativo, así que el rol, los valores y las flechas los da el navegador, y React Aria añade Re Pág, Av Pág, Inicio y Fin y que un tirador no pase al otro. No hay ARIA escrito a mano.
+
+### Teclado
+
+| Tecla | Acción | APG | Story |
+|---|---|---|---|
+| `Tab` · `Mayús+Tab` | Llevan el foco al tirador mínimo y después al máximo, y salen del componente. El orden no cambia con los valores. | obligatoria | `KeyboardTab` |
+| `→` · `↑` | Suben el tirador un paso. | obligatoria | `KeyboardArrows` |
+| `←` · `↓` | Bajan el tirador un paso. | obligatoria | `KeyboardArrows` |
+| `Re Pág` · `Av Pág` | Mueven el tirador un 10 % del rango, redondeado al paso (7 años entre 1950 y 2024). | opcional, se implementa | `KeyboardPage` |
+| `Inicio` · `Fin` | Llevan el tirador a su extremo permitido: el máximo nunca baja del mínimo. | obligatoria | `KeyboardHomeEnd`, `ThumbsDoNotCross` |
+
+### Roles, estados y propiedades
+
+| Atributo | Elemento | Cuándo · valor | Story |
+|---|---|---|---|
+| `role="group"` + `aria-labelledby` | contenedor | siempre; lo nombra la etiqueta | `Default` |
+| `role="slider"` (`<input type="range">`) | cada tirador | siempre | `Default` |
+| nombre | cada tirador | «{label} mínimo» y «{label} máximo» | `Default`, `WithUnit` |
+| `aria-valuenow` · `aria-valuemin` · `aria-valuemax` | cada tirador | `value`, `min` y `max` del input; el límite de un tirador es el valor del otro | `Default`, `ThumbsDoNotCross` |
+| `aria-valuetext` | cada tirador | el valor con su formato y unidad («5 €») | `Default`, `WithUnit` |
+| `disabled` | cada tirador | con `isDisabled` | `Disabled` |
+
+### Nombre accesible y foco
+
+- **Nombre:** la etiqueta visible nombra el grupo y es el principio del nombre de cada tirador («Año de lanzamiento mínimo»), así que el nombre contiene el texto visible (2.5.3). Los valores se anuncian con su unidad.
+- **Marcas:** son decorativas (`aria-hidden`): los límites ya se anuncian en cada tirador.
+- **Valores:** el `<output>` no se anuncia en directo (`aria-live="off"`), para no repetir lo que ya dice el tirador al moverlo.
+- **Foco:** cada tirador es una parada de tabulación; el foco se queda en el tirador al moverlo con teclado.
+
+### Criterios WCAG 2.2
+
+| Criterio | Cómo se cumple |
+|---|---|
+| 1.3.1 Información y relaciones | Grupo nombrado por la etiqueta; cada tirador con su nombre (`Default`). |
+| 1.4.3 Contraste | Etiqueta y valores 15,4:1; marcas 7,1:1 (axe en todas las stories). |
+| 1.4.11 Contraste no textual | Tirador y rango 5,7:1 (7,4:1 en hover). La pista, 1,2:1: ver Deuda. |
+| 2.1.1 Teclado | Todo funciona con teclado (stories `Keyboard*`). |
+| 2.1.2 Sin trampas | `Tab` sale del componente (`KeyboardTab`). |
+| 2.4.7 Foco visible | Anillo de `--focus-width` separado `--focus-offset` (`Focus`). |
+| 2.5.3 Etiqueta en el nombre | El nombre de cada tirador empieza por la etiqueta visible (`Default`). |
+| 2.5.7 Movimientos de arrastre | Pulsar en la pista mueve el tirador más cercano (`TrackPress`), además del teclado. |
+| 2.5.8 Tamaño del objetivo | Zona táctil de `--target-min` en cada tirador y en todo el alto del deslizador. |
+| 4.1.2 Nombre, función, valor | Inputs de rango nativos dentro de `Slider` de React Aria (axe). |
+
+### Contraste
+
+Medido en Figma con los valores de los tokens:
+
+| Pareja | Contraste |
+|---|---|
+| Etiqueta y valores (`--color-text-primary`) sobre la página | 15,4:1 |
+| Marcas (`--color-text-secondary`) sobre la página | 7,1:1 |
+| Tirador y rango (`--color-action-primary`) | 5,7:1 (7,4:1 en hover) |
+| Pista (`--color-border-default`) | 1,2:1 |
+
+En `state=disabled` todo el componente baja a `--opacity-disabled`, como en Figma: las marcas quedan en 2,72:1. WCAG 1.4.3 no exige contraste al texto de un componente inactivo, así que en las stories `Disabled` y `AllVariants` se apaga solo la regla `color-contrast` de axe.
+
+La pista no llega al 3:1 de los elementos gráficos. Está anotado en Documentación · Deuda de accesibilidad en Figma. La información esencial (la posición de los tiradores y el rango) sí cumple.
+
+### Pruebas manuales pendientes
+
+- **VoiceOver + Safari:** «Año de lanzamiento, grupo». En cada tirador: «Año de lanzamiento mínimo, 1970, control deslizante» y, al moverlo, el valor nuevo con su unidad.
+- **NVDA + Firefox:** el mismo recorrido en modo foco. Las flechas no deben mover el cursor de lectura y el valor se anuncia una sola vez por pulsación.

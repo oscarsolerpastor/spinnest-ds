@@ -1,0 +1,117 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as Stories from './Message.stories';
+
+<Meta of={Stories} />
+
+# Message
+
+`Estable · 1.0` · [Ver en Figma](https://www.figma.com/design/UN5ZJh6DfcubzUtEWpEHjH/?node-id=4009-97)
+
+Informa del resultado de enviar un formulario: un error que impide continuar o una confirmación. Para la ayuda o el error de un solo campo, usa `description` de TextField.
+
+## Variantes
+
+Dos variantes. `error` usa `--color-error`; `success` usa `--color-success`, que aún no se utiliza en la app.
+
+<Canvas of={Stories.AllVariants} />
+
+### `variant="error"`
+
+Algo impide continuar. Dice qué falta y cómo resolverlo. Se anuncia en el acto (`role="alert"`).
+
+<Canvas of={Stories.ErrorState} />
+
+### `variant="success"`
+
+Confirma que el envío ha ido bien. Se anuncia en la siguiente pausa del lector de pantalla (`role="status"`). Hoy el éxito del inicio de sesión se comunica con `alert()` del navegador: con este componente sería un `Message` `success`.
+
+<Canvas of={Stories.Success} />
+
+## Estados
+
+No tiene estados de interacción: no recibe foco ni responde al puntero. Lo que cambia es cuándo aparece: después de enviar el formulario, sin mover el foco.
+
+<Canvas of={Stories.AppearsAfterSubmit} />
+
+## Anatomía
+
+1. **Texto**: estilo «Cuerpo» (`--font-size-body`, `--font-weight-regular`, `--line-height-medium`). Dice qué pasó y cómo arreglarlo, en una frase. Si no cabe, salta de línea.
+2. **Color**: `--color-error` (4,8:1) o `--color-success` (13,6:1). El color nunca va solo: el texto ya lo dice.
+
+## Uso
+
+**Haz**: di qué falta y cómo resolverlo, en el idioma de la app: «La colección debe tener al menos un nombre y un álbum.».
+
+**No hagas**: no muestres mensajes en otro idioma ni genéricos, como «Error logging in user. Please check your credentials and try again.», que es el que hoy sale al fallar el inicio de sesión.
+
+## Especificación
+
+<Controls of={Stories.ErrorState} />
+
+### De Figma a React
+
+| Figma | Prop | Tipo | Por defecto |
+|---|---|---|---|
+| `variant` | `variant` | `'error' \| 'success'` | `'error'` |
+| `message` | `message` | `string` (obligatoria) | — |
+
+Además acepta los atributos de un `<p>` (`id`, `aria-*`…), salvo `children`, `className`, `style` y `role`: el rol lo decide `variant`.
+
+### Estados de Figma en código
+
+Figma no define la propiedad `state` para Message.
+
+### Tokens por parte
+
+| Parte | Propiedad | Token |
+|---|---|---|
+| Texto | color `error` / `success` | `--color-error` / `--color-success` |
+| Texto | tipografía | `--font-family`, `--font-size-body`, `--font-weight-regular`, `--line-height-medium` |
+
+<ArgTypes of={Stories} />
+
+## Accesibilidad
+
+Patrón: [Alert (WAI-ARIA APG)](https://www.w3.org/WAI/ARIA/apg/patterns/alert/), consultado el 2026-12-08, para `error`. Para `success` no hay patrón en la APG: se usa el rol [`status` de WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/#status). Implementado con un `<p>` nativo. React Aria no tiene un componente para esto, y el rol es todo el ARIA que hace falta.
+
+### Teclado
+
+| Tecla | Acción | Story |
+|---|---|---|
+| `Tab` | No se para en el mensaje: no es interactivo. | `NotFocusable` |
+
+La APG no define teclado para Alert.
+
+### Roles, estados y propiedades
+
+| Atributo | Cuándo | Valor | Lo pone |
+|---|---|---|---|
+| `role="alert"` | `variant="error"` | implica `aria-live="assertive"` y `aria-atomic="true"`: interrumpe y lee el texto entero | nosotros |
+| `role="status"` | `variant="success"` | implica `aria-live="polite"` y `aria-atomic="true"`: espera una pausa | nosotros |
+| nombre accesible | siempre | el texto de `message` | nativo |
+
+### Nombre accesible y foco
+
+El mensaje se anuncia por su texto. Nunca recibe el foco ni lo mueve: después de enviar, el foco se queda en el botón (`AppearsAfterSubmit`, `SuccessAfterSubmit`). Si hay que interrumpir y exigir una respuesta, no es un Message: es un diálogo de alerta.
+
+Un lector de pantalla no anuncia un mensaje que ya estaba en la página al cargarla. Muéstralo cuando llegue el resultado del envío. No lo hagas desaparecer solo (WCAG 2.2.3).
+
+### Criterios WCAG 2.2
+
+| Criterio | Cómo se cumple |
+|---|---|
+| 1.4.1 Uso del color | El texto dice qué pasó; el color solo lo refuerza. |
+| 1.4.3 Contraste (mínimo) | Ver Contraste. axe lo comprueba en cada story. |
+| 1.4.10 Reajuste | El texto salta de línea (en Figma está en una sola línea). |
+| 2.1.1 / 2.1.2 Teclado | No es interactivo; `Tab` lo salta (`NotFocusable`). |
+| 3.3.1 Identificación de errores | `error` describe el error con texto. |
+| 4.1.3 Mensajes de estado | `role="alert"` / `role="status"` se anuncian sin mover el foco. |
+
+### Contraste
+
+Sobre `--color-background-page`: `--color-error` 4,8:1 y `--color-success` 13,6:1, medidos en Figma. Las dos cumplen AA.
+
+### Pruebas manuales pendientes
+
+- VoiceOver + Safari: al pulsar «Guardar colección», se oye el error en el acto, interrumpiendo. Con `success`, «Colección guardada.» después de lo que se esté leyendo. El foco sigue en el botón.
+- NVDA + Firefox: lo mismo. Comprueba sobre todo que `success` se anuncia también cuando el mensaje se monta ya con el texto dentro.

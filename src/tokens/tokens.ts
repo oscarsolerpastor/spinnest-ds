@@ -288,6 +288,7 @@ export const fontSizes = [
 /** Alturas de línea con variable en Figma (line-height/*). */
 export const lineHeights = [
   { figma: 'line-height/small', variable: '--line-height-small', px: 20, usage: 'Estilos Etiqueta y Ayuda.' },
+  { figma: 'line-height/medium', variable: '--line-height-medium', px: 24, usage: 'Estilo Cuerpo.' },
   { figma: 'line-height/large', variable: '--line-height-large', px: 28, usage: 'Estilo Campo.' },
 ];
 

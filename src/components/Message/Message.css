@@ -1,0 +1,14 @@
+/* Estilo de texto «Cuerpo». El color nunca va solo: el texto ya dice qué pasó (WCAG 1.4.1). */
+.message {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-medium);
+  color: var(--color-error);
+  overflow-wrap: break-word;
+}
+
+.message[data-variant='success'] {
+  color: var(--color-success);
+}

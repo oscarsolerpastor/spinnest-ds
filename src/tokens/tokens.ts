@@ -287,10 +287,21 @@ export const fontSizes = [
 
 /** Alturas de línea con variable en Figma (line-height/*). */
 export const lineHeights = [
+  { figma: 'line-height/xsmall', variable: '--line-height-xsmall', px: 16, usage: 'Estilo Contador.' },
   { figma: 'line-height/small', variable: '--line-height-small', px: 20, usage: 'Estilos Etiqueta y Ayuda.' },
-  { figma: 'line-height/medium', variable: '--line-height-medium', px: 24, usage: 'Estilo Cuerpo.' },
+  { figma: 'line-height/medium', variable: '--line-height-medium', px: 24, usage: 'Estilos Cuerpo y Enlace.' },
   { figma: 'line-height/large', variable: '--line-height-large', px: 28, usage: 'Estilo Campo.' },
+  { figma: 'line-height/xlarge', variable: '--line-height-xlarge', px: 36, usage: 'Estilo Título 1.' },
 ];
+
+/**
+ * Puntos de corte (breakpoint/*). Se usan como min-width: por debajo, móvil.
+ * Una variable CSS no funciona dentro de @media, así que los componentes leen este valor
+ * con matchMedia (ver Header) en vez de escribir el número.
+ */
+export const breakpoints = {
+  desktop: { figma: 'breakpoint/desktop', variable: '--breakpoint-desktop', px: 768, usage: 'A partir de este ancho, Header usa device=desktop.' },
+} as const;
 
 export const spaces = [
   { figma: 'space/1', variable: '--space-1', px: 4 },

@@ -1,0 +1,74 @@
+/* Header · Figma: Componentes · Header (set 4010:119). Solo tokens. */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-bottom: var(--border-width) solid var(--color-border-default);
+  background: var(--color-background-page);
+}
+
+.header__brand-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Logotipo · estilo Título 1 en color/brand */
+.header__brand {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-title-1);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-xlarge);
+  color: var(--color-brand);
+}
+
+/* Botón de menú (solo móvil): área táctil de target/min, icono de icon/size. */
+.header__menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  outline: none;
+}
+
+.header__menu-button[data-hovered] {
+  color: var(--color-text-primary-hover);
+}
+
+.header__menu-button[data-focus-visible] {
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.header__nav[hidden] {
+  display: none;
+}
+
+.header__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* device=desktop: la navegación va debajo del logotipo, en horizontal. */
+.header[data-device='desktop'] .header__list {
+  padding-top: var(--space-4);
+}
+
+/* device=mobile-open: la navegación se apila en vertical. */
+.header[data-device='mobile'] .header__list {
+  flex-direction: column;
+  align-items: flex-start;
+}

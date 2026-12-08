@@ -1,0 +1,20 @@
+/* Counter · Figma: Componentes · Counter (set 4009:90). Solo tokens. */
+.counter {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  /* Estilo Contador */
+  font-family: var(--font-family);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-xsmall);
+  background: var(--color-background-surface);
+  color: var(--color-text-primary);
+}
+
+/* state=active: acompaña a la página actual. */
+.counter[data-state='active'] {
+  background: var(--color-action-primary);
+  color: var(--color-text-on-action);
+}

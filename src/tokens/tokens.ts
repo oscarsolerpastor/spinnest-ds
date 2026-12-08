@@ -384,6 +384,18 @@ export const shapeTokens = [
     usage: 'Lado de la portada de AlbumSelector.',
   },
   {
+    figma: 'size/track',
+    variable: '--size-track',
+    value: '8 px',
+    usage: 'Alto de la pista y del rango seleccionado de RangeSlider.',
+  },
+  {
+    figma: 'size/thumb',
+    variable: '--size-thumb',
+    value: '24 px',
+    usage: 'Diámetro de los tiradores de RangeSlider. Su zona táctil es mayor: --target-min.',
+  },
+  {
     figma: 'target/min',
     variable: '--target-min',
     value: '44 × 44 px',

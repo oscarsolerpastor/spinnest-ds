@@ -6,5 +6,6 @@ export * from './Icon';
 export * from './Link';
 export * from './Message';
 export * from './Navigation';
+export * from './RangeSlider';
 export * from './TextField';
 export * from './UserCard';

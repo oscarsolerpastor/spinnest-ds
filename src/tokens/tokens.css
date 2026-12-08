@@ -94,6 +94,8 @@
   --size-avatar: 112px;
   --size-album-selector: 176px;
   --size-cover-sm: 96px;
+  --size-track: 8px;
+  --size-thumb: 24px;
 
   /* Punto de corte (breakpoint/desktop). Una variable CSS no vale dentro de @media:
      Header lo lee de tokens.ts con matchMedia y pinta data-device. */

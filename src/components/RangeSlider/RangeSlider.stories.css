@@ -1,0 +1,6 @@
+/* Solo para las stories que muestran varios deslizadores juntos. */
+.range-slider-stories__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}

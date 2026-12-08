@@ -1,0 +1,67 @@
+/* AlbumSelector · Figma: Componentes · AlbumSelector (set 4010:138). Solo tokens. */
+.album-selector {
+  /* React Aria pone el input nativo, visualmente oculto, dentro de esta label. */
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: var(--size-album-selector);
+  max-width: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-background-surface);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  cursor: pointer;
+}
+
+/* state=hover: background/page. Solo con ratón (data-hovered de React Aria). */
+.album-selector[data-hovered] {
+  background: var(--color-background-page);
+}
+
+/* state=selected: background/page y borde de color/border/selected. El borde resta su grosor del
+   padding para que la tarjeta no cambie de tamaño al marcarla. El borde sigue viéndose en alto contraste. */
+.album-selector[data-selected] {
+  padding: calc(var(--space-4) - var(--border-width));
+  border: var(--border-width) solid var(--color-border-selected);
+  background: var(--color-background-page);
+}
+
+/* Foco de teclado (no está en la matriz de Figma; lo pide la ficha): anillo en el contenedor. */
+.album-selector[data-focus-visible] {
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* 1 · Portada: cuadrado de size/cover-sm con radius/md. */
+.album-selector__cover {
+  display: block;
+  flex: none;
+  width: var(--size-cover-sm);
+  height: var(--size-cover-sm);
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+/* 2 · Nombre y 3 · Artista: estilo Cuerpo, centrados, una línea con puntos suspensivos. */
+.album-selector__name,
+.album-selector__artist {
+  width: 100%;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.album-selector__name {
+  color: var(--color-text-primary);
+}
+
+/* color/text/secondary (6,0:1 sobre surface). Antes, tertiary: ver Documentación · Deuda de accesibilidad. */
+.album-selector__artist {
+  color: var(--color-text-secondary);
+}

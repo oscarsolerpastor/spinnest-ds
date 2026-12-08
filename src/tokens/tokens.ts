@@ -360,6 +360,18 @@ export const shapeTokens = [
     usage: 'Diámetro del avatar de UserCard.',
   },
   {
+    figma: 'size/album-selector',
+    variable: '--size-album-selector',
+    value: '176 px',
+    usage: 'Ancho de AlbumSelector.',
+  },
+  {
+    figma: 'size/cover-sm',
+    variable: '--size-cover-sm',
+    value: '96 px',
+    usage: 'Lado de la portada de AlbumSelector.',
+  },
+  {
     figma: 'target/min',
     variable: '--target-min',
     value: '44 × 44 px',

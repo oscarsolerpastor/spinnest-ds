@@ -89,6 +89,8 @@
   --size-textarea: 160px;
   --size-card: 272px;
   --size-avatar: 112px;
+  --size-album-selector: 176px;
+  --size-cover-sm: 96px;
 
   /* Opacidad (opacity/disabled: 50 en Figma) */
   --opacity-disabled: 0.5;

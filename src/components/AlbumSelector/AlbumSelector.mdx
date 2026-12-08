@@ -1,0 +1,148 @@
+import { Meta, Canvas, Controls, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as Stories from './AlbumSelector.stories';
+
+<Meta of={Stories} />
+
+# AlbumSelector
+
+`Estable · 1.0` · [Ver en Figma](https://www.figma.com/design/UN5ZJh6DfcubzUtEWpEHjH/?node-id=4010-138)
+
+Elige álbumes al crear o editar una colección. Se comporta como una casilla de verificación con la portada como contenido. Varios selectores van juntos en un `CheckboxGroup` con la etiqueta «Álbumes».
+
+## Variantes
+
+En Figma, `state` es la única variante, con tres valores: `default`, `hover` y `selected`. En código, `hover` es un estado de interacción y `selected` sale de las props `isSelected` o `defaultSelected`.
+
+<Canvas of={Stories.AllVariants} />
+
+### En un grupo
+
+Siempre que haya varios álbumes, agrúpalos en un `CheckboxGroup` con una etiqueta visible. Cada selector lleva el id del álbum en `value`.
+
+<Canvas of={Stories.Group} />
+
+```tsx
+<CheckboxGroup value={selected} onChange={setSelected}>
+  <Label>Álbumes</Label>
+  {albums.map((album) => (
+    <AlbumSelector key={album.id} value={album.id} name={album.name} artist={album.artist} coverSrc={album.cover} />
+  ))}
+</CheckboxGroup>
+```
+
+## Estados
+
+- **default**: fondo `--color-background-surface`.
+- **hover**: fondo `--color-background-page`.
+- **selected**: fondo `--color-background-page` y un borde de `--border-width` en `--color-border-selected`. El fondo de hover y el de selected son el mismo, así que lo que marca la selección es el borde.
+- **Foco de teclado**: anillo de `--focus-width` en `--color-border-focus`, separado `--focus-offset`, alrededor de toda la tarjeta. No está en la matriz de Figma; lo pide la ficha («anillo de foco en el contenedor»).
+
+<Canvas of={Stories.Hover} />
+<Canvas of={Stories.Selected} />
+<Canvas of={Stories.Focus} />
+
+## Anatomía
+
+1. **Portada**: cuadrado de `--size-cover-sm` (96 px) con radio `--radius-md`. Es decorativa (`alt=""`).
+2. **Nombre**: estilo Cuerpo en `--color-text-primary`, centrado, una línea con puntos suspensivos.
+3. **Artista**: estilo Cuerpo en `--color-text-secondary`, centrado y truncado.
+
+La tarjeta mide `--size-album-selector` (176 px) de ancho, con padding `--space-4`, una separación de `--space-2` entre las partes y radio `--radius-md`.
+
+<Canvas of={Stories.LongName} />
+
+## Uso
+
+**Haz**: marca la selección con un borde de 2 px además del cambio de fondo.
+
+**No hagas**: no marques la selección solo con un cambio de fondo, porque no se ve con baja visión ni en alto contraste.
+
+## Especificación
+
+<Controls of={Stories.Default} />
+
+### De Figma a React
+
+| Figma | Prop | Tipo | Por defecto |
+|---|---|---|---|
+| `name` | `name` | `string` (obligatoria) | — |
+| `artist` | `artist` | `string` (obligatoria) | — |
+| `state=selected` | `isSelected` / `defaultSelected` | `boolean` | `false` |
+| — (en Figma la portada es un degradado) | `coverSrc` | `string` (obligatoria) | — |
+| — | `value` | `string` (id del álbum en el grupo) | — |
+| — | `onChange` | `(isSelected: boolean) => void` | — |
+
+`name` es el nombre del álbum, como en Figma. El nombre del campo de formulario lo pone el `CheckboxGroup`.
+
+### Estados de Figma en código
+
+| `state` en Figma | En código |
+|---|---|
+| `default` | sin atributo |
+| `hover` | `[data-hovered]` |
+| `selected` | `isSelected` → `[data-selected]` |
+| (foco, no está en la matriz) | `[data-focus-visible]` |
+
+### Tokens por parte
+
+| Parte | Propiedad | Token |
+|---|---|---|
+| Contenedor | ancho | `--size-album-selector` |
+| Contenedor | padding / separación | `--space-4` / `--space-2` |
+| Contenedor | radio | `--radius-md` |
+| Contenedor | fondo (default) | `--color-background-surface` |
+| Contenedor | fondo (hover, selected) | `--color-background-page` |
+| Contenedor | borde (selected) | `--border-width`, `--color-border-selected` |
+| Contenedor | foco | `--focus-width`, `--focus-offset`, `--color-border-focus` |
+| Portada | lado / radio | `--size-cover-sm` / `--radius-md` |
+| Nombre | color / tamaño | `--color-text-primary` / `--font-size-body` |
+| Artista | color / tamaño | `--color-text-secondary` / `--font-size-body` |
+
+<ArgTypes of={Stories} />
+
+## Accesibilidad
+
+Patrón: [Checkbox (WAI-ARIA APG)](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/), consultado el 2026-12-08. Implementado con `Checkbox` de React Aria Components: es un `<label>` con un `<input type="checkbox">` nativo, visualmente oculto pero enfocable. Así se resuelve la deuda de la app actual, donde el input estaba oculto con `hidden`.
+
+### Teclado
+
+| Tecla | Acción | Story |
+|---|---|---|
+| `Tab` | Lleva el foco a cada álbum, en orden, y después sale del grupo | `KeyboardTab` |
+| `Espacio` | Marca o desmarca el álbum | `KeyboardSpace` |
+
+### Roles, estados y propiedades
+
+| Atributo | Cuándo | Valor | Story |
+|---|---|---|---|
+| `checkbox` (input nativo) | siempre | — | `Default` |
+| estado marcado (`checked`) | al marcar | `true` / `false` | `Selected`, `KeyboardSpace`, `Click` |
+| `role="group"` + `aria-labelledby` | en el `CheckboxGroup` | «Álbumes» | `Group` |
+| `alt=""` en la portada | siempre | decorativa | `Default` |
+
+### Nombre accesible y foco
+
+El nombre es el álbum y el artista separados por una coma, como pide la ficha: «Dirt, Alice In Chains». Contiene el texto visible (2.5.3). El foco va al input; el anillo se dibuja en toda la tarjeta. Marcar o desmarcar no mueve el foco.
+
+### Criterios WCAG 2.2
+
+| Criterio | Cómo se cumple |
+|---|---|
+| 1.1.1 Contenido no textual | Portada decorativa con `alt=""`: el álbum se nombra con texto |
+| 1.3.1 Información y relaciones | `CheckboxGroup` con etiqueta visible «Álbumes» |
+| 1.4.1 Uso del color | La selección se marca con borde, no solo con el fondo |
+| 1.4.3 Contraste | Nombre 13,0:1 y artista 6,0:1 sobre surface |
+| 2.1.1 Teclado / 2.1.2 Sin trampas | `Tab` y `Espacio`; `Tab` sale del grupo |
+| 2.4.7 Foco visible | Anillo `outline` en el contenedor (también en alto contraste) |
+| 2.5.3 Etiqueta en el nombre | El nombre accesible empieza por el texto visible |
+| 2.5.8 Tamaño del objetivo | Toda la tarjeta (176 × 192 px) es el objetivo |
+| 4.1.2 Nombre, función, valor | Checkbox nativo con estado marcado |
+
+### Contraste
+
+En Figma, el artista usaba `color/text/tertiary` (2,9:1 sobre surface, por debajo de AA). Ahora usa `color/text/secondary` (6,0:1 sobre surface), tanto en el maestro de Figma como en código, como proponía la Deuda de accesibilidad.
+
+### Pruebas manuales pendientes
+
+- VoiceOver + Safari: al tabular debe anunciar «Dirt, Alice In Chains, casilla, no marcada» y, dentro del grupo, «Álbumes, grupo». Con Espacio, «marcada».
+- NVDA + Firefox: lo mismo («casilla de verificación, no marcada / marcada» y el grupo «Álbumes»).

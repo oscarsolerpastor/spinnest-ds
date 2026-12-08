@@ -1,0 +1,7 @@
+/* Solo para colocar los ejemplos en las stories. */
+.message-stories__column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}

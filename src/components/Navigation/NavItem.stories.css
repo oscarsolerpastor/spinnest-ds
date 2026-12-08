@@ -1,0 +1,7 @@
+/* Solo para colocar varios elementos de navegación en las stories. */
+.nav-item-stories__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+}

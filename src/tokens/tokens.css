@@ -62,8 +62,11 @@
   --font-size-body: 16px;
   --font-size-small: 14px;
   --font-size-caption: 12px;
+  --line-height-xsmall: 16px;
   --line-height-small: 20px;
+  --line-height-medium: 24px;
   --line-height-large: 28px;
+  --line-height-xlarge: 36px;
 
   /* Espacio (base de 4 px) */
   --space-1: 4px;
@@ -91,6 +94,10 @@
   --size-avatar: 112px;
   --size-album-selector: 176px;
   --size-cover-sm: 96px;
+
+  /* Punto de corte (breakpoint/desktop). Una variable CSS no vale dentro de @media:
+     Header lo lee de tokens.ts con matchMedia y pinta data-device. */
+  --breakpoint-desktop: 768px;
 
   /* Opacidad (opacity/disabled: 50 en Figma) */
   --opacity-disabled: 0.5;

@@ -1,22 +1,3 @@
-@import '@fontsource/atkinson-hyperlegible-next/400.css';
-@import '@fontsource/atkinson-hyperlegible-next/500.css';
+/* Estilos globales de Storybook: tokens y base, lo mismo que tokens.css + base.css del paquete. */
 @import './tokens/tokens.css';
-
-/* Base global. Solo tokens: sistema oscuro, sin modo claro. */
-:root {
-  color-scheme: dark;
-  font-family: var(--font-family);
-  font-size: var(--font-size-body);
-  font-weight: var(--font-weight-regular);
-  line-height: 1.5;
-  color: var(--color-text-primary);
-  background: var(--color-background-page);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-body {
-  margin: 0;
-}
+@import './base.css';

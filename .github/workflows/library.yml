@@ -1,0 +1,41 @@
+# Comprueba en cada PR que el paquete se construye y se puede publicar,
+# y avisa si falta un changeset (.changeset/README.md).
+name: Library
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+        env:
+          LEFTHOOK: 0
+
+      - name: Build de la librería
+        run: npm run build:lib
+
+      - name: Valida el paquete (publint + attw)
+        run: npm run check:lib
+
+      - name: ¿Lleva changeset?
+        if: github.event_name == 'pull_request'
+        run: |
+          if ! npx changeset status --since=origin/${{ github.base_ref }}; then
+            echo "::warning::Esta PR cambia el paquete sin changeset. Si cambia lo que se publica, añade uno con npx changeset."
+          fi

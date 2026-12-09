@@ -46,6 +46,17 @@ Se sigue GitFlow. Nunca se trabaja ni se hace commit directamente en `main`: tod
 - Si una herramienta crea la rama con otro nombre (por ejemplo `claude/...` en un worktree de Claude Code), renómbrala con `git branch -m <nuevo-nombre>` antes del primer push.
 - Antes de hacer commit, comprueba con `git branch --show-current` que no estás en `main`.
 
+## Publicar una versión
+
+Los componentes se publican como paquete npm `@oscarsolerpastor/spinnest-ds` en GitHub Packages (`npm run build:lib` genera `dist/`; `npm run check:lib` lo valida con publint y attw).
+
+- **Cada PR que cambia lo que se publica lleva un changeset** (`npx changeset`): un componente, una prop, un token o el CSS. Renombrar o quitar algo para igualarlo a Figma es **major**. Detalles en `.changeset/README.md`.
+- **Para sacar una versión:**
+  1. Crea la rama `release/X.Y.Z` desde `main` y ejecuta `npm run version-packages`: sube la versión de `package.json`, escribe el `CHANGELOG.md` y borra los changesets usados.
+  2. Abre la PR de `release/X.Y.Z` a `main` y haz merge.
+  3. En GitHub, publica una Release con el tag `vX.Y.Z` sobre `main`. El workflow `Publish` comprueba que el tag coincide con `package.json`, pasa tokens, stories, build y validación, y publica con `npm publish`.
+- No publiques desde tu máquina: solo el workflow publica.
+
 ## Storybook
 
 For every change to how the UI looks (you create, change, or delete a component, story, style, theme, or design token), follow these steps in order. First invoke the Storybook skills of steps 1 and 2, before you edit any file. Then follow each skill at its step.

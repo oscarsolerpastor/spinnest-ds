@@ -1,0 +1,76 @@
+# Publica @oscarsolerpastor/spinnest-ds en GitHub Packages al publicar una Release.
+# La Release tiene que llevar el tag vX.Y.Z igual a la versión de package.json
+# (la sube `npm run version-packages` en la rama release/X.Y.Z). AGENTS.md, «Publicar una versión».
+name: Publish
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Construye y valida el paquete sin publicarlo
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: '@oscarsolerpastor'
+
+      - run: npm ci
+        env:
+          LEFTHOOK: 0
+
+      - name: El tag de la Release coincide con package.json
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          VERSION="v$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$VERSION" ]; then
+            echo "::error::La Release es $TAG, pero package.json dice $VERSION. Ejecuta npm run version-packages en la rama release/ antes de publicar."
+            exit 1
+          fi
+
+      - name: Solo tokens
+        run: npm run lint:tokens
+
+      - name: Tests de las stories (con accesibilidad)
+        run: |
+          npx playwright install --with-deps chromium
+          npx storybook tools test run
+
+      - name: Build de la librería
+        run: npm run build:lib
+
+      - name: Valida el paquete (publint + attw)
+        run: npm run check:lib
+
+      - name: Publica en GitHub Packages
+        if: github.event_name == 'release' || inputs.dry-run == false
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Simula la publicación
+        if: github.event_name == 'workflow_dispatch' && inputs.dry-run
+        run: npm publish --dry-run
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

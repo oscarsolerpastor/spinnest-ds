@@ -41,7 +41,9 @@
     "prepare": "lefthook install",
     "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/fix-dts.mjs dist",
     "check:lib": "publint && attw --pack --profile esm-only --exclude-entrypoints ./styles.css ./tokens.css ./base.css",
-    "prepublishOnly": "npm run build:lib"
+    "prepublishOnly": "npm run build:lib",
+    "changeset": "changeset",
+    "version-packages": "changeset version"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -53,6 +55,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
+    "@changesets/cli": "^3.1.0",
     "@chromatic-com/storybook": "latest",
     "@storybook/addon-a11y": "^11.0.2",
     "@storybook/addon-docs": "^11.0.2",

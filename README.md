@@ -4,6 +4,78 @@ Sistema de diseño de la app **Spinnest**: tokens, componentes React accesibles 
 
 > **Figma es la única fuente de la verdad.** El código refleja el archivo [Spinnest App – Design System](https://www.figma.com/design/UN5ZJh6DfcubzUtEWpEHjH/Spinnest-App---Design-System?node-id=4004-3) y nunca lo contradice. Las reglas completas están en [AGENTS.md](AGENTS.md).
 
+Los componentes se publican como paquete npm [`@oscarsolerpastor/spinnest-ds`](https://github.com/oscarsolerpastor/spinnest-ds/pkgs/npm/spinnest-ds) en GitHub Packages.
+
+## Usar el paquete en una app
+
+Requiere React 19 (`react` y `react-dom` son dependencias *peer*: las pone la app).
+
+### 1. Crea un token para GitHub Packages
+
+GitHub Packages pide autenticarse para instalar, aunque el paquete sea público. El registro npm solo acepta tokens *classic*:
+
+1. GitHub → **Settings** → **Developer settings** → **Personal access tokens** → **Tokens (classic)** → **Generate new token (classic)**.
+2. Marca solo el permiso `read:packages`.
+3. Guárdalo en una variable de entorno, no en el repositorio:
+
+   ```bash
+   export GITHUB_PACKAGES_TOKEN=ghp_...
+   ```
+
+### 2. Añade un `.npmrc` a la app
+
+En la raíz de la app, junto a su `package.json`:
+
+```ini
+@oscarsolerpastor:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_TOKEN}
+```
+
+La primera línea manda a GitHub Packages solo los paquetes `@oscarsolerpastor/*`; el resto sigue saliendo de npmjs.com. La segunda lee el token de la variable de entorno, así que este `.npmrc` sí se puede subir al repositorio.
+
+### 3. Instala
+
+```bash
+npm install @oscarsolerpastor/spinnest-ds
+```
+
+### 4. Importa los estilos y usa los componentes
+
+Importa las hojas de estilo una vez, en la entrada de la app (`main.tsx`, `layout.tsx`…):
+
+```tsx
+import '@oscarsolerpastor/spinnest-ds/base.css';
+import '@oscarsolerpastor/spinnest-ds/styles.css';
+import { Button, Icon } from '@oscarsolerpastor/spinnest-ds';
+
+export function AddAlbum() {
+  return <Button label="Añadir álbum" showIcon icon={<Icon.Heart />} onPress={() => {}} />;
+}
+```
+
+| Hoja | Qué trae | ¿Cuándo? |
+| --- | --- | --- |
+| `styles.css` | Tokens y estilos de todos los componentes. | Siempre. |
+| `base.css` | Fuente Atkinson Hyperlegible Next y estilos de `:root` y `body` (fondo oscuro, color y tamaño de texto). | Si la app es de Spinnest y quiere su base. Cambia estilos globales. |
+| `tokens.css` | Solo las variables CSS (`var(--color-text-primary)`, `var(--space-4)`…). | Si la app solo quiere los tokens para sus propios estilos. Ya van dentro de `styles.css`. |
+
+Los componentes llevan `'use client'`, así que funcionan en Next.js App Router. Las props de cada componente están en Storybook y en sus tipos de TypeScript.
+
+### En Vercel y en CI
+
+- **Vercel:** añade `GITHUB_PACKAGES_TOKEN` en **Settings** → **Environment Variables** del proyecto. `npm install` lo lee desde el `.npmrc`.
+- **GitHub Actions de otro repositorio:** en la página del paquete → **Package settings** → **Manage Actions access**, da acceso de lectura a ese repositorio. Después basta con el `GITHUB_TOKEN` del workflow (`permissions: packages: read`):
+
+  ```yaml
+  - run: npm ci
+    env:
+      GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  ```
+
+### Versiones
+
+El paquete sigue [semver](https://semver.org/lang/es/): un cambio **major** rompe la API, por ejemplo al renombrar un componente, una prop o un token para igualarlo a Figma. Antes de actualizar, lee las [Releases](https://github.com/oscarsolerpastor/spinnest-ds/releases) y el `CHANGELOG.md`, que se escribe a partir de la segunda versión.
+
 ## Stack
 
 - [React 19](https://react.dev) + TypeScript, con [Vite](https://vite.dev).
@@ -33,7 +105,11 @@ Storybook se abre en <http://localhost:6006>. `npm install` instala también los
 | `npm run storybook` | Storybook en modo desarrollo (puerto 6006). |
 | `npm run build-storybook` | Genera el Storybook estático en `storybook-static/` (es lo que se despliega en Vercel). |
 | `npm run dev` | Servidor de desarrollo de Vite. |
-| `npm run build` | Comprueba tipos y compila la librería. |
+| `npm run build` | Comprueba tipos y compila la app de Vite de `index.html`. |
+| `npm run build:lib` | Genera el paquete en `dist/`: JS por componente, tipos y `styles.css`, `tokens.css` y `base.css`. |
+| `npm run check:lib` | Valida el paquete con publint y attw (exports, tipos y resolución). |
+| `npx changeset` | Añade un changeset: qué cambia en el paquete y si es patch, minor o major. |
+| `npm run version-packages` | Sube la versión y escribe el `CHANGELOG.md` a partir de los changesets (en la rama `release/`). |
 | `npm run lint` | Oxlint. |
 | `npm run lint:tokens` | Falla si hay colores o medidas a mano, variables inexistentes o paleta usada sin rol. |
 | `npx storybook tools test run` | Ejecuta las stories como tests, con sus comprobaciones de accesibilidad (`--changed` para solo las afectadas). |
@@ -63,10 +139,11 @@ En [`src/components/`](src/components), cada uno con su CSS, sus stories y su do
 | `Link` | Enlace. |
 | `Message` | Mensaje. |
 | `Navigation` | `Header`, `Footer`, `NavItem` y `Counter`. |
+| `RangeSlider` | Control deslizante de rango. |
 | `TextField` | Campo de texto. |
 | `UserCard` | Tarjeta de usuario. |
 
-Todos se exportan desde [`src/components/index.ts`](src/components/index.ts).
+Todos se exportan desde [`src/components/index.ts`](src/components/index.ts), y el paquete los publica desde [`src/index.ts`](src/index.ts).
 
 ## Reglas básicas
 
@@ -79,6 +156,10 @@ Todos se exportan desde [`src/components/index.ts`](src/components/index.ts).
 ## Flujo de trabajo
 
 Se sigue GitFlow: nunca se trabaja en `main`; todo entra por pull request desde una rama `<tipo>/<descripcion-en-kebab-case>` (`feat/`, `fix/`, `docs/`, `chore/`, `refactor/`, `release/`, `hotfix/`).
+
+### Publicar una versión
+
+Cada PR que cambia lo que se publica lleva un changeset (`npx changeset`). Para sacar una versión: rama `release/X.Y.Z`, `npm run version-packages`, PR a `main` y, tras el merge, una Release `vX.Y.Z` en GitHub. El workflow `Publish` la publica en GitHub Packages. Los detalles están en [AGENTS.md](AGENTS.md#publicar-una-versión).
 
 ### Con Claude Code
 

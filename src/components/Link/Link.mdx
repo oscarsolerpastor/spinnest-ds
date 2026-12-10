@@ -60,7 +60,23 @@ Si el mismo texto se repite en una lista de tarjetas, añade `aria-label` con el
 
 Además acepta las props de `Link` de React Aria (`onPress`, `target`, `rel`, `aria-label`, `routerOptions`…), salvo `className`, `style`, `render` e `isDisabled`: los estilos los pone el sistema y Figma no tiene estado deshabilitado.
 
-**Enrutador.** Para navegar sin recargar la página, envuelve la app en `RouterProvider` de React Aria con la función `navigate` de tu enrutador (por ejemplo, `useNavigate` de React Router). Sin él, el enlace hace una navegación normal del navegador.
+**Enrutador.** Para navegar sin recargar la página, envuelve la app en `RouterProvider` con la función `navigate` de tu enrutador (por ejemplo, `useNavigate` de React Router). Sin él, el enlace hace una navegación normal del navegador. Impórtalo del paquete, no de `react-aria-components`, para que use la misma copia que los componentes:
+
+```tsx
+import { useHref, useNavigate } from 'react-router';
+import { RouterProvider, withExternalHrefs } from '@oscarsolerpastor/spinnest-ds';
+
+const useAppHref = withExternalHrefs(useHref);
+
+function AppRouterProvider({ children }) {
+  const navigate = useNavigate();
+  return <RouterProvider navigate={navigate} useHref={useAppHref}>{children}</RouterProvider>;
+}
+```
+
+`withExternalHrefs` deja pasar sin tocar los `href` externos (`https:`, `mailto:`, `//…`): el `useHref` de React Router los trataría como rutas de la app. Con Next.js App Router basta con `navigate={router.push}`; los detalles están en el README.
+
+<Canvas of={Stories.ExternalHref} />
 
 ### Estados de Figma en código
 

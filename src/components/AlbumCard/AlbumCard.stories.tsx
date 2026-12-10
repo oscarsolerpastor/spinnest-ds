@@ -1,6 +1,6 @@
 import preview from '../../../.storybook/preview';
 import { useState } from 'react';
-import { RouterProvider } from 'react-aria-components';
+import { RouterProvider } from '../../router';
 import { expect, fn } from 'storybook/test';
 import { AlbumCard, type AlbumCardProps } from './AlbumCard';
 import coverPlaceholder from './cover-placeholder.svg';

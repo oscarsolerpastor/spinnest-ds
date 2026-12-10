@@ -1,5 +1,5 @@
 import preview from '../../../.storybook/preview';
-import { RouterProvider } from 'react-aria-components';
+import { RouterProvider, withExternalHrefs } from '../../router';
 import { expect, fn } from 'storybook/test';
 import { Link } from './Link';
 
@@ -123,5 +123,31 @@ export const InParagraph = meta.story({
   play: async ({ canvas }) => {
     const link = canvas.getByRole('link', { name: 'Regístrate aquí' });
     await expect(getComputedStyle(link).textDecorationLine).toBe('underline');
+  },
+});
+
+// Como el `useHref` de React Router: resuelve cualquier href contra la ruta actual.
+const useRouterHref = (href: string) => (href.startsWith('/') ? `/app${href}` : `/app/ruta/actual/${href}`);
+const useAppHref = withExternalHrefs(useRouterHref);
+
+// Enrutador · «Con withExternalHrefs, las URLs con esquema no pasan por el useHref del enrutador»
+export const ExternalHref = meta.story({
+  render: (args) => (
+    <RouterProvider navigate={navigate} useHref={useAppHref}>
+      <p>
+        <Link {...args} label="Ver en Discogs" href="https://www.discogs.com/master/12345" /> ·{' '}
+        <Link {...args} label="Escríbenos" href="mailto:hola@example.com" /> ·{' '}
+        <Link {...args} label="Ver detalles" href="/album/dirt" />
+      </p>
+    </RouterProvider>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'Ver en Discogs' })).toHaveAttribute(
+      'href',
+      'https://www.discogs.com/master/12345',
+    );
+    await expect(canvas.getByRole('link', { name: 'Escríbenos' })).toHaveAttribute('href', 'mailto:hola@example.com');
+    // Las rutas de la app sí pasan por el enrutador.
+    await expect(canvas.getByRole('link', { name: 'Ver detalles' })).toHaveAttribute('href', '/app/album/dirt');
   },
 });

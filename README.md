@@ -61,6 +61,60 @@ export function AddAlbum() {
 
 Los componentes llevan `'use client'`, así que funcionan en Next.js App Router. Las props de cada componente están en Storybook y en sus tipos de TypeScript.
 
+### 5. Conecta los enlaces con el router de la app
+
+`Link`, `NavItem`, `AlbumCard` y `CollectionCard` son enlaces con `href`. Para que naveguen sin recargar la página, envuelve la app en `RouterProvider` **importado del paquete**, no de `react-aria-components`: así usa la misma copia que los componentes. Con dos copias instaladas el contexto no llega y los enlaces recargan la página sin dar ningún error.
+
+| Export | Qué es |
+| --- | --- |
+| `RouterProvider` | El de React Aria. Recibe `navigate` (obligatoria) y `useHref` (opcional). |
+| `RouterProviderProps`, `RouterConfig` | Sus tipos. `RouterConfig` sirve para tipar `href` y `routerOptions` (ver abajo). |
+| `withExternalHrefs(useHref)` | Envuelve el `useHref` del router para que las URLs externas (`https:`, `mailto:`, `//…`) pasen sin tocar. |
+| `isExternalHref(href)` | `true` si el `href` tiene esquema o empieza por `//`. |
+
+**React Router.** Su `useHref` trata cualquier `href` como ruta de la app: sin el adaptador, `https://www.discogs.com/…` acabaría en `/ruta/actual/https:/www.discogs.com/…`. Por eso se pasa envuelto en `withExternalHrefs`:
+
+```tsx
+import { useHref, useNavigate, type NavigateOptions } from 'react-router';
+import { RouterProvider, withExternalHrefs } from '@oscarsolerpastor/spinnest-ds';
+
+const useAppHref = withExternalHrefs(useHref);
+
+declare module '@oscarsolerpastor/spinnest-ds' {
+  interface RouterConfig {
+    routerOptions: NavigateOptions;
+  }
+}
+
+export function AppRouterProvider({ children }: { children: React.ReactNode }) {
+  const navigate = useNavigate();
+  return (
+    <RouterProvider navigate={navigate} useHref={useAppHref}>
+      {children}
+    </RouterProvider>
+  );
+}
+```
+
+Ponlo dentro del router (por ejemplo, en el layout raíz), porque `useNavigate` y `useHref` necesitan su contexto. El bloque `declare module` es opcional: tipa la prop `routerOptions` de los enlaces.
+
+**Next.js (App Router).** No hace falta `useHref`: las rutas de Next no cambian el `href`. Como `RouterProvider` usa contexto, va en un componente de cliente:
+
+```tsx
+'use client';
+import { useRouter } from 'next/navigation';
+import { RouterProvider } from '@oscarsolerpastor/spinnest-ds';
+
+export function ClientProviders({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  return <RouterProvider navigate={router.push}>{children}</RouterProvider>;
+}
+```
+
+Úsalo en `app/layout.tsx` alrededor de `{children}`.
+
+La app no necesita instalar `react-aria-components`: llega como dependencia del paquete.
+
 ### En Vercel y en CI
 
 - **Vercel:** añade `GITHUB_PACKAGES_TOKEN` en **Settings** → **Environment Variables** del proyecto. `npm install` lo lee desde el `.npmrc`.

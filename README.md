@@ -130,12 +130,19 @@ La app no necesita instalar `react-aria-components`: llega como dependencia del 
 
 El paquete trae su documentación en Markdown, de la misma versión que tienes instalada, en `node_modules/@oscarsolerpastor/spinnest-ds/dist/docs/`. Empieza por `AGENTS.md`: tiene las reglas de uso y el índice de componentes, fundamentos y utilidades. También hay `llms.txt` y `manifest.json` (componentes, props y tokens en JSON). Sale de los mismos MDX, props y stories que Storybook.
 
-Para que el agente de la app la lea siempre, añade al `AGENTS.md` de la app:
+Para que el agente de la app la tenga presente en cada sesión, ejecuta en la raíz de la app, después de instalar o actualizar el paquete:
 
-```md
-Antes de usar un componente de `@oscarsolerpastor/spinnest-ds`, lee su página en
-`node_modules/@oscarsolerpastor/spinnest-ds/dist/docs/` (empieza por `AGENTS.md`).
+```bash
+npx spinnest-ds agents
 ```
+
+- Añade al `AGENTS.md` de la app un bloque entre `<!-- BEGIN:spinnest-ds -->` y `<!-- END:spinnest-ds -->` con la instrucción de leer la documentación y un índice de sus páginas. Lo que haya fuera del bloque no se toca, y repetirlo no duplica nada.
+- Si `CLAUDE.md` no importa `AGENTS.md`, le añade `@AGENTS.md` (o lo crea con esa línea).
+- Actualiza las copias de la skill `spinnest-ds` que haya en `.claude/skills/`, `.agents/skills/`, `.cursor/skills/` o `.codex/skills/`.
+
+En el CI de la app, `npx spinnest-ds agents --check` falla si el bloque o las copias de la skill no son de la versión instalada (por ejemplo, después de actualizar el paquete sin volver a ejecutarlo).
+
+El paquete también trae una skill en formato Agent Skills, `skills/spinnest-ds/SKILL.md`, para quien use [TanStack Intent](https://tanstack.com/intent) o `npx skills`. Solo dice cuándo usar el sistema y dónde está la documentación, así que no repite nada que pueda quedar desfasado.
 
 ### Versiones
 
@@ -172,8 +179,8 @@ Storybook se abre en <http://localhost:6006>. `npm install` instala también los
 | `npm run dev` | Servidor de desarrollo de Vite. |
 | `npm run build` | Comprueba tipos y compila la app de Vite de `index.html`. |
 | `npm run build:lib` | Genera el paquete en `dist/`: JS por componente, tipos, `styles.css`, `tokens.css`, `base.css` y la documentación para agentes (`dist/docs/`). |
-| `npm run build:agent-docs` | Construye Storybook en `node_modules/.cache` y genera `dist/docs/` desde sus manifiestos (MDX, props y stories) y `tokens.ts`. |
-| `npm run check:lib` | Valida el paquete con publint y attw (exports, tipos y resolución) y `dist/docs/` (todo lo exportado documentado, enlaces, versión). |
+| `npm run build:agent-docs` | Construye Storybook en `node_modules/.cache` y genera `dist/docs/` desde sus manifiestos (MDX, props y stories) y `tokens.ts`, y la skill `skills/spinnest-ds/SKILL.md`. |
+| `npm run check:lib` | Valida el paquete con publint y attw (exports, tipos y resolución), `dist/docs/` y la skill (todo lo exportado documentado, enlaces, versión, lo que entra en el paquete) y prueba `npx spinnest-ds agents`. |
 | `npx changeset` | Añade un changeset: qué cambia en el paquete y si es patch, minor o major. |
 | `npm run version-packages` | Sube la versión y escribe el `CHANGELOG.md` a partir de los changesets (en la rama `release/`). |
 | `npm run lint` | Oxlint. |

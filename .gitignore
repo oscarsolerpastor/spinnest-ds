@@ -25,3 +25,6 @@ dist-ssr
 
 *storybook.log
 storybook-static
+
+# Generada en el build (scripts/build-agent-docs.mjs) y publicada en el paquete
+/skills

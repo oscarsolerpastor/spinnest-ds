@@ -10,8 +10,11 @@
 // - una prop propia no tiene JSDoc;
 // - la tabla «De Figma a React» de un MDX no dice lo mismo que el código (props, obligatoriedad,
 //   tipo de las uniones y valor por defecto);
-// - un componente exportado no tiene página MDX y no está en WITHOUT_MDX.
+// - un componente exportado no tiene página MDX y no está en WITHOUT_MDX;
+// - la skill (skills/spinnest-ds/SKILL.md) no es válida o no es de esta versión;
+// - el comando, la skill o la documentación no entran en el paquete publicado.
 
+import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -123,6 +126,33 @@ for (const [file, components] of byPage) {
   });
   // Un componente sin tabla (Header, Footer) no se compara: su especificación es la tabla de props generada del código.
 }
+
+// ---------------------------------------------------------------------------
+// La skill y el comando también se publican, y son de esta versión.
+
+const skillFile = path.join(root, 'skills/spinnest-ds/SKILL.md');
+if (!existsSync(skillFile)) errors.push('Falta skills/spinnest-ds/SKILL.md. ¿Se ha ejecutado npm run build:lib?');
+else {
+  const skill = readFileSync(skillFile, 'utf8');
+  const frontmatter = skill.match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? '';
+  if (!/^name: spinnest-ds$/m.test(frontmatter)) errors.push('skills/spinnest-ds/SKILL.md: la cabecera no tiene `name: spinnest-ds` (tiene que coincidir con su carpeta).');
+  const description = frontmatter.match(/^description: (.+)$/m)?.[1] ?? '';
+  if (!description || description.length > 1024) errors.push('skills/spinnest-ds/SKILL.md: la cabecera necesita `description`, de 1024 caracteres como mucho.');
+  const version = frontmatter.match(/^\s+version: (\S+)$/m)?.[1];
+  if (version !== pkg.version) errors.push(`skills/spinnest-ds/SKILL.md es de la versión ${version}, pero package.json dice ${pkg.version}.`);
+  for (const [, target] of skill.matchAll(/`(\.\.\/[^`]+)`/g)) {
+    if (!existsSync(path.resolve(path.dirname(skillFile), target))) errors.push(`skills/spinnest-ds/SKILL.md: la ruta ${target} no existe.`);
+  }
+}
+
+// Lo que de verdad entra en el paquete publicado.
+// npm pack ejecuta `prepare` aunque sea --dry-run, y su salida va antes del JSON.
+const packOutput = execFileSync('npm', ['pack', '--dry-run', '--json'], { cwd: root, encoding: 'utf8', env: { ...process.env, LEFTHOOK: '0' }, stdio: ['ignore', 'pipe', 'ignore'] });
+const packed = JSON.parse(packOutput.slice(packOutput.search(/^\[/m)))[0].files.map((f) => f.path);
+for (const required of ['bin/spinnest-ds.mjs', 'skills/spinnest-ds/SKILL.md', 'dist/docs/AGENTS.md', 'dist/docs/manifest.json']) {
+  if (!packed.includes(required)) errors.push(`${required} no entra en el paquete: revisa \`files\` en package.json.`);
+}
+for (const leaked of packed.filter((f) => /\.test\.m?js$/.test(f))) errors.push(`${leaked} no debería publicarse.`);
 
 report();
 

@@ -69,6 +69,8 @@ El paquete publica su documentación en Markdown para los agentes de las apps qu
   - la tabla «De Figma a React» de cada MDX lista las mismas props que el código, sin props inventadas, con la misma obligatoriedad, los mismos valores en las uniones (`'primary' | 'secondary'`) y el mismo valor por defecto (o el que diga el JSDoc de la prop, si se calcula de otra);
   - todo componente exportado tiene página MDX, salvo los de `WITHOUT_MDX` en ese script, cada uno con su motivo.
 - Cambiar el formato de `manifest.json` de forma incompatible es **major** y sube `schemaVersion`.
+- La skill `skills/spinnest-ds/SKILL.md` también se genera en el build (carpeta ignorada en git). Solo dice cuándo usar el sistema y dónde está la documentación: no le añadas componentes ni reglas, porque las apps guardan copias que no se actualizan solas.
+- `bin/spinnest-ds.mjs` es el comando `npx spinnest-ds agents` de las apps: escribe el bloque del paquete en su `AGENTS.md`, importa `AGENTS.md` desde `CLAUDE.md` y actualiza las copias de la skill; con `--check`, falla si algo no es de la versión instalada. Sus pruebas (`scripts/spinnest-ds-cli.test.mjs`) se ejecutan en `check:lib`. Cambiar el formato del bloque o los marcadores es **major**.
 
 ## Storybook
 

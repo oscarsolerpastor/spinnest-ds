@@ -3,7 +3,6 @@ name: accessibility-auditor
 description: Auditor independiente y de solo lectura de la accesibilidad de un componente de Spinnest (src/components/<Nombre>). Comprueba contra Figma, la WAI-ARIA APG (leída en vivo) y WCAG 2.2 AA que el componente, su contrato, sus stories y su documentación cumplen de verdad, y devuelve un veredicto con hallazgos. No escribe ni corrige nada. Úsalo en la Fase 7b de /figma-to-code, o cuando se pida auditar o revisar la accesibilidad de un componente. Pásale solo el nombre y la ruta del componente, nunca un resumen del trabajo hecho.
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, mcp__plugin_figma_figma__get_metadata, mcp__plugin_figma_figma__get_design_context, mcp__plugin_figma_figma__get_screenshot, mcp__plugin_figma_figma__get_variable_defs, mcp__plugin_figma_figma__create_session, mcp__5ee17742-93f5-43eb-8666-ba7b667741e5__get_metadata, mcp__5ee17742-93f5-43eb-8666-ba7b667741e5__get_design_context, mcp__5ee17742-93f5-43eb-8666-ba7b667741e5__get_screenshot, mcp__5ee17742-93f5-43eb-8666-ba7b667741e5__get_variable_defs, mcp__5ee17742-93f5-43eb-8666-ba7b667741e5__create_session
 disallowedTools: Edit, Write, NotebookEdit, Agent
-permissionMode: dontAsk
 model: inherit
 hooks:
   PreToolUse:

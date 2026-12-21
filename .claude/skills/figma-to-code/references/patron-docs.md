@@ -20,9 +20,10 @@ No añadas `tags: ['autodocs']` a las stories: la página es este MDX, enlazado 
    - Patrón de la APG con enlace y **fecha de consulta**; componente de React Aria que lo implementa.
    - Tabla **Teclado** (tecla, acción) y tabla **Roles, estados y propiedades** (atributo, cuándo, valor).
    - Nombre accesible y gestión del foco.
+   - Tabla **Lector de pantalla** (qué se oye, story): la del contrato, verificada con el lector virtual.
    - Criterios WCAG 2.2 que aplican y cómo se cumplen.
    - Contraste: las cifras medidas en Figma y, si alguna no llega, la remisión a Documentación · Deuda de accesibilidad.
-   - **Pruebas manuales pendientes** con lector de pantalla (VoiceOver + Safari, NVDA + Firefox): qué hay que escuchar.
+   - **Pruebas manuales pendientes** con lector de pantalla (VoiceOver + Safari, NVDA + Firefox): qué hay que escuchar, empezando por lo que el lector virtual no puede comprobar.
 
 ## Cómo se escribe
 

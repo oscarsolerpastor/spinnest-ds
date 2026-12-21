@@ -8,6 +8,9 @@
 - [ ] Página del patrón de la APG leída en vivo; fecha de consulta anotada en el MDX.
 - [ ] Contrato completo: todas las teclas de la APG (también las opcionales, implementadas o con motivo), roles, estados, propiedades, nombre accesible y foco.
 - [ ] Cada fila del contrato tiene una story que la prueba (tabla contrato → story en el informe).
+- [ ] Tabla **Lector de pantalla** del contrato completa: al llegar con Tab, orden de lectura, cada cambio de estado, foco al abrir y cerrar, mensajes de estado, errores, nombres distinguibles, desactivado y requerido (las que apliquen; las demás con motivo).
+- [ ] Una story `ScreenReader…` por fila, con la frase esperada escrita desde el contrato y no copiada de la salida.
+- [ ] Lo que el lector virtual no puede comprobar está en **Pruebas manuales pendientes**; si existe `tests/screen-readers/cases.ts`, cada story `ScreenReader…` nueva tiene su caso.
 - [ ] Ningún widget compuesto con teclado escrito a mano si React Aria lo ofrece; ningún `role` sin su teclado.
 - [ ] Iconos decorativos con `aria-hidden`; controles sin texto con `aria-label`.
 - [ ] El nombre accesible contiene el texto visible (2.5.3).
@@ -29,5 +32,5 @@
 
 ## Cierre
 - [ ] Filas de Documentación en Figma propuestas (y añadidas solo tras el sí).
-- [ ] Informe: archivos, tabla contrato → story, salida real de la verificación, diferencias y pruebas manuales pendientes.
+- [ ] Informe: archivos, tabla contrato → story (con las filas de lector de pantalla), salida real de la verificación, diferencias, límites del lector virtual y pruebas manuales pendientes.
 - [ ] «Usa la skill /ui-review para ver los componentes cambiados en Storybook».

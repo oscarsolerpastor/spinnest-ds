@@ -35,7 +35,7 @@ Usa la skill `/figma-component` (`.claude/skills/figma-component/`): crea el mae
 
 ### Pasar un componente de Figma a código
 
-Usa la skill `/figma-to-code` (`.claude/skills/figma-to-code/`): lee el componente y su ficha en Figma, investiga en vivo el patrón de la [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/) y escribe un contrato de accesibilidad, implementa el componente sobre `react-aria-components` solo con tokens, crea una story por variante, estado y tecla, y su documentación MDX con Especificación y Accesibilidad. Un componente que no cumple la APG o WCAG 2.2 AA no está terminado.
+Usa la skill `/figma-to-code` (`.claude/skills/figma-to-code/`): lee el componente y su ficha en Figma, investiga en vivo el patrón de la [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/) y escribe un contrato de accesibilidad, implementa el componente sobre `react-aria-components` solo con tokens, crea una story por variante, estado y tecla, prueba con el lector de pantalla virtual lo que se oye en cada interacción, y escribe su documentación MDX con Especificación y Accesibilidad. Un componente que no cumple la APG o WCAG 2.2 AA no está terminado.
 
 ## Ramas y commits
 

@@ -13,6 +13,7 @@ Antes de escribir, ejecuta `npx storybook skills write-stories` (lo hace `/write
 | `Focus` | Estado `focus` real (anillo visible) | `userEvent.tab()` y espera foco + `data-focus-visible` |
 | `Disabled`, `Selected`, `Invalid`… | Estados que son props | comprueba el atributo (`toBeDisabled()`, `aria-checked`, `aria-invalid`) |
 | Una por fila de teclado del contrato (`KeyboardEnter`, `KeyboardSpace`, `KeyboardArrows`…) | Prueba el teclado de la APG | ver abajo |
+| Una por fila de **Lector de pantalla** del contrato (`ScreenReaderTab`, `ScreenReaderReading`, `ScreenReaderToggle`…) | Prueba lo que se oye | ver `patron-lector-pantalla.md` |
 
 - Nombres de export en inglés y PascalCase; nunca el nombre de un global (`Error` → `ErrorState` con `name: 'Error'`).
 - Las stories de estado que dependen de `play` (`Hover`, `Focus`) llevan `parameters: { docs: { story: { autoplay: true } } }` para que el estado se vea también en la página de documentación.
@@ -82,6 +83,10 @@ export const KeyboardEnter = meta.story({
 - Empieza siempre con `userEvent.tab()` (el foco llega con teclado, como lo haría una persona), comprueba `toHaveFocus()` y después pulsa las teclas (`'{Enter}'`, `' '`, `'{ArrowRight}'`, `'{Home}'`, `'{End}'`, `'{Escape}'`).
 - Comprueba el **resultado visible y semántico**: a dónde va el foco, qué `aria-*` cambia (`aria-selected`, `aria-expanded`, `aria-valuenow`…), qué callback se llama y cuántas veces.
 - Incluye las teclas **opcionales** de la APG que el contrato diga que se implementan, y una story que compruebe que `Tab` sale del componente (2.1.2), salvo en diálogos modales.
+
+## Stories de lector de pantalla
+
+Van al final del archivo y se llaman `ScreenReader…`. Cada una lleva un comentario `// Lector de pantalla · «…»` con la fila del contrato. Cómo escribirlas, qué se comprueba siempre y los límites del simulador: `references/patron-lector-pantalla.md`.
 
 ## Accesibilidad automática
 

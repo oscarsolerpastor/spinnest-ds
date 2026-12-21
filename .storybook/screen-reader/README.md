@@ -39,3 +39,31 @@ Stories are named `ScreenReader…` and carry a `// Screen reader · «…»` co
 - It does not reproduce the verbosity, the order or the timing of each real screen reader.
 
 **It does not replace VoiceOver or NVDA.** Before publishing a component, check it by hand with VoiceOver (macOS/iOS) and NVDA (Windows).
+
+## Real screen readers (VoiceOver and NVDA)
+
+A separate run drives **real** screen readers over the `ScreenReader…` stories: VoiceOver on macOS (with WebKit) and NVDA on Windows (with Chromium), through [Guidepup](https://www.guidepup.dev) (`@guidepup/playwright`). It runs in CI once a week and on demand (workflow **Screen readers**), not on every PR: it is slow and each runner only has its own reader.
+
+- `tests/screen-readers/cases.ts`: one case per `ScreenReader…` story, with the keys to press (or the elements to read) and what must be heard. The checks are **patterns**, not exact text, because each reader says it in its own words and order (`Menú, collapsed, button` in VoiceOver, `Menú button collapsed` in NVDA). Role and state words match in English and Spanish.
+- `tests/screen-readers/stories.spec.ts`: loads each story in Storybook's iframe with `embed=true`, so the story's `play` function does not run and the reader starts on a clean story. A first test fails if a `ScreenReader…` story has no case: when you add one, add its case too.
+- Stories tagged `!test` are skipped (`SCREEN_READERS_PENDING=1` runs them).
+- Each test attaches what the reader said (`lector.txt`) to the HTML report, also when it passes.
+
+### Running it locally
+
+It takes over your screen reader, keyboard and focus while it runs: do not touch the machine until it ends.
+
+```sh
+# Once per machine: allow the screen reader to be automated (macOS asks for permissions).
+npx guidepup setup
+# Once per Guidepup version: install the screen reader assets.
+npx guidepup install
+
+npx playwright install webkit     # macOS (VoiceOver); on Windows: chromium (NVDA)
+npm run build-storybook
+npm run test:screen-readers
+```
+
+- On macOS, if `setup` cannot finish on its own, follow the [manual VoiceOver setup](https://www.guidepup.dev/docs/guides/manual-voiceover-setup) (VoiceOver Utility → *Allow VoiceOver to be controlled with AppleScript*).
+- To run one story: `npm run test:screen-readers -- -g "AlbumCard"`.
+- The run serves `storybook-static/` on port 6007. Rebuild Storybook after changing a story.

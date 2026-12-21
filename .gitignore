@@ -25,3 +25,7 @@ dist-ssr
 
 *storybook.log
 storybook-static
+
+# Lectores de pantalla reales (Playwright)
+test-results
+playwright-report

@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { screenReader } from '../../../.storybook/screen-reader';
 import { RouterProvider } from '../../router';
 import { expect, fn } from 'storybook/test';
 import { NavItem } from './NavItem';
@@ -105,5 +106,29 @@ export const UnreadMessages = meta.story({
     await expect(canvas.getByRole('link', { name: 'Mensajes 2 sin leer' })).toBeVisible();
     // Lo que se ve sigue siendo «Mensajes 2»: el texto «sin leer» no ocupa espacio en pantalla.
     await expect(canvas.getByText('sin leer').getBoundingClientRect().width).toBeLessThanOrEqual(1);
+  },
+});
+
+// Lector de pantalla · «El contador forma parte del nombre; la página actual se anuncia como "current page"»
+export const ScreenReaderTab = meta.story({
+  render: AllVariants.input.render,
+  play: async ({ canvasElement, userEvent }) => {
+    const sr = await screenReader.start(canvasElement);
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe('link, Albums');
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe('link, Albums 12');
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe('link, Explorar, current page');
+  },
+});
+
+// Lector de pantalla · «La descripción del contador se lee tras el número ("2 sin leer")»
+export const ScreenReaderUnread = meta.story({
+  args: UnreadMessages.input.args,
+  play: async ({ canvasElement, userEvent }) => {
+    const sr = await screenReader.start(canvasElement);
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe('link, Mensajes 2 sin leer');
   },
 });

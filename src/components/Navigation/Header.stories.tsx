@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { screenReader } from '../../../.storybook/screen-reader';
 import { RouterProvider } from '../../router';
 import { expect, fn } from 'storybook/test';
 import { Header } from './Header';
@@ -167,5 +168,32 @@ export const CloseOnNavigate = meta.story({
     await userEvent.click(canvas.getByRole('link', { name: 'Feed' }));
     await expect(navigate).toHaveBeenCalledOnce();
     await expect(canvas.getByRole('button', { name: 'Menú' })).toHaveAttribute('aria-expanded', 'false');
+  },
+});
+
+// Lector de pantalla · «El botón Menú anuncia "not expanded"/"expanded"; Escape devuelve el foco y se vuelve a anunciar»
+export const ScreenReaderMenu = meta.story({
+  ...mobile,
+  play: async ({ canvasElement, userEvent }) => {
+    const sr = await screenReader.start(canvasElement);
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe('button, Menú, 1 control, not expanded');
+    await userEvent.keyboard('{Enter}');
+    await expect(await screenReader.reportFocus()).toBe('button, Menú, 1 control, expanded');
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe('link, Explorar, current page');
+    await userEvent.keyboard('{Escape}');
+    await expect(await sr.lastSpokenPhrase()).toBe('button, Menú, 1 control, not expanded');
+  },
+});
+
+// Lector de pantalla · «Hito banner, navegación "Principal" y página actual»
+export const ScreenReaderLandmarks = meta.story({
+  beforeEach: Desktop.input.beforeEach,
+  play: async ({ canvasElement }) => {
+    const reading = await screenReader.readAll(canvasElement);
+    await expect(reading[0]).toBe('banner');
+    await expect(reading).toContain('navigation, Principal');
+    await expect(reading).toContain('link, Explorar, current page');
   },
 });

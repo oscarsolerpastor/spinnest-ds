@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import preview from '../../../.storybook/preview';
+import { screenReader } from '../../../.storybook/screen-reader';
 import { expect, fn } from 'storybook/test';
 import { UserCard, type UserCardProps } from './UserCard';
 import avatarPlaceholder from './avatar-placeholder.svg';
@@ -227,5 +228,17 @@ export const Narrow = meta.story({
     const article = canvas.getByRole('article');
     await expect(article.scrollWidth).toBeLessThanOrEqual(article.clientWidth);
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(document.documentElement.clientWidth);
+  },
+});
+
+// Lector de pantalla · «El botón Seguir dice a quién sigue; al pulsar, se anuncia el nombre nuevo»
+export const ScreenReaderFollow = meta.story({
+  render: (args) => <FollowableUserCard {...args} />,
+  play: async ({ canvasElement, userEvent }) => {
+    const sr = await screenReader.start(canvasElement);
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe('button, Seguir a turntablehero');
+    await userEvent.keyboard('{Enter}');
+    await expect(await screenReader.reportFocus()).toBe('button, Dejar de seguir a turntablehero');
   },
 });

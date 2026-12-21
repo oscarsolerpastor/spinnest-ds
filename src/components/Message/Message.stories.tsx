@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import preview from '../../../.storybook/preview';
+import { screenReader } from '../../../.storybook/screen-reader';
 import { expect } from 'storybook/test';
 import { Button } from '../Button';
 import { Message } from './Message';
@@ -58,13 +59,14 @@ export const NotFocusable = meta.story({
   },
 });
 
-/** Así se usa: el mensaje aparece después de enviar, y el foco se queda en el botón. */
+/** Así se usa: el Message está desde el principio, vacío; el texto aparece al enviar y el foco se queda en el botón. */
 function SubmitExample({ variant }: { variant: 'error' | 'success' }) {
   const [isSubmitted, setIsSubmitted] = useState(false);
   return (
     <div className="message-stories__column">
       <Button label="Guardar colección" onPress={() => setIsSubmitted(true)} />
-      {isSubmitted ? <Message variant={variant} message={variant === 'error' ? ERROR : SUCCESS} /> : null}
+      {/* Montado desde el principio y vacío: al enviar solo cambia el texto, y la región viva lo anuncia. */}
+      <Message variant={variant} message={isSubmitted ? (variant === 'error' ? ERROR : SUCCESS) : ''} />
     </div>
   );
 }
@@ -73,7 +75,9 @@ function SubmitExample({ variant }: { variant: 'error' | 'success' }) {
 export const AppearsAfterSubmit = meta.story({
   render: () => <SubmitExample variant="error" />,
   play: async ({ canvas, userEvent }) => {
-    await expect(canvas.queryByRole('alert')).toBeNull();
+    // Contrato · «La región viva existe antes del envío, vacía y sin ocupar espacio»
+    await expect(canvas.getByRole('alert')).toBeEmptyDOMElement();
+    await expect(canvas.getByRole('alert').getBoundingClientRect().height).toBe(0);
     await userEvent.tab();
     const button = canvas.getByRole('button', { name: 'Guardar colección' });
     await userEvent.keyboard('{Enter}');
@@ -91,5 +95,42 @@ export const SuccessAfterSubmit = meta.story({
     await userEvent.keyboard('{Enter}');
     await expect(canvas.getByRole('status')).toHaveTextContent(SUCCESS);
     await expect(button).toHaveFocus();
+  },
+});
+
+// Lector de pantalla · «Los mensajes se leen con su rol: alert para el error, status para la confirmación»
+export const ScreenReaderReading = meta.story({
+  render: AllVariants.input.render,
+  play: async ({ canvasElement }) => {
+    await expect(await screenReader.readAll(canvasElement)).toEqual([
+      'alert',
+      ERROR,
+      'end of alert',
+      'status',
+      SUCCESS,
+      'end of status',
+    ]);
+  },
+});
+
+// Lector de pantalla · «El error que aparece tras enviar se anuncia en el acto, sin mover el foco» (WCAG 4.1.3)
+export const ScreenReaderAlertAnnounced = meta.story({
+  render: AppearsAfterSubmit.input.render,
+  play: async ({ canvasElement, userEvent }) => {
+    const sr = await screenReader.start(canvasElement);
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+    await expect(await sr.lastSpokenPhrase()).toBe(`assertive: ${ERROR}`);
+  },
+});
+
+// Lector de pantalla · «La confirmación se anuncia en la siguiente pausa, sin mover el foco» (WCAG 4.1.3)
+export const ScreenReaderStatusAnnounced = meta.story({
+  render: SuccessAfterSubmit.input.render,
+  play: async ({ canvasElement, userEvent }) => {
+    const sr = await screenReader.start(canvasElement);
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+    await expect(await sr.lastSpokenPhrase()).toBe(`polite: ${SUCCESS}`);
   },
 });

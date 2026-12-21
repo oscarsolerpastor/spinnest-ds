@@ -126,6 +126,17 @@ La app no necesita instalar `react-aria-components`: llega como dependencia del 
       GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   ```
 
+### Para agentes de IA
+
+El paquete trae su documentación en Markdown, de la misma versión que tienes instalada, en `node_modules/@oscarsolerpastor/spinnest-ds/dist/docs/`. Empieza por `AGENTS.md`: tiene las reglas de uso y el índice de componentes, fundamentos y utilidades. También hay `llms.txt` y `manifest.json` (componentes, props y tokens en JSON). Sale de los mismos MDX, props y stories que Storybook.
+
+Para que el agente de la app la lea siempre, añade al `AGENTS.md` de la app:
+
+```md
+Antes de usar un componente de `@oscarsolerpastor/spinnest-ds`, lee su página en
+`node_modules/@oscarsolerpastor/spinnest-ds/dist/docs/` (empieza por `AGENTS.md`).
+```
+
 ### Versiones
 
 El paquete sigue [semver](https://semver.org/lang/es/): un cambio **major** rompe la API, por ejemplo al renombrar un componente, una prop o un token para igualarlo a Figma. Antes de actualizar, lee las [Releases](https://github.com/oscarsolerpastor/spinnest-ds/releases) y el `CHANGELOG.md`, que se escribe a partir de la segunda versión.
@@ -160,8 +171,9 @@ Storybook se abre en <http://localhost:6006>. `npm install` instala también los
 | `npm run build-storybook` | Genera el Storybook estático en `storybook-static/` (es lo que se despliega en Vercel). |
 | `npm run dev` | Servidor de desarrollo de Vite. |
 | `npm run build` | Comprueba tipos y compila la app de Vite de `index.html`. |
-| `npm run build:lib` | Genera el paquete en `dist/`: JS por componente, tipos y `styles.css`, `tokens.css` y `base.css`. |
-| `npm run check:lib` | Valida el paquete con publint y attw (exports, tipos y resolución). |
+| `npm run build:lib` | Genera el paquete en `dist/`: JS por componente, tipos, `styles.css`, `tokens.css`, `base.css` y la documentación para agentes (`dist/docs/`). |
+| `npm run build:agent-docs` | Construye Storybook en `node_modules/.cache` y genera `dist/docs/` desde sus manifiestos (MDX, props y stories) y `tokens.ts`. |
+| `npm run check:lib` | Valida el paquete con publint y attw (exports, tipos y resolución) y `dist/docs/` (todo lo exportado documentado, enlaces, versión). |
 | `npx changeset` | Añade un changeset: qué cambia en el paquete y si es patch, minor o major. |
 | `npm run version-packages` | Sube la versión y escribe el `CHANGELOG.md` a partir de los changesets (en la rama `release/`). |
 | `npm run lint` | Oxlint. |

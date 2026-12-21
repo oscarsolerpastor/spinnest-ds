@@ -59,6 +59,17 @@ Los componentes se publican como paquete npm `@oscarsolerpastor/spinnest-ds` en 
   3. En GitHub, publica una Release con el tag `vX.Y.Z` sobre `main`. El workflow `Publish` comprueba que el tag coincide con `package.json`, pasa tokens, stories, build y validación, y publica con `npm publish`.
 - No publiques desde tu máquina: solo el workflow publica.
 
+### Documentación para agentes (`dist/docs/`)
+
+El paquete publica su documentación en Markdown para los agentes de las apps que lo instalan. No se escribe a mano: `npm run build:agent-docs` (dentro de `build:lib`) construye Storybook y `scripts/build-agent-docs.mjs` convierte sus manifiestos (MDX, JSDoc de las props, código de las stories) y `src/tokens/tokens.ts` en `dist/docs/`. Para mejorarla, mejora el MDX o el JSDoc.
+
+- Si un MDX usa un bloque nuevo (`<Algo />`), el build falla hasta que `build-agent-docs.mjs` sepa convertirlo a Markdown.
+- `check:lib` (`scripts/check-agent-docs.mjs`) falla si algo exportado no aparece en ninguna página, si hay un enlace roto o si la documentación no es de la versión de `package.json`. Además vigila que no se desfase del código:
+  - toda prop propia de un componente lleva JSDoc;
+  - la tabla «De Figma a React» de cada MDX lista las mismas props que el código, sin props inventadas, con la misma obligatoriedad, los mismos valores en las uniones (`'primary' | 'secondary'`) y el mismo valor por defecto (o el que diga el JSDoc de la prop, si se calcula de otra);
+  - todo componente exportado tiene página MDX, salvo los de `WITHOUT_MDX` en ese script, cada uno con su motivo.
+- Cambiar el formato de `manifest.json` de forma incompatible es **major** y sube `schemaVersion`.
+
 ## Storybook
 
 For every change to how the UI looks (you create, change, or delete a component, story, style, theme, or design token), follow these steps in order. First invoke the Storybook skills of steps 1 and 2, before you edit any file. Then follow each skill at its step.

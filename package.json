@@ -25,6 +25,7 @@
     "./styles.css": "./dist/styles.css",
     "./tokens.css": "./dist/tokens.css",
     "./base.css": "./dist/base.css",
+    "./docs/*": "./dist/docs/*",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -39,8 +40,9 @@
     "build-storybook": "storybook build",
     "lint:tokens": "node scripts/check-tokens.mjs",
     "prepare": "lefthook install",
-    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/fix-dts.mjs dist",
-    "check:lib": "publint && attw --pack --profile esm-only --exclude-entrypoints ./styles.css ./tokens.css ./base.css",
+    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/fix-dts.mjs dist && npm run build:agent-docs",
+    "build:agent-docs": "storybook build --quiet --disable-telemetry -o node_modules/.cache/spinnest-ds/storybook && node scripts/build-agent-docs.mjs",
+    "check:lib": "publint && attw --pack --profile esm-only --exclude-entrypoints ./styles.css ./tokens.css ./base.css && node scripts/check-agent-docs.mjs",
     "prepublishOnly": "npm run build:lib",
     "changeset": "changeset",
     "version-packages": "changeset version"

@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { screenReader } from '../../../.storybook/screen-reader';
 import { RouterProvider, withExternalHrefs } from '../../router';
 import { expect, fn } from 'storybook/test';
 import { Link } from './Link';
@@ -149,5 +150,27 @@ export const ExternalHref = meta.story({
     await expect(canvas.getByRole('link', { name: 'Escríbenos' })).toHaveAttribute('href', 'mailto:hola@example.com');
     // Las rutas de la app sí pasan por el enrutador.
     await expect(canvas.getByRole('link', { name: 'Ver detalles' })).toHaveAttribute('href', '/app/album/dirt');
+  },
+});
+
+// Lector de pantalla · «Tab anuncia "link" y el nombre de cada enlace, en orden»
+export const ScreenReaderTab = meta.story({
+  render: KeyboardTabOut.input.render,
+  play: async ({ canvasElement, userEvent }) => {
+    const sr = await screenReader.start(canvasElement);
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe('link, Ver detalles');
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe('link, Ver colección');
+  },
+});
+
+// Lector de pantalla · «aria-label sustituye al texto visible en el nombre que se anuncia»
+export const ScreenReaderAriaLabel = meta.story({
+  args: WithAriaLabel.input.args,
+  play: async ({ canvasElement, userEvent }) => {
+    const sr = await screenReader.start(canvasElement);
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe('link, Ver detalles de Dirt');
   },
 });

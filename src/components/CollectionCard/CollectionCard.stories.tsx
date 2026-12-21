@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { screenReader } from '../../../.storybook/screen-reader';
 import { RouterProvider } from '../../router';
 import { expect, fn } from 'storybook/test';
 import { CollectionCard } from './CollectionCard';
@@ -262,5 +263,25 @@ export const Narrow = meta.story({
     const article = canvas.getByRole('article');
     await expect(article.scrollWidth).toBeLessThanOrEqual(article.clientWidth);
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(document.documentElement.clientWidth);
+  },
+});
+
+// Lector de pantalla · «Artículo con nombre; las portadas son imágenes con alt; los controles nombran la colección»
+export const ScreenReaderTab = meta.story({
+  args: { showEdit: true },
+  play: async ({ canvasElement, userEvent }) => {
+    const reading = await screenReader.readAll(canvasElement);
+    await expect(reading.slice(0, 5)).toEqual([
+      'article, Grunge 90’s',
+      'image, Dirt',
+      'image, Nevermind',
+      'image, Ten',
+      'heading, Grunge 90’s, level 3',
+    ]);
+    const sr = await screenReader.start(canvasElement);
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe('link, Ver colección Grunge 90’s');
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe('link, Editar Colección: Grunge 90’s');
   },
 });

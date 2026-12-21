@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { screenReader } from '../../../.storybook/screen-reader';
 import { I18nProvider } from 'react-aria-components';
 import { expect, fn } from 'storybook/test';
 import { Button } from '../Button';
@@ -242,5 +243,34 @@ export const TrackPress = meta.story({
     await userEvent.pointer({ keys: '[MouseLeft]', target: track, coords: { clientX: box.left + 1, clientY: box.top + box.height / 2 } });
     await expect(Number(min.value)).toBeLessThan(1970);
     await expect(args.onChange).toHaveBeenCalled();
+  },
+});
+
+// Lector de pantalla · «Cada tirador se anuncia con su nombre, límites y valor; el valor nuevo se lee al moverlo»
+export const ScreenReaderArrows = meta.story({
+  play: async ({ canvasElement, userEvent }) => {
+    const sr = await screenReader.start(canvasElement);
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe(
+      'slider, Año de lanzamiento mínimo, orientated horizontally, max value 2024, min value 1950, current value 1970',
+    );
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(await screenReader.reportFocus()).toBe(
+      'slider, Año de lanzamiento mínimo, orientated horizontally, max value 2024, min value 1950, current value 1971',
+    );
+  },
+});
+
+// Lector de pantalla · «Con unidad, el valor se anuncia con la unidad (aria-valuetext)»
+export const ScreenReaderUnit = meta.story({
+  args: WithUnit.input.args,
+  decorators: WithUnit.input.decorators,
+  play: async ({ canvasElement, userEvent }) => {
+    const sr = await screenReader.start(canvasElement);
+    await userEvent.tab();
+    // Intl separa número y € con un espacio de no separación.
+    await expect(await sr.lastSpokenPhrase()).toMatch(
+      /^slider, Precio mínimo, orientated horizontally, max value 80, min value 0, current value 5\s€$/,
+    );
   },
 });

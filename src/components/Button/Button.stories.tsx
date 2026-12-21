@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { screenReader } from '../../../.storybook/screen-reader';
 import { expect, fn } from 'storybook/test';
 import { Icon } from '../Icon';
 import { Button } from './Button';
@@ -142,5 +143,17 @@ export const DisabledSkipsTab = meta.story({
     await userEvent.tab();
     await expect(canvas.getByRole('button', { name: 'Cancelar' })).toHaveFocus();
     await expect(args.onPress).not.toHaveBeenCalled();
+  },
+});
+
+// Lector de pantalla · «Tab anuncia rol y nombre; el botón desactivado se lee como "disabled" aunque no reciba el foco»
+export const ScreenReaderTab = meta.story({
+  render: DisabledSkipsTab.input.render,
+  play: async ({ canvasElement, userEvent }) => {
+    const reading = await screenReader.readAll(canvasElement);
+    await expect(reading).toEqual(['button, Añadir a mis álbumes, disabled', 'button, Cancelar']);
+    const sr = await screenReader.start(canvasElement);
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe('button, Cancelar');
   },
 });

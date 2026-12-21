@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { screenReader } from '../../../.storybook/screen-reader';
 import { expect, fn, screen, waitFor } from 'storybook/test';
 import { TextField, type TextFieldItem } from './TextField';
 import './TextField.stories.css';
@@ -324,4 +325,58 @@ export const AllVariants = meta.story({
       <TextField {...selectArgs} />
     </div>
   ),
+});
+
+// Lector de pantalla · «Al entrar se anuncian etiqueta, descripción y placeholder»
+export const ScreenReaderFocus = meta.story({
+  play: async ({ canvasElement, userEvent }) => {
+    const sr = await screenReader.start(canvasElement);
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe(
+      'textbox, Nombre, Así te verán otros coleccionistas., placeholder Tu nombre',
+    );
+  },
+});
+
+// Lector de pantalla · «Con error se anuncia "invalid" y el mensaje de error como descripción» (WCAG 3.3.1)
+export const ScreenReaderInvalid = meta.story({
+  args: SingleLineInvalid.input.args,
+  play: async ({ canvasElement, userEvent }) => {
+    const sr = await screenReader.start(canvasElement);
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe(
+      'textbox, Nombre, Escribe tu nombre para guardar el perfil., invalid, placeholder Tu nombre',
+    );
+  },
+});
+
+// Lector de pantalla · «Obligatorio se anuncia como "required"»
+export const ScreenReaderRequired = meta.story({
+  args: Required.input.args,
+  play: async ({ canvasElement, userEvent }) => {
+    const sr = await screenReader.start(canvasElement);
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe(
+      'textbox, Nombre, Así te verán otros coleccionistas., placeholder Tu nombre, required',
+    );
+  },
+});
+
+// Lector de pantalla · «El select se anuncia como botón con listbox; al elegir, el valor nuevo forma parte del nombre»
+export const ScreenReaderSelect = meta.story({
+  args: selectArgs,
+  play: async ({ canvasElement, userEvent }) => {
+    const sr = await screenReader.start(canvasElement);
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe(
+      'button, Elige quién la ve Privacidad, Quién puede ver la colección., not expanded, has popup listbox',
+    );
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard('{ArrowDown}');
+    await userEvent.keyboard('{Enter}');
+    // El foco vuelve al botón desde la lista, que se abre fuera del lienzo.
+    await expect(await screenReader.reportFocus()).toBe(
+      'button, Solo seguidores Privacidad, Quién puede ver la colección., not expanded, has popup listbox',
+    );
+  },
 });

@@ -57,6 +57,7 @@
     "@arethetypeswrong/cli": "^0.18.5",
     "@changesets/cli": "^3.1.0",
     "@chromatic-com/storybook": "latest",
+    "@guidepup/virtual-screen-reader": "^0.33.0",
     "@storybook/addon-a11y": "^11.0.2",
     "@storybook/addon-docs": "^11.0.2",
     "@storybook/addon-vitest": "^11.0.2",

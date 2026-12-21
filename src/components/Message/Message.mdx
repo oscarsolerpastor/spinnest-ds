@@ -29,7 +29,7 @@ Confirma que el envío ha ido bien. Se anuncia en la siguiente pausa del lector 
 
 ## Estados
 
-No tiene estados de interacción: no recibe foco ni responde al puntero. Lo que cambia es cuándo aparece: después de enviar el formulario, sin mover el foco.
+No tiene estados de interacción: no recibe foco ni responde al puntero. Lo que cambia es cuándo aparece el texto: después de enviar el formulario, sin mover el foco. El `Message` está en la página desde el principio con `message=""` (vacío no ocupa espacio) y al enviar solo cambia el texto.
 
 <Canvas of={Stories.AppearsAfterSubmit} />
 
@@ -42,6 +42,14 @@ No tiene estados de interacción: no recibe foco ni responde al puntero. Lo que 
 
 **Haz**: di qué falta y cómo resolverlo, en el idioma de la app: «La colección debe tener al menos un nombre y un álbum.».
 
+**Haz**: monta el `Message` con el formulario, vacío, y dale el texto cuando llegue el resultado:
+
+```tsx
+<Message variant="error" message={error ?? ''} />
+```
+
+**No hagas**: no lo montes solo cuando hay error (`{error && <Message … />}`). Una región viva que llega ya con el texto puede no anunciarse.
+
 **No hagas**: no muestres mensajes en otro idioma ni genéricos, como «Error logging in user. Please check your credentials and try again.», que es el que hoy sale al fallar el inicio de sesión.
 
 ## Especificación
@@ -53,7 +61,7 @@ No tiene estados de interacción: no recibe foco ni responde al puntero. Lo que 
 | Figma | Prop | Tipo | Por defecto |
 |---|---|---|---|
 | `variant` | `variant` | `'error' \| 'success'` | `'error'` |
-| `message` | `message` | `string` (obligatoria) | — |
+| `message` | `message` | `string` (obligatoria; `''` hasta que llega el resultado) | — |
 
 Además acepta los atributos de un `<p>` (`id`, `aria-*`…), salvo `children`, `className`, `style` y `role`: el rol lo decide `variant`.
 
@@ -94,7 +102,17 @@ La APG no define teclado para Alert.
 
 El mensaje se anuncia por su texto. Nunca recibe el foco ni lo mueve: después de enviar, el foco se queda en el botón (`AppearsAfterSubmit`, `SuccessAfterSubmit`). Si hay que interrumpir y exigir una respuesta, no es un Message: es un diálogo de alerta.
 
-Un lector de pantalla no anuncia un mensaje que ya estaba en la página al cargarla. Muéstralo cuando llegue el resultado del envío. No lo hagas desaparecer solo (WCAG 2.2.3).
+Una región viva solo anuncia lo que cambia dentro de ella. Por eso el `Message` se monta vacío con el formulario y el texto llega después: así se anuncia en NVDA, JAWS y VoiceOver. Si se monta ya con el texto, `alert` suele oírse pero `status` a menudo no. Un mensaje que ya estaba en la página al cargarla tampoco se anuncia. No lo hagas desaparecer solo (WCAG 2.2.3).
+
+### Lector de pantalla
+
+Comprobado con el lector de pantalla virtual (pestaña **Screen reader**):
+
+| Qué se oye | Story |
+|---|---|
+| Al leer la página: «alert», el texto del error; «status», el de la confirmación | `ScreenReaderReading` |
+| Al enviar con error: «assertive: La colección debe tener…», sin mover el foco | `ScreenReaderAlertAnnounced` |
+| Al enviar con éxito: «polite: Colección guardada.», sin mover el foco | `ScreenReaderStatusAnnounced` |
 
 ### Criterios WCAG 2.2
 
@@ -114,4 +132,4 @@ Sobre `--color-background-page`: `--color-error` 4,8:1 y `--color-success` 13,6:
 ### Pruebas manuales pendientes
 
 - VoiceOver + Safari: al pulsar «Guardar colección», se oye el error en el acto, interrumpiendo. Con `success`, «Colección guardada.» después de lo que se esté leyendo. El foco sigue en el botón.
-- NVDA + Firefox: lo mismo. Comprueba sobre todo que `success` se anuncia también cuando el mensaje se monta ya con el texto dentro.
+- NVDA + Firefox: lo mismo, con `error` y con `success`.

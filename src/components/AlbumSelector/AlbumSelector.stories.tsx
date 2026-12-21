@@ -1,5 +1,6 @@
 import { CheckboxGroup, Label } from 'react-aria-components';
 import preview from '../../../.storybook/preview';
+import { screenReader } from '../../../.storybook/screen-reader';
 import { expect, fn } from 'storybook/test';
 import { Button } from '../Button';
 import { AlbumSelector } from './AlbumSelector';
@@ -158,5 +159,32 @@ export const KeyboardTab = meta.story({
     }
     await userEvent.tab();
     await expect(canvas.getByRole('button', { name: 'Guardar colección' })).toHaveFocus();
+  },
+});
+
+// Lector de pantalla · «Se anuncia como checkbox con álbum y artista, y su estado»
+// Límite del simulador: lee `checked` como atributo, así que no ve el cambio al marcar con Espacio.
+// Que VoiceOver y NVDA anuncien "checked" al marcar se comprueba a mano (ver Accesibilidad en la documentación).
+export const ScreenReaderStates = meta.story({
+  render: AllVariants.input.render,
+  play: async ({ canvasElement, userEvent }) => {
+    const sr = await screenReader.start(canvasElement);
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe('checkbox, Dirt, Alice In Chains, not checked');
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe('checkbox, Dirt, Alice In Chains, checked');
+  },
+});
+
+// Lector de pantalla · «En grupo, se anuncia el nombre del grupo al entrar»
+export const ScreenReaderGroup = meta.story({
+  render: KeyboardTab.input.render,
+  play: async ({ canvasElement }) => {
+    const reading = await screenReader.readAll(canvasElement);
+    await expect(reading.slice(0, 3)).toEqual([
+      'group, Álbumes',
+      'Álbumes',
+      'checkbox, Dirt, Alice In Chains, not checked',
+    ]);
   },
 });

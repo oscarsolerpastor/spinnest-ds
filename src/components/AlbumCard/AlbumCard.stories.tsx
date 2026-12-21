@@ -1,4 +1,5 @@
 import preview from '../../../.storybook/preview';
+import { screenReader } from '../../../.storybook/screen-reader';
 import { useState } from 'react';
 import { RouterProvider } from '../../router';
 import { expect, fn } from 'storybook/test';
@@ -276,5 +277,21 @@ export const Narrow = meta.story({
     const article = canvas.getByRole('article');
     await expect(article.scrollWidth).toBeLessThanOrEqual(article.clientWidth);
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(document.documentElement.clientWidth);
+  },
+});
+
+// Lector de pantalla · «Cada control nombra el álbum; al añadir, el botón anuncia la acción contraria»
+export const ScreenReaderToggle = meta.story({
+  render: (args) => <StatefulAlbumCard {...args} />,
+  play: async ({ canvasElement, userEvent }) => {
+    const sr = await screenReader.start(canvasElement);
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe('link, Ver detalles de Dirt');
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe('button, Añadir a mis álbumes: Dirt');
+    await userEvent.keyboard('{Enter}');
+    await expect(await screenReader.reportFocus()).toBe('button, Eliminar de mis álbumes: Dirt');
+    await userEvent.tab();
+    await expect(await sr.lastSpokenPhrase()).toBe('button, Añadir a mi wishlist: Dirt');
   },
 });

@@ -37,6 +37,8 @@ Usa la skill `/figma-component` (`.claude/skills/figma-component/`): crea el mae
 
 Usa la skill `/figma-to-code` (`.claude/skills/figma-to-code/`): lee el componente y su ficha en Figma, investiga en vivo el patrón de la [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/) y escribe un contrato de accesibilidad, implementa el componente sobre `react-aria-components` solo con tokens, crea una story por variante, estado y tecla, prueba con el lector de pantalla virtual lo que se oye en cada interacción, y escribe su documentación MDX con Especificación y Accesibilidad. Un componente que no cumple la APG o WCAG 2.2 AA no está terminado.
 
+La skill cierra con una **auditoría independiente**: el subagente `accessibility-auditor` (`.claude/agents/accessibility-auditor.md`) empieza sin el contexto de quien construyó, saca sus expectativas de Figma y de la APG en vivo, ejecuta las pruebas y devuelve un veredicto (`CUMPLE`, `NO CUMPLE`, `NO SE PUEDE VERIFICAR`). Es de solo lectura: no tiene `Edit` ni `Write`, y un hook de su frontmatter (`.claude/agents/hooks/auditor-readonly-bash.mjs`) limita su terminal a una lista cerrada de comprobaciones. Sin `CUMPLE`, el componente no está terminado. También se puede lanzar solo, para auditar un componente existente.
+
 ## Ramas y commits
 
 Se sigue GitFlow. Nunca se trabaja ni se hace commit directamente en `main`: todo cambio va en una rama propia y entra por pull request.

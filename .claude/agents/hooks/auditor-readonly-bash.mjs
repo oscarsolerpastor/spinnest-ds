@@ -22,7 +22,7 @@ function deny(reason) {
       '  npx tsc -b --noEmit\n' +
       '  node .claude/skills/figma-to-code/scripts/auditar-tokens.mjs src/components/<Nombre>\n' +
       '  npm run lint:tokens\n' +
-      '  git status | git diff | git log | git show (sin --output ni --ext-diff)\n' +
+      '  git status | git diff | git log | git show (sin --output, --ext-diff ni --no-index)\n' +
       'Si necesitas otra cosa, decláralo en el informe como «no se pudo verificar».\n',
   );
   process.exit(2);
@@ -72,7 +72,7 @@ const rules = [
   () =>
     tokens[0] === 'git' &&
     ['status', 'diff', 'log', 'show'].includes(tokens[1]) &&
-    rest(2).every((t) => !/^--(output|ext-diff)/.test(t)),
+    rest(2).every((t) => !/^--(output|ext-diff|no-index)/.test(t)),
 ];
 
 if (!rules.some((ok) => ok())) deny(`«${command}» no está en la lista blanca.`);

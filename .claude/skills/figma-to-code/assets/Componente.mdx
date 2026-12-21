@@ -87,6 +87,14 @@ Patrón: [<Nombre del patrón> (WAI-ARIA APG)](https://www.w3.org/WAI/ARIA/apg/p
 
 <Qué da el nombre accesible; cuándo hace falta aria-label; a dónde va el foco después de cada acción.>
 
+### Lector de pantalla
+
+Comprobado con el lector de pantalla virtual (pestaña **Screen reader**). Frases en inglés, como las dice el simulador.
+
+| Qué se oye | Story |
+|---|---|
+| Al llegar con `Tab`: «<rol>, <nombre>» | `ScreenReader<…>` |
+
 ### Criterios WCAG 2.2
 
 | Criterio | Cómo se cumple |
@@ -99,5 +107,5 @@ Patrón: [<Nombre del patrón> (WAI-ARIA APG)](https://www.w3.org/WAI/ARIA/apg/p
 
 ### Pruebas manuales pendientes
 
-- VoiceOver + Safari: <qué debe anunciarse>.
+- VoiceOver + Safari: <qué debe anunciarse; primero lo que el lector virtual no puede comprobar>.
 - NVDA + Firefox: <qué debe anunciarse>.

@@ -18,10 +18,12 @@ const { values: args } = parseArgs({
   options: {
     storybook: { type: 'string', default: 'node_modules/.cache/spinnest-ds/storybook' },
     out: { type: 'string', default: 'dist/docs' },
+    skills: { type: 'string', default: 'skills' },
   },
 });
 const storybookDir = path.resolve(root, args.storybook);
 const outDir = path.resolve(root, args.out);
+const skillsDir = path.resolve(root, args.skills);
 const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
 
 /** Versión del formato de manifest.json. Súbela si cambia de forma incompatible. */
@@ -656,6 +658,47 @@ ${foundationLines('').join('\n')}
     writeFileSync(target, content);
   }
   console.log(`build-agent-docs: ${files.size} archivos en ${path.relative(root, outDir)} (${componentDocs.length} páginas de componentes, ${foundationDocs.length} de fundamentos).`);
+
+  // La skill (formato Agent Skills) se publica en skills/, donde la buscan TanStack Intent y `npx skills`.
+  const skillFile = path.join(skillsDir, SKILL_NAME, 'SKILL.md');
+  rmSync(path.join(skillsDir, SKILL_NAME), { recursive: true, force: true });
+  mkdirSync(path.dirname(skillFile), { recursive: true });
+  writeFileSync(skillFile, skillMarkdown(path.posix.relative(path.posix.dirname(normalize(path.relative(root, skillFile))), normalize(path.relative(root, outDir)))));
+  console.log(`build-agent-docs: skill en ${path.relative(root, skillFile)}.`);
+}
+
+/** Nombre de la skill; también el de su carpeta en skills/ y en las copias de las apps. */
+const SKILL_NAME = 'spinnest-ds';
+
+/**
+ * La skill solo dice cuándo usar el sistema y dónde está la documentación: no repite
+ * componentes ni reglas, para que una copia vieja en una app no pueda contradecir a la
+ * documentación de la versión instalada. `metadata.version` permite detectar esas copias.
+ */
+function skillMarkdown(docsFromSkill) {
+  const installed = `node_modules/${pkg.name}/dist/docs`;
+  return tidy(`---
+name: ${SKILL_NAME}
+description: Construye interfaces React con el sistema de diseño de Spinnest (${pkg.name}). Úsala antes de escribir o cambiar código que importe de ${pkg.name} o que use sus variables CSS (--color-*, --space-*, --radius-*, --font-size-*).
+metadata:
+  version: ${pkg.version}
+  sources:
+    - dist/docs/AGENTS.md
+---
+
+# ${pkg.name}
+
+La documentación de este paquete viaja con él y corresponde a la versión instalada. Lo que recuerdes de él puede estar desactualizado: léela antes de escribir código.
+
+1. Lee \`AGENTS.md\` de la documentación: reglas de uso (estilos, solo tokens, solo modo oscuro) e índice.
+2. Antes de usar un componente, lee su página (\`components/<Nombre>.md\`): props, ejemplos, estados y accesibilidad.
+3. Para tokens y estilos propios, lee \`foundations/\`. Para datos estructurados, \`manifest.json\`.
+
+Dónde está la documentación:
+
+- Desde esta skill, dentro del paquete: \`${docsFromSkill}/AGENTS.md\`.
+- En una app que tiene el paquete instalado: \`${installed}/AGENTS.md\`.
+`);
 }
 
 function manifestSchema() {

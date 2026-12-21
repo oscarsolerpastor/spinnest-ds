@@ -3,13 +3,24 @@
   "version": "0.2.0",
   "description": "Componentes React del sistema de diseño de Spinnest.",
   "license": "UNLICENSED",
+  "keywords": [
+    "react",
+    "design-system",
+    "react-aria",
+    "tokens",
+    "agents",
+    "agent-skills",
+    "tanstack-intent"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/oscarsolerpastor/spinnest-ds.git"
   },
   "type": "module",
   "files": [
-    "dist"
+    "dist",
+    "bin",
+    "skills"
   ],
   "sideEffects": [
     "**/*.css"
@@ -17,6 +28,9 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "spinnest-ds": "./bin/spinnest-ds.mjs"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -42,7 +56,7 @@
     "prepare": "lefthook install",
     "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/fix-dts.mjs dist && npm run build:agent-docs",
     "build:agent-docs": "storybook build --quiet --disable-telemetry -o node_modules/.cache/spinnest-ds/storybook && node scripts/build-agent-docs.mjs",
-    "check:lib": "publint && attw --pack --profile esm-only --exclude-entrypoints ./styles.css ./tokens.css ./base.css && node scripts/check-agent-docs.mjs",
+    "check:lib": "publint && attw --pack --profile esm-only --exclude-entrypoints ./styles.css ./tokens.css ./base.css && node scripts/check-agent-docs.mjs && node --test scripts/spinnest-ds-cli.test.mjs",
     "prepublishOnly": "npm run build:lib",
     "changeset": "changeset",
     "version-packages": "changeset version"

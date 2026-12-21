@@ -30,7 +30,11 @@
 - [ ] `npx storybook tools test run <archivo>`: todo pasa y 0 violaciones de accesibilidad.
 - [ ] MDX con Cabecera, Variantes, Estados, Anatomía, Uso, Especificación y Accesibilidad.
 
+## Auditoría independiente (Fase 7b)
+- [ ] Subagente `accessibility-auditor` lanzado solo con el nombre y la ruta del componente, sin resumen ni contrato.
+- [ ] Veredicto `CUMPLE` (con un auditor nuevo en cada vuelta, máximo 3); o `NO SE PUEDE VERIFICAR` / desacuerdos llevados al usuario.
+
 ## Cierre
 - [ ] Filas de Documentación en Figma propuestas (y añadidas solo tras el sí).
-- [ ] Informe: archivos, tabla contrato → story (con las filas de lector de pantalla), salida real de la verificación, diferencias, límites del lector virtual y pruebas manuales pendientes.
+- [ ] Informe: archivos, tabla contrato → story (con las filas de lector de pantalla), salida real de la verificación, informe del auditor, diferencias, límites del lector virtual y pruebas manuales pendientes.
 - [ ] «Usa la skill /ui-review para ver los componentes cambiados en Storybook».

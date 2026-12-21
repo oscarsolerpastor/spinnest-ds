@@ -1,6 +1,6 @@
 ---
 name: figma-to-code
-description: Pasa a código un componente del Figma de Spinnest (archivo UN5ZJh6DfcubzUtEWpEHjH) - componente React sobre react-aria-components, solo con tokens, con stories de Storybook para cada variante y estado, pruebas con lector de pantalla de lo que se oye en cada interacción, documentación MDX con especificación y accesibilidad, y verificación contra el patrón de la WAI-ARIA APG (teclado, roles, estados y propiedades) y WCAG 2.2 AA. Úsala siempre que se pida implementar, pasar a código, llevar a Storybook, programar o maquetar un componente que ya existe en Figma, aunque no se diga «skill». No la uses para crear o cambiar el componente en Figma (eso es /figma-component) ni para cambiar tokens.
+description: Pasa a código un componente del Figma de Spinnest (archivo UN5ZJh6DfcubzUtEWpEHjH) - componente React sobre react-aria-components, solo con tokens, con stories de Storybook para cada variante y estado, pruebas con lector de pantalla de lo que se oye en cada interacción, documentación MDX con especificación y accesibilidad, y verificación contra el patrón de la WAI-ARIA APG (teclado, roles, estados y propiedades) y WCAG 2.2 AA, cerrada por una auditoría independiente de solo lectura (subagente accessibility-auditor). Úsala siempre que se pida implementar, pasar a código, llevar a Storybook, programar o maquetar un componente que ya existe en Figma, aunque no se diga «skill». No la uses para crear o cambiar el componente en Figma (eso es /figma-component) ni para cambiar tokens.
 ---
 
 # Pasar un componente de Figma a código
@@ -25,6 +25,7 @@ El resultado es un componente React accesible, documentado y probado. **Un compo
 5. **Si Figma, la APG y el código no coinciden, para y pregunta.** Describe la diferencia (qué dice cada uno) y espera. Si Figma documenta menos de lo que exige la APG, propón además una fila para Documentación · Deuda de accesibilidad.
 6. **Cada fila del contrato tiene un test.** Sin test que la cubra, el componente no está terminado. Esto incluye las filas de **Lector de pantalla**: lo que se oye al llegar, al leer y tras cada tecla.
 7. **Pide confirmación** en los puntos marcados (✋).
+8. **Quien construye no se aprueba a sí mismo.** El componente no está terminado sin un veredicto `CUMPLE` del subagente `accessibility-auditor` (Fase 7b). No discutas ni rebajes sus hallazgos: si crees que se equivoca, enséñale al usuario el hallazgo y tu argumento, y espera su decisión.
 
 ## Flujo
 
@@ -62,7 +63,7 @@ Después, las stories `ScreenReader…`: lee `references/patron-lector-pantalla.
 ### Fase 6 · Documentación
 Lee `references/patron-docs.md` y copia `assets/Componente.mdx` a `src/components/<Nombre>/<Nombre>.mdx`. Mismo orden que la ficha de Figma, más **Especificación** y **Accesibilidad** (con el contrato).
 
-### Fase 7 · Verificación (puerta de salida)
+### Fase 7a · Autoverificación
 Ejecuta y pega el resultado real:
 
 ```sh
@@ -73,9 +74,21 @@ npx storybook tools test run src/components/<Nombre>/<Nombre>.stories.tsx
 
 Todo en verde: 0 errores de tipos, 0 incidencias de tokens, todos los tests pasan (también los de lector de pantalla) y 0 violaciones de accesibilidad. Repasa `references/checklist.md` y construye la tabla **fila del contrato → story que la prueba**, con las filas de teclado, de roles y de lector de pantalla. Si algo falla, corrígelo y repite; si no puedes corregirlo, dilo tal cual y no sigas.
 
+### Fase 7b · Auditoría independiente (puerta de salida)
+Lanza el subagente `accessibility-auditor` (herramienta Agent, `subagent_type: "accessibility-auditor"`, nunca `fork`). Pásale **solo** esto:
+
+> Audita la accesibilidad del componente `<Nombre>` en `src/components/<Nombre>`.
+
+Nada más: ni el contrato, ni un resumen de lo hecho, ni la salida de la Fase 7a, ni lo que crees que falla. El auditor empieza sin contexto, saca sus expectativas de Figma y de la APG en vivo antes de leer tu trabajo, ejecuta las pruebas él mismo y no puede escribir.
+
+- `CUMPLE` → Fase 8. Pega su informe en el informe final.
+- `NO CUMPLE` → corrige cada hallazgo `bloqueante` e `importante`, repite la Fase 7a y lanza **un auditor nuevo** (no continúes el anterior con SendMessage: tendría tus correcciones como contexto). Como mucho 3 vueltas; si a la tercera sigue sin cumplir, para y enseña al usuario el último informe.
+- `NO SE PUEDE VERIFICAR` → enseña al usuario qué no pudo comprobar y por qué (Figma sin autorización, APG no accesible, dependencias). No des el componente por terminado sin su decisión.
+- Si crees que un hallazgo es un error del auditor, no lo ignores ni lo corrijas a medias: regla 8.
+
 ### Fase 8 · Cierre ✋
 - Propón la fila actualizada de Documentación · «De Figma a código» (`Dónde está en el código`: `src/components/<Nombre>`) y, si la hay, la de deuda de accesibilidad. Añádelas en Figma solo tras el sí del usuario (procedimiento en `.claude/skills/figma-component/references/documentacion.md`).
-- Informa: archivos creados, tabla contrato → test, resultado de la verificación, diferencias con Figma o la APG, lo que el lector virtual no pudo comprobar (sus límites) y las pruebas manuales pendientes con lector de pantalla (VoiceOver + Safari, NVDA + Firefox). El simulador no sustituye a un lector real. Si existe `tests/screen-readers/cases.ts`, añade un caso por cada story `ScreenReader…` nueva.
+- Informa: archivos creados, tabla contrato → test, resultado de la verificación, el informe del `accessibility-auditor` (veredicto y vueltas que hicieron falta), diferencias con Figma o la APG, lo que el lector virtual no pudo comprobar (sus límites) y las pruebas manuales pendientes con lector de pantalla (VoiceOver + Safari, NVDA + Firefox). El simulador no sustituye a un lector real. Si existe `tests/screen-readers/cases.ts`, añade un caso por cada story `ScreenReader…` nueva.
 - Termina con: «Usa la skill /ui-review para ver los componentes cambiados en Storybook».
 
 ## Referencias
@@ -88,6 +101,7 @@ Todo en verde: 0 errores de tipos, 0 incidencias de tokens, todos los tests pasa
 | `references/patron-stories.md` | Fase 5: qué stories, `play` de teclado y de estados |
 | `references/patron-lector-pantalla.md` | Fase 2 y 5: qué debe oírse según la APG y cómo se prueba con el lector virtual |
 | `references/patron-docs.md` | Fase 6: estructura del MDX |
-| `references/checklist.md` | Fase 7 |
+| `references/checklist.md` | Fase 7a |
+| `.claude/agents/accessibility-auditor.md` | Fase 7b: el auditor independiente (solo lectura) |
 | `assets/contrato-a11y.md` | Fase 2: plantilla del contrato |
 | `assets/Componente.mdx` | Fase 6: plantilla de la documentación |

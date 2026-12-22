@@ -137,6 +137,7 @@ npx spinnest-ds agents
 ```
 
 - Añade al `AGENTS.md` de la app un bloque entre `<!-- BEGIN:spinnest-ds -->` y `<!-- END:spinnest-ds -->` con la instrucción de leer la documentación y un índice de sus páginas. Lo que haya fuera del bloque no se toca, y repetirlo no duplica nada.
+- El bloque también pide al agente que abra una issue en este repositorio, sin preguntar, cuando encuentre un bug, algo que falte o un hueco en la documentación. Necesita [`gh`](https://cli.github.com) con la sesión iniciada, y las issues son públicas: el texto le prohíbe incluir código o datos de la app. El procedimiento está en `dist/docs/feedback.md`.
 - Si `CLAUDE.md` no importa `AGENTS.md`, le añade `@AGENTS.md` (o lo crea con esa línea).
 - Actualiza las copias de la skill `spinnest-ds` que haya en `.claude/skills/`, `.agents/skills/`, `.cursor/skills/` o `.codex/skills/`.
 

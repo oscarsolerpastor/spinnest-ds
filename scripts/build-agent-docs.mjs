@@ -619,8 +619,14 @@ ${foundationLines('').join('\n')}
 
 - [manifest.json](manifest.json): componentes, props, ejemplos y tokens en JSON (\`schemaVersion\` ${MANIFEST_SCHEMA_VERSION}).
 - [llms.txt](llms.txt): este índice en el formato llms.txt.
+
+## Feedback
+
+Si encuentras un bug, algo que falta o un hueco en esta documentación, abre una issue como explica [feedback.md](feedback.md).
 `),
   );
+
+  files.set('feedback.md', feedbackPage());
 
   files.set(
     'llms.txt',
@@ -645,6 +651,7 @@ ${foundationLines('').join('\n')}
 ## Optional
 
 - [manifest.json](manifest.json): los mismos datos en JSON.
+- [feedback.md](feedback.md): cómo abrir una issue si encuentras un problema del paquete.
 `),
   );
 
@@ -665,6 +672,84 @@ ${foundationLines('').join('\n')}
   mkdirSync(path.dirname(skillFile), { recursive: true });
   writeFileSync(skillFile, skillMarkdown(path.posix.relative(path.posix.dirname(normalize(path.relative(root, skillFile))), normalize(path.relative(root, outDir)))));
   console.log(`build-agent-docs: skill en ${path.relative(root, skillFile)}.`);
+}
+
+/**
+ * Cómo avisa el agente de una app de un problema del paquete. El bloque de AGENTS.md de la app
+ * (bin/spinnest-ds.mjs) dice cuándo hacerlo; aquí está el procedimiento.
+ */
+function feedbackPage() {
+  const repo = pkg.repository.url.match(/github\.com\/(.+?)(?:\.git)?$/)[1];
+  return tidy(`# Feedback: abrir una issue
+
+Cómo avisar de un problema de \`${pkg.name}\` en [${repo}](https://github.com/${repo}/issues), para que entre en el roadmap. Vale para bugs, necesidades funcionales y huecos en la documentación.
+
+## Límites
+
+- **El repositorio es público.** No incluyas código, rutas, nombres internos, URLs privadas, capturas, secretos ni datos de la app o de sus usuarios. Escribe un ejemplo mínimo genérico, solo con el paquete.
+- **Una vulnerabilidad de seguridad no va en una issue.** Cuéntasela a la persona con la que trabajas.
+- Si \`gh\` no está instalado, no tiene sesión o no te dejan ejecutarlo, no busques otra vía: da a la persona el título y el texto de la issue.
+- Abrir la issue no sustituye a tu tarea: termínala y no modifiques el paquete en \`node_modules\`.
+
+## 1. Comprueba el problema
+
+- Vuelve a leer la página del componente o del token: puede que ya esté resuelto o que sea así a propósito.
+- Confirma que viene del paquete y no del código de la app. Si no lo has podido reproducir, dilo en la issue.
+
+## 2. Busca duplicados
+
+\`\`\`bash
+gh issue list --repo ${repo} --state all --search "TextField error"
+\`\`\`
+
+Prueba con el nombre del componente y con el síntoma. Si ya hay una issue, no abras otra ni comentes en ella: da el enlace a la persona.
+
+## 3. Redacta la issue
+
+Una issue por problema, en castellano. El título dice el problema concreto, con el nombre del componente: «TextField enseña la ayuda en rojo en vez del error». Guarda el texto en un archivo temporal, fuera del repositorio de la app, con esta plantilla:
+
+\`\`\`md
+## Contexto
+
+Qué se intentaba hacer, en términos genéricos.
+
+## Qué pasa o qué falta
+
+El comportamiento, la carencia o la página de la documentación, y cómo reproducirlo.
+
+## Qué se esperaba
+
+Con la referencia, si la hay: página de la documentación o criterio de WCAG.
+
+## Ejemplo mínimo
+
+Código genérico que solo usa el paquete.
+
+## Solución provisional
+
+Cómo se ha rodeado, o «Ninguna».
+
+---
+
+Versión: ${pkg.name} ${pkg.version}. Issue abierta por un agente de IA.
+\`\`\`
+
+## 4. Ábrela
+
+\`\`\`bash
+gh issue create --repo ${repo} --title "Título" --body-file ruta/al/texto.md --label bug
+\`\`\`
+
+| Tipo | Etiqueta |
+| --- | --- |
+| Bug | \`bug\` |
+| Necesidad funcional | \`enhancement\` |
+| Documentación | \`documentation\` |
+
+Si afecta a la accesibilidad, añade también \`--label accessibility\`. Poner etiquetas exige permisos en el repositorio: si el comando falla por eso, repítelo sin \`--label\`.
+
+Al terminar, da a la persona el enlace de la issue.
+`);
 }
 
 /** Nombre de la skill; también el de su carpeta en skills/ y en las copias de las apps. */

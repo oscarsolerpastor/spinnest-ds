@@ -55,6 +55,28 @@ test('en una app sin nada, crea AGENTS.md con el bloque y CLAUDE.md que lo impor
   assert.equal(cli('agents', '--check').code, 0);
 });
 
+test('el bloque pide abrir una issue en el repositorio del paquete y apunta a feedback.md', () => {
+  cli('agents');
+  const block = file('AGENTS.md');
+  const feedback = `node_modules/${pkg.name}/dist/docs/feedback.md`;
+  assert.ok(block.includes(`## Feedback sobre ${pkg.name}`));
+  assert.ok(block.includes('abre una issue en `oscarsolerpastor/spinnest-ds`'));
+  assert.ok(block.includes(`\`${feedback}\``), 'da la ruta de feedback.md');
+  assert.match(block, /El repositorio es \*\*público\*\*/);
+  assert.match(file(feedback), /gh issue create --repo oscarsolerpastor\/spinnest-ds /);
+});
+
+test('--check falla si al bloque le falta el apartado de feedback; sin --check lo añade', () => {
+  cli('agents');
+  const full = file('AGENTS.md');
+  put('AGENTS.md', full.replace(/## Feedback sobre[\s\S]*?(?=<!-- END)/, ''));
+  assert.notEqual(file('AGENTS.md'), full);
+  assert.equal(cli('agents', '--check').code, 1);
+
+  cli('agents');
+  assert.equal(file('AGENTS.md'), full);
+});
+
 test('conserva lo que hay fuera del bloque y no cambia nada al repetirse', () => {
   put('AGENTS.md', '# Mi app\n\nReglas de la app.\n');
   put('CLAUDE.md', '# Claude\n\n@AGENTS.md\n');

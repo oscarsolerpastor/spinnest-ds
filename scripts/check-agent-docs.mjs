@@ -2,7 +2,7 @@
 // antes de publicar. Se ejecuta en `npm run check:lib`, después de `npm run build:lib`.
 //
 // Falla si:
-// - falta AGENTS.md, llms.txt o manifest.json, o el manifiesto no es de esta versión;
+// - falta AGENTS.md, feedback.md, llms.txt o manifest.json, o el manifiesto no es de esta versión;
 // - algo que exporta el paquete no aparece en ninguna página;
 // - un componente del manifiesto apunta a una página que no existe;
 // - un enlace relativo entre páginas está roto;
@@ -25,7 +25,7 @@ const docsDir = path.join(dist, 'docs');
 const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
 const errors = [];
 
-for (const file of ['AGENTS.md', 'llms.txt', 'manifest.json', 'manifest.schema.json']) {
+for (const file of ['AGENTS.md', 'feedback.md', 'llms.txt', 'manifest.json', 'manifest.schema.json']) {
   if (!existsSync(path.join(docsDir, file))) errors.push(`Falta dist/docs/${file}. ¿Se ha ejecutado npm run build:lib?`);
 }
 if (errors.length) report();
